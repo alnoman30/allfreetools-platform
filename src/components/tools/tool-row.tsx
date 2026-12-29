@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { ToolLink } from "@/components/tools/tool-link";
@@ -22,7 +22,7 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
         className,
       )}
     >
-      <Icon name={tool.icon} className="size-5.5 shrink-0 text-brand-text" />
+      <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1 @lg:gap-0">
         <span className="leading-5 font-medium group-hover:text-brand-text">{tool.name}</span>
         <span className="hidden w-full truncate text-sm text-muted-foreground @lg:block">{tool.description}</span>
@@ -33,7 +33,7 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
         <IOPair input={tool.input} output={tool.output} />
       </span>
       <span className="flex w-11 shrink-0 justify-end">
-        <PlanBadge plan={tool.plan} />
+        <PlanBadge tool={tool} />
       </span>
       <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary group-hover:text-brand-text" strokeWidth={1.75} />
     </ToolLink>

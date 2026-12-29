@@ -1,26 +1,25 @@
-import { ChevronRight } from "lucide-react";
-
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
 
+/** Free is the rule, so only the exceptions wear a badge. */
 export function ToolCard({ tool }: { tool: Tool }) {
+  const live = tool.status === "live";
   return (
     <ToolLink
       tool={tool}
-      className="group flex h-full min-h-46 flex-col rounded-panel border bg-card p-5 transition-colors duration-120 hover:border-brand-line hover:bg-accent xl:min-h-54"
+      className="lift group flex h-full min-h-46 flex-col rounded-panel border bg-card p-5"
     >
       <span className="flex items-start justify-between">
-        <Icon name={tool.icon} className="size-6.5 text-brand-text" />
-        <PlanBadge plan={tool.plan} />
+        <IconTile name={tool.icon} tone={tool.output.family} quiet={!live} />
+        {(!live || tool.plan === "pro") && <PlanBadge tool={tool} />}
       </span>
-      <span className="mt-5 text-h4 font-semibold group-hover:text-brand-text">{tool.name}</span>
-      <span className="mt-1 text-sm text-muted-foreground">{tool.description}</span>
-      <span className="mt-auto flex items-center justify-between pt-4">
+      <span className="mt-4 text-h4 font-semibold group-hover:text-brand-text">{tool.name}</span>
+      <span className="mt-1 text-sm leading-5 text-pretty text-muted-foreground">{tool.description}</span>
+      <span className="mt-auto pt-4">
         <IOPair input={tool.input} output={tool.output} />
-        <ChevronRight aria-hidden className="size-4.5 text-tertiary group-hover:text-brand-text" strokeWidth={1.75} />
       </span>
     </ToolLink>
   );

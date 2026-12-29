@@ -6,7 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, FileUp, Search } from "lucide-react";
 
 import { HERO_SEARCH_ID } from "@/components/search/search-provider";
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,7 @@ import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
 import { useRecentTools } from "@/lib/recent-tools";
 import { fileExtension, searchTools, toolsForExtension } from "@/lib/search";
-import { featuredTools, getTool, plural, toolCount, toolHref } from "@/lib/tools";
+import { getTool, liveTools, plural, toolCount, toolHref } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 const MAX_RESULTS = 7;
@@ -59,7 +59,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
     if (used.length) groups.push({ label: "Used recently", note: "Saved only in this browser", tools: used });
     groups.push({
       label: "Good places to start",
-      tools: featuredTools.filter((tool) => !used.includes(tool)).slice(0, used.length ? 4 : 6),
+      tools: liveTools.filter((tool) => !used.includes(tool)).slice(0, used.length ? 4 : 6),
     });
   }
   const options = groups.flatMap((group) => group.tools);
@@ -200,7 +200,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
         {!isDialog && !query && !dragging && (
           // Two lengths, so the hint never gets cut off on tablets.
           <span aria-hidden className="pointer-events-none absolute left-16 text-lead text-tertiary">
-            What do you need to do?<span className="max-lg:hidden"> Try “pdf to word” or “resize photo”</span>
+            What do you need to do?<span className="max-lg:hidden"> Try “resize photo” or “kg to lbs”</span>
           </span>
         )}
         {isDialog ? (
@@ -347,7 +347,7 @@ function ToolOption({
       }}
       className={cn("flex min-h-16 items-center gap-4 rounded-control px-3 py-2 md:min-h-14", active && "bg-accent")}
     >
-      <Icon name={tool.icon} className="size-5.5 shrink-0 text-brand-text" />
+      <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1 md:gap-0">
         <span className="leading-5 font-medium">{tool.name}</span>
         <span className="w-full truncate text-sm text-muted-foreground max-md:hidden">{tool.description}</span>
@@ -355,7 +355,7 @@ function ToolOption({
       </span>
       <IOPair input={tool.input} output={tool.output} className="max-md:hidden" />
       <span className="flex w-11 shrink-0 justify-end">
-        <PlanBadge plan={tool.plan} />
+        <PlanBadge tool={tool} />
       </span>
       <CornerDownLeft aria-hidden className={cn("size-4.5 shrink-0 text-tertiary max-md:hidden", !active && "invisible")} strokeWidth={1.75} />
     </ToolLink>

@@ -5,6 +5,7 @@ import { Minus, Plus } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { FileLabel } from "@/components/tools/file-label";
 import { IOPair } from "@/components/tools/io-pair";
+import { IconTile } from "@/components/tools/icon-tile";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { RecordVisit } from "@/components/tools/record-visit";
 import { ToolGrid } from "@/components/tools/tool-grid";
@@ -51,26 +52,31 @@ export default async function ToolPage({ params }: Props) {
   return (
     <>
       <RecordVisit id={toolId(tool)} />
-      <div className="shell pt-6 pb-(--layout-section) lg:pt-8">
-        <Breadcrumbs
-          items={[
-            { label: "All tools", href: "/tools/" },
-            { label: category.name, href: categoryHref(category.slug) },
-            { label: tool.name, href: toolHref(tool) },
-          ]}
-        />
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-          <div className="max-w-205">
-            <h1 className="section-title">{tool.name}</h1>
-            <p className="mt-2 text-muted-foreground md:mt-3 md:text-lead">{content.lead}</p>
+      <div className="bg-subtle">
+        <div className="shell pt-6 pb-(--layout-section) lg:pt-8">
+          <Breadcrumbs
+            items={[
+              { label: "All tools", href: "/tools/" },
+              { label: category.name, href: categoryHref(category.slug) },
+              { label: tool.name, href: toolHref(tool) },
+            ]}
+          />
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <div className="flex max-w-220 items-start gap-4 md:items-center md:gap-6">
+              <IconTile name={tool.icon} tone={tool.output.family} size="lg" quiet={tool.status !== "live"} />
+              <div>
+                <h1 className="section-title">{tool.name}</h1>
+                <p className="mt-1.5 text-muted-foreground md:mt-2 md:text-lead">{content.lead}</p>
+              </div>
+            </div>
+            <p className="flex items-center gap-3 pb-0.5">
+              <IOPair input={tool.input} output={tool.output} />
+              <PlanBadge tool={tool} />
+            </p>
           </div>
-          <p className="flex items-center gap-3 pb-0.5">
-            <IOPair input={tool.input} output={tool.output} />
-            <PlanBadge plan={tool.plan} />
-          </p>
-        </div>
-        <div className="mt-8 lg:mt-10">
-          <Workspace tool={tool} aside={<FileLabel tool={tool} />} />
+          <div className="mt-8 lg:mt-10">
+            <Workspace tool={tool} aside={<FileLabel tool={tool} />} />
+          </div>
         </div>
       </div>
 

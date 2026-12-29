@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { ChevronRight, Trash2 } from "lucide-react";
 
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { ToolLink } from "@/components/tools/tool-link";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -18,6 +18,8 @@ export function RecentlyUsed() {
   const { ready, remember, items } = useRecentTools();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const switchId = useId();
+  /** After a press the section stays, so that nothing vanishes under the pointer. */
+  const [used, setUsed] = useState(false);
 
   const entries = items
     .flatMap(({ id, openedAt }) => {
@@ -26,8 +28,11 @@ export function RecentlyUsed() {
     })
     .slice(0, SHOWN);
 
+  // First-time visitors have nothing to pick up, so there is nothing to show.
+  if (!ready || (remember && !entries.length && !used)) return null;
+
   return (
-    <section aria-labelledby="recent-title" className="section-y border-b">
+    <section aria-labelledby="recent-title" className="pt-(--layout-section)">
       <div className="shell flex flex-col gap-8 lg:flex-row lg:justify-between lg:gap-16">
         <div className="lg:w-80 lg:shrink-0 xl:w-95">
           <h2 id="recent-title" ref={headingRef} tabIndex={-1} className="section-title outline-none">
@@ -38,20 +43,22 @@ export function RecentlyUsed() {
           </p>
           <div className="mt-4 flex min-h-11 items-center justify-between gap-6 md:justify-start lg:mt-6">
             <label htmlFor={switchId} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-medium">
-              <Switch id={switchId} checked={remember} disabled={!ready} onCheckedChange={setRememberTools} />
+              <Switch
+                id={switchId}
+                checked={remember}
+                onCheckedChange={(on) => {
+                  setUsed(true);
+                  setRememberTools(on);
+                }}
+              />
               Remember tools I open
             </label>
-            {entries.length > 0 && <ClearList onCleared={() => headingRef.current?.focus()} />}
+            {entries.length > 0 && <ClearList onClear={() => setUsed(true)} onCleared={() => headingRef.current?.focus()} />}
           </div>
         </div>
 
         <div className="min-h-42 min-w-0 flex-1">
-          {!ready ? (
-            <div aria-hidden className="grid gap-3 md:grid-cols-2 md:gap-4">
-              <div className="h-19 rounded-panel bg-subtle" />
-              <div className="h-19 rounded-panel bg-subtle" />
-            </div>
-          ) : entries.length ? (
+          {entries.length ? (
             <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
               {entries.map(({ tool, openedAt }) => (
                 <li key={toolHref(tool)}>
@@ -59,7 +66,7 @@ export function RecentlyUsed() {
                     tool={tool}
                     className="group flex h-19 items-center gap-4 rounded-panel border px-4 transition-colors duration-120 hover:border-brand-line hover:bg-accent"
                   >
-                    <Icon name={tool.icon} className="size-6 shrink-0 text-brand-text" />
+                    <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium group-hover:text-brand-text">{tool.name}</span>
                       <span className="block text-sm text-tertiary">{openedLabel(openedAt)}</span>
@@ -90,7 +97,7 @@ export function RecentlyUsed() {
   );
 }
 
-function ClearList({ onCleared }: { onCleared: () => void }) {
+function ClearList({ onClear, onCleared }: { onClear: () => void; onCleared: () => void }) {
   const [open, setOpen] = useState(false);
   const cleared = useRef(false);
 
@@ -121,6 +128,7 @@ function ClearList({ onCleared }: { onCleared: () => void }) {
             onClick={() => {
               cleared.current = true;
               setOpen(false);
+              onClear();
               clearRecentTools();
             }}
           >

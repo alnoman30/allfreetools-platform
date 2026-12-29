@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function FileLabel({ tool, className }: { tool: Tool; className?: string }) {
   const { Icon, title, body } = note(tool);
   return (
-    <aside aria-label="Your privacy" className={cn("flex gap-3.5 rounded-panel bg-brand-tint px-5 py-4.5", className)}>
+    <aside aria-label="Your privacy" className={cn("flex gap-3.5 rounded-panel bg-brand-soft/70 px-5 py-4.5", className)}>
       <Icon aria-hidden className="size-6 shrink-0 text-brand-text" strokeWidth={1.75} />
       <div>
         <p className="font-semibold">{title}</p>

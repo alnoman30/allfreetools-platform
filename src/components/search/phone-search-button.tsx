@@ -16,7 +16,7 @@ export function PhoneSearchButton({ className }: { className?: string }) {
     >
       <Search aria-hidden className="size-5 shrink-0 text-brand-text" strokeWidth={1.75} />
       <span aria-hidden className="flex-1 truncate text-tertiary">
-        Try “pdf to word”
+        Try “resize photo”
       </span>
       <span className="flex h-11 items-center rounded-control bg-primary px-5 leading-5 font-medium text-primary-foreground">
         Search<span className="sr-only"> tools</span>

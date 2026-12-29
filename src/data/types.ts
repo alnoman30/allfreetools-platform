@@ -24,6 +24,8 @@ export interface Category {
   slug: string;
   name: string;
   icon: IconName;
+  /** Color of its icon tile. */
+  tone: FormatFamily;
   description: string;
 }
 
@@ -47,7 +49,7 @@ export interface Tool {
   isolated?: boolean;
   /** Extra words people may type when looking for this tool. */
   keywords: readonly string[];
-  /** Position in the Popular tools section. Set by the team, not by usage data. */
+  /** Position among the first tools people see. Set by the team, not by usage data. */
   featured?: number;
 }
 

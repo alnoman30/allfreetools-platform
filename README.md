@@ -86,7 +86,7 @@ public/models/            দুটো neural network
 
 Search, filter, category page আর নিজের page, সব জায়গায় tool টা নিজে থেকেই চলে আসবে।
 
-**নতুন category:** `src/data/categories.ts`-এ একটা object, তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
+**নতুন category:** `src/data/categories.ts`-এ একটা object (`tone` সহ), তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
 
 **Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
 
@@ -102,7 +102,11 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Pro-র দাম বসানো:** `src/data/plans.ts`-এ `proPrice`, যেমন `{ amount: "$9", per: "month" }`। তখন "Price at launch"-এর জায়গায় দাম দেখাবে। Plan-এর সুবিধা আর তুলনার সারিও একই file-এ।
 
-**Popular tools বদলানো:** `tools.ts`-এ `featured` সংখ্যা। এটা হাতে সাজানো, ব্যবহারের হিসাব নয়।
+**Homepage-এর "Popular tools":** এটা হাতে সাজানো, ব্যবহারের হিসাব নয়। `status: "live"` দেওয়া tool গুলো নিজে থেকেই আসে, প্রথম ১২টা। কোনটা আগে থাকবে সেটা `tools.ts`-এর `featured` সংখ্যা দিয়ে ঠিক হয়। যেগুলো `live` নয় সেগুলোর গায়ে "Soon" থাকে, live করলেই চলে যায়।
+
+**Hero-র shortcut:** `src/components/sections/hero.tsx`-এর `shortcuts`।
+
+**Icon-এর রং:** `src/components/tools/icon-tile.tsx`। Tool-এর রং আসে তার output থেকে (format chip-এর একই রং), category-র রং `categories.ts`-এর `tone`। কাজ না করা tool ধূসর।
 
 ## Go API যুক্ত করা
 

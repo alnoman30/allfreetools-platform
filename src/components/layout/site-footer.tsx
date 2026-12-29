@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
 import { companyNav, legalNav, site } from "@/config/site";
-import { categoriesWithCount, categoryHref, featuredTools, toolHref } from "@/lib/tools";
+import { categoriesWithCount, categoryHref, liveTools, toolHref } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 interface FooterLink {
@@ -11,7 +11,7 @@ interface FooterLink {
 }
 
 const categoryLinks = categoriesWithCount.map((category) => ({ label: category.name, href: categoryHref(category.slug) }));
-const toolLinks = featuredTools.slice(0, 6).map((tool) => ({ label: tool.name, href: toolHref(tool) }));
+const toolLinks = liveTools.slice(0, 6).map((tool) => ({ label: tool.name, href: toolHref(tool) }));
 
 export function SiteFooter() {
   return (

@@ -1,10 +1,14 @@
 import { Badge } from "@/components/ui/badge";
-import type { Plan } from "@/data/types";
+import type { Tool } from "@/data/types";
 
-export function PlanBadge({ plan, className }: { plan: Plan; className?: string }) {
+const labels = { soon: "Soon", pro: "Pro", free: "Free" };
+
+/** Says first whether a tool works yet, then which plan it belongs to. */
+export function PlanBadge({ tool, className }: { tool: Tool; className?: string }) {
+  const kind = tool.status === "live" ? tool.plan : "soon";
   return (
-    <Badge variant={plan} className={className}>
-      {plan === "pro" ? "Pro" : "Free"}
+    <Badge variant={kind} className={className}>
+      {labels[kind]}
     </Badge>
   );
 }

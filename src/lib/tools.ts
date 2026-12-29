@@ -9,9 +9,8 @@ export const freeCount = tools.filter((tool) => tool.plan === "free").length;
 
 export const toolsByName: readonly Tool[] = [...tools].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
-export const featuredTools: readonly Tool[] = tools
-  .filter((tool) => tool.featured)
-  .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+/** Tools that work today, the ones the team put forward first. */
+export const liveTools: readonly Tool[] = tools.filter((tool) => tool.status === "live").sort((a, b) => (a.featured ?? 50) - (b.featured ?? 50));
 
 /** Tools of one plan: the ones that work first, then the popular ones. */
 export function getToolsInPlan(plan: Plan): Tool[] {
@@ -71,6 +70,8 @@ export function getRelatedTools(tool: Tool, limit = 4): Tool[] {
     // The way back is the most useful neighbor: PDF to Word next to Word to PDF.
     if (other.input.label === tool.output.label && other.output.label === tool.input.label) points += 5;
     if (other.featured) points += 1;
+    // Someone who just finished a job can use this one right away.
+    if (other.status === "live") points += 2;
     return points;
   };
   return toolsByName

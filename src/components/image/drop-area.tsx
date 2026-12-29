@@ -116,7 +116,7 @@ function DropArea({ intake, title, button, hint }: { intake: Intake; title: stri
         // The whole area opens the dialog, and the button inside serves keyboards.
         onClick={intake.browse}
         className={cn(
-          "group flex min-h-88 cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-brand-line/50 bg-brand-tint px-6 py-10 text-center transition-colors duration-120 hover:border-brand-line hover:bg-brand-soft/60",
+          "group flex min-h-88 cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-brand-line/50 bg-card px-6 py-10 text-center transition-colors duration-120 hover:border-brand-line hover:bg-brand-tint",
           intake.dragging && "border-solid border-brand-line bg-brand-soft",
         )}
       >

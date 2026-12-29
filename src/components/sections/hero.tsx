@@ -9,13 +9,13 @@ import { getTool } from "@/lib/tools";
 
 /** Fewer shortcuts on small screens. Phones also change the order so two fit on a line. */
 const shortcuts = [
-  { id: "pdf/pdf-to-word", className: "" },
-  { id: "pdf/merge-pdf", className: "max-md:order-2" },
-  { id: "pdf/compress-pdf", className: "max-lg:hidden" },
-  { id: "image/image-compressor", className: "max-md:order-1" },
-  { id: "image/image-resizer", className: "max-xl:hidden" },
-  { id: "text/word-counter", className: "max-md:order-3" },
-  { id: "development/json-formatter", className: "max-xl:hidden" },
+  { id: "image/image-compressor", className: "" },
+  { id: "image/background-remover", className: "max-md:order-2" },
+  { id: "image/heic-to-jpg", className: "max-md:order-1" },
+  { id: "image/image-resizer", className: "max-lg:hidden" },
+  { id: "image/watermark-image", className: "max-xl:hidden" },
+  { id: "image/image-upscaler", className: "max-md:hidden" },
+  { id: "image/png-to-jpg", className: "max-xl:hidden" },
 ];
 
 export function Hero() {

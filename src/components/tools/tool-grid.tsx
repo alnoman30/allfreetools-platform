@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function ToolGrid({ tools, columns }: { tools: readonly Tool[]; columns: 4 | 5 }) {
   return (
     <>
-      <ul className={cn("gutter hidden md:grid md:grid-cols-2 lg:grid-cols-3", columns === 5 ? "xl:grid-cols-5" : "lg:grid-cols-4")}>
+      <ul className={cn("gutter hidden md:grid md:grid-cols-2 lg:grid-cols-3", columns === 5 ? "xl:grid-cols-5" : "xl:grid-cols-4")}>
         {tools.map((tool) => (
           <li key={toolId(tool)}>
             <ToolCard tool={tool} />
