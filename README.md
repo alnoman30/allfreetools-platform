@@ -62,7 +62,7 @@ src/
     ui/                   shadcn/ui ধাঁচের button, dialog, switch...
     sections/             Homepage-এর একেকটা অংশ
     search/               Search bar, panel আর Ctrl K dialog
-    tools/                Tool card, row, filter তালিকা, file label
+    tools/                Tool card, row, filter তালিকা, privacy note (`file-label.tsx`)
     workspace/            Tool page-এর কাজের জায়গা (file, text, form)
     image/                Image tool-এর interface
   data/                   Tool, category, plan আর লেখা

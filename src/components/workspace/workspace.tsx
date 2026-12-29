@@ -9,7 +9,7 @@ import { TextWorkspace } from "./text-workspace";
 
 /** What every finished tool receives. */
 export interface ToolAppProps {
-  /** The file label. Tools show it next to the drop area, until the work starts. */
+  /** The privacy note. Tools show it next to the drop area, until the work starts. */
   aside: React.ReactNode;
 }
 

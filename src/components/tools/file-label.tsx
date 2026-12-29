@@ -1,51 +1,44 @@
+import { Server, ShieldCheck } from "lucide-react";
+
 import { fileHandling } from "@/config/site";
-import type { Tool, Workspace } from "@/data/types";
+import type { Tool } from "@/data/types";
 import { cn } from "@/lib/utils";
 
-const PENDING = "Time to be confirmed";
-
-const titles: Record<Workspace, string> = {
-  document: "What happens to your file",
-  image: "What happens to your file",
-  media: "What happens to your file",
-  text: "What happens to your text",
-  form: "What happens to what you enter",
-};
-
-/**
- * A short fact sheet, like the label on food: where the work happens, whether
- * the file is uploaded, when it is deleted and what is kept.
- */
+/** One quiet note per tool: where the work happens, and what that means for people's files. */
 export function FileLabel({ tool, className }: { tool: Tool; className?: string }) {
-  const rows =
-    tool.runtime === "browser"
-      ? [
-          { label: "Where it runs", value: "In your browser" },
-          { label: "Upload", value: "None" },
-          { label: "Deleted", value: "Nothing to delete" },
-          { label: "We keep", value: "Nothing" },
-        ]
-      : [
-          { label: "Where it runs", value: "On our servers" },
-          { label: "Upload", value: "Encrypted (HTTPS)" },
-          { label: "Deleted", value: fileHandling.deletedAfter ?? PENDING, pending: fileHandling.deletedAfter === null },
-          { label: "We keep", value: fileHandling.kept ?? "To be confirmed", pending: fileHandling.kept === null },
-        ];
-
+  const { Icon, title, body } = note(tool);
   return (
-    <section aria-label={titles[tool.workspace]} className={cn("rounded-chip border border-foreground bg-card px-6 pt-5 pb-3", className)}>
-      <header className="border-b-4 border-foreground pb-4">
-        <p className="text-h3 font-semibold">{tool.name}</p>
-        <p className="mt-1 text-sm text-muted-foreground">{titles[tool.workspace]}</p>
-      </header>
-      <dl>
-        {rows.map((row) => (
-          <div key={row.label} className="flex min-h-11 items-center justify-between gap-4 border-b py-2 text-sm last:border-b-0">
-            <dt className="text-muted-foreground">{row.label}</dt>
-            <dd className={cn("text-right font-medium", "pending" in row && row.pending && "text-warning")}>{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <aside aria-label="Your privacy" className={cn("flex gap-3.5 rounded-panel bg-brand-tint px-5 py-4.5", className)}>
+      <Icon aria-hidden className="size-6 shrink-0 text-brand-text" strokeWidth={1.75} />
+      <div>
+        <p className="font-semibold">{title}</p>
+        <p className="mt-0.5 text-sm leading-5.5 text-pretty text-muted-foreground">{body}</p>
+      </div>
+    </aside>
   );
+}
+
+function note({ runtime, workspace }: Tool) {
+  const typed = workspace === "text" || workspace === "form";
+  if (runtime === "browser") {
+    return {
+      Icon: ShieldCheck,
+      title: "Stays on your device",
+      body: typed
+        ? "This page does the work itself. What you enter is not sent to us, so there is nothing to delete."
+        : "This page does the work itself. Your file is not uploaded, so there is nothing to delete.",
+    };
+  }
+  const { deletedAfter, kept } = fileHandling;
+  return {
+    Icon: Server,
+    title: "Works on our servers",
+    body: [
+      `Your ${typed ? "text" : "file"} travels over an encrypted connection.`,
+      deletedAfter ? `It is deleted after ${deletedAfter}.` : "Before this tool opens, we will say here when it is deleted.",
+      kept && `We keep: ${kept}.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
+  };
 }

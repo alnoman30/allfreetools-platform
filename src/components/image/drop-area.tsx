@@ -99,7 +99,7 @@ export function useIntake({ types = PICTURE_TYPES, multiple = true, refusal, onF
 
 export type Intake = ReturnType<typeof useIntake>;
 
-/** The first screen of an image tool: the drop area and the file label. */
+/** The first screen of an image tool: the drop area and the privacy note. */
 export function Start({ aside, ...props }: React.ComponentProps<typeof DropArea> & { aside: React.ReactNode }) {
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_23.75rem] xl:gap-12 2xl:gap-16">

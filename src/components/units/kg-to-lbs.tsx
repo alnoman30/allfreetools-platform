@@ -11,7 +11,8 @@ import { KG_PER_LB, poundsAndOunces, readWeight, stoneAndPounds, toUnit, weightF
 import { useHash } from "@/lib/use-hash";
 import { cn } from "@/lib/utils";
 
-const START: Entry = { box: "kg", text: "70" };
+/** Both boxes start empty. */
+const START: Entry = { box: "kg", text: "" };
 const everyday = [
   { name: "Newborn", kg: 3.5 },
   { name: "Carry-on", kg: 10 },
@@ -48,11 +49,25 @@ export function KgToLbs({ aside }: { aside: React.ReactNode }) {
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_23.75rem] xl:gap-6">
       <div className="rounded-panel border border-input bg-card p-4 pt-5 md:p-6">
         <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-0">
-          <WeightBox name="Kilograms" note={kg === undefined ? "" : `${writeResult(kg * 1000)} grams`} {...field("kg")} />
+          <WeightBox name="Kilograms" note={kg === undefined ? "For example 70 or 2.5" : `${writeResult(kg * 1000)} grams`} {...field("kg")} />
           <span aria-hidden className="hidden w-14 place-items-center self-start pt-7 text-h2 font-semibold text-tertiary sm:grid sm:h-31">
             =
           </span>
-          <WeightBox name="Pounds" note={kg === undefined ? "" : poundsAndOunces(kg)} {...field("lb")} />
+          <WeightBox
+            name="Pounds"
+            note={
+              kg === undefined ? (
+                <>
+                  For example 150
+                  {/* The number keys of a phone have no letters. */}
+                  <span className="pointer-coarse:hidden"> or 7 lb 8 oz</span>
+                </>
+              ) : (
+                poundsAndOunces(kg)
+              )
+            }
+            {...field("lb")}
+          />
         </div>
 
         <div role="group" aria-label="Everyday weights" className="mt-4 flex flex-wrap gap-2">
@@ -115,7 +130,7 @@ function WeightBox({
   name: string;
   unit: WeightUnit;
   value: string;
-  note: string;
+  note: React.ReactNode;
   problem?: string;
   onChange: (value: string) => void;
   onBlur: () => void;
@@ -155,7 +170,7 @@ function WeightBox({
         <p role="alert" className="text-error">
           {problem}
         </p>
-        <p>{note}</p>
+        {!problem && <p>{note}</p>}
       </div>
     </div>
   );
@@ -202,7 +217,7 @@ function WorkingOut({ kg, from, decimals }: { kg?: number; from: WeightUnit; dec
         <p className="font-semibold text-foreground">In your head</p>
         <p className="min-h-11 sm:max-lg:min-h-0">
           {!amount ? (
-            fromKg ? "Double the kilograms, then add a tenth of that." : "Halve the pounds, then take off a tenth of that."
+            fromKg ? "Double the kilograms, then add a tenth of that to get pounds." : "Halve the pounds, then take off a tenth of that to get kilograms."
           ) : fromKg ? (
             <>
               Double it: {about(2)}. Add a tenth: {about(0.2)}. That makes about {about(2.2)}&nbsp;lb.

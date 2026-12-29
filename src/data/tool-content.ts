@@ -13,7 +13,7 @@ const content: Record<string, ToolContent> = {
   "pdf/pdf-to-word": {
     lead: "Turn a PDF into a Word file you can edit. Works best with text PDFs, not scans.",
     steps: [
-      { title: "Choose your PDF", body: "Drop it on the panel or browse for it. The file label shows how it will be handled." },
+      { title: "Choose your PDF", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
       { title: "Pick the pages", body: "All pages are selected. Tap a page to leave it out." },
       { title: "Convert and download", body: "The Word file appears in the same place, ready to save." },
     ],
@@ -44,17 +44,17 @@ const content: Record<string, ToolContent> = {
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
   document: [
-    { title: "Choose your file", body: "Drop it on the panel or browse for it. The file label shows how it will be handled." },
+    { title: "Choose your file", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
     { title: "Check the pages and options", body: "Leave the defaults, or change what you need." },
     { title: "Start and download", body: "The new file appears in the same place, ready to save." },
   ],
   image: [
-    { title: "Choose your image", body: "Drop it on the panel or browse for it. The file label shows how it will be handled." },
+    { title: "Choose your image", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
     { title: "Set quality or size", body: "The preview updates as you change the settings." },
     { title: "Start and download", body: "The new image appears in the same place, ready to save." },
   ],
   media: [
-    { title: "Choose your file", body: "Drop it on the panel or browse for it. The file label shows how it will be handled." },
+    { title: "Choose your file", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
     { title: "Pick format and quality", body: "Leave the defaults, or change what you need." },
     { title: "Start and download", body: "Progress shows on the page while the work is done." },
   ],

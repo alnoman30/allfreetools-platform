@@ -17,7 +17,7 @@ export type ToolStatus = "planned" | "live";
 /** Which workspace layout the tool page loads. */
 export type Workspace = "document" | "image" | "media" | "text" | "form";
 
-/** Where the work happens. Drives the file label on every tool page. */
+/** Where the work happens. Drives the privacy note on every tool page. */
 export type Runtime = "browser" | "server";
 
 export interface Category {

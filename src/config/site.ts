@@ -8,7 +8,7 @@ export const site = {
 } as const;
 
 /**
- * What the file label says about tools that run on our servers.
+ * What the privacy note says about tools that run on our servers, such as "2 hours".
  * `null` means "not decided yet" and is shown as such. Only put a value here
  * once the server really enforces it.
  */
