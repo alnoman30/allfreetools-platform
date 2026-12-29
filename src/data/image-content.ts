@@ -221,13 +221,13 @@ export const imageContent: Record<string, ToolContent> = {
     lead: "Cut out people, animals and products, and give them a new background.",
     steps: [
       add("photos", "The first time, the tool downloads about 50 MB. After that it starts right away."),
-      { title: "Check the edges", body: "Drag the handle to compare, and zoom in on hair and corners." },
+      { title: "Check the edges", body: "Drag the handle to compare, and zoom in on hair and corners. If something is missing or left over, choose “Fix by hand” and paint over it." },
       { title: "Choose a background", body: "Leave it see-through or pick a color. You can also trim the empty space around the subject." },
       { title: "Download", body: "PNG and WebP can be see-through. JPG is there once you pick a color." },
     ],
     faqs: [
       { question: "Which photos work best?", answer: "Photos with one clear subject that stands out from what is behind it: a person, an animal, a car or a product. Busy scenes with many things in the same distance are harder." },
-      { question: "What if it leaves something out?", answer: "Crop the photo closer to the subject and try again. That often helps. There is no brush to correct the edge by hand yet." },
+      { question: "What if it leaves something out?", answer: "Choose “Fix by hand”. The Restore brush brings parts of your photo back, and the Erase brush takes away what should not be there. Every stroke can be undone." },
       uploaded,
       { question: "Why does it download 50 MB?", answer: "That is the neural network that finds the subject. It comes to your browser so that your photo does not have to go anywhere. Your browser keeps it for the next time." },
       { question: "Why is it slow on my computer?", answer: "The tool uses your graphics card when the browser allows it. Without one, the processor does the work, which can take several seconds per photo." },

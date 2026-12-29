@@ -44,10 +44,14 @@ export interface Raw {
   profile?: Uint8Array;
   /** The picture before it was enlarged. `PictureJob.blend` mixes it in. */
   base?: Raw;
+  /** The picture before its background was taken out. `PictureJob.strokes` bring parts of it back. */
+  original?: Raw;
 }
 
 /** One picture, start to finish. Steps run in the order listed here. */
 export interface PictureJob {
+  /** Corrections of a cut-out, painted by hand. See retouch.ts. */
+  strokes?: Float32Array;
   /** How much of an enlarged picture to use, from 0 to 1. The rest is `Raw.base`. */
   blend?: number;
   /** EXIF numbers: 2 mirrors, 3 turns half way, 4 flips, 6 turns right, 8 turns left. */
@@ -110,7 +114,9 @@ export type Task =
   /** The pixels of a file, and what the cut-out network wants to see of it. */
   | { kind: "read"; file: Blob; previewSide?: number; planes?: boolean }
   /** The subject alone. `mask` is what the network returned. */
-  | { kind: "cut"; file: Raw; mask: Float32Array };
+  | { kind: "cut"; file: Raw; mask: Float32Array }
+  /** A cut-out and its original, small enough to paint on. */
+  | { kind: "canvas"; file: Raw; side: number };
 
 export interface InspectResult extends PictureInfo {
   preview?: Blob;
@@ -121,11 +127,20 @@ export interface ReadResult extends InspectResult {
   planes?: Float32Array<ArrayBuffer>;
 }
 
+export interface CanvasResult {
+  width: number;
+  height: number;
+  /** RGBA, both of the same size. */
+  cut: Uint8Array<ArrayBuffer>;
+  original: Uint8Array<ArrayBuffer>;
+}
+
 interface Results {
   make: PictureResult;
   inspect: InspectResult;
   read: ReadResult;
   cut: Raw;
+  canvas: CanvasResult;
 }
 
 export type TaskResult<T extends Task> = Results[T["kind"]];

@@ -32,7 +32,7 @@ export function usePictures(makeJob: MakeJob, wait?: number, preparation?: Prepa
   const remove = useCallback((id: number) => store.remove(id), [store]);
   const clear = useCallback(() => store.clear(), [store]);
 
-  return { items, current, choose: setChosen, add, remove, clear };
+  return { items, current, choose: setChosen, add, remove, clear, raw: store.raw, refresh: store.refresh };
 }
 
 export type Pictures = ReturnType<typeof usePictures>;

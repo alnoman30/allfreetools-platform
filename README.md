@@ -45,6 +45,7 @@ npm run dev
 - Rust code `engine/`-এ, আর কীভাবে build করতে হয় সেটা `engine/README.md`-এ। Site চালাতে Rust লাগে না।
 - একসাথে কয়েকটা ছবির কাজ চলে (`src/lib/image/pool.ts`), তাই page আটকে যায় না।
 - Background Remover প্রথমবার প্রায় ৫০ MB download করে (network আর তার runtime), তারপর browser সেটা রেখে দেয়।
+- Background Remover-এর "Fix by hand" brush: `src/components/image/retoucher.tsx` আর `src/lib/image/retouch.ts` (preview), `engine/src/matte.rs`-এর `retouch` (পুরো মাপের file)। হিসাব দুই জায়গায় এক, বদলালে দুটোই বদলাবেন।
 - Image Upscaler আর Background Remover "Pro" হিসেবে চিহ্নিত, কিন্তু payment নেই বলে এখন সবার জন্য খোলা।
 
 ## কোথায় কী আছে

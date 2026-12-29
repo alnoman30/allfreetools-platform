@@ -117,6 +117,12 @@ export class PictureStore {
     return raw;
   }
 
+  /** What the slow work made of a picture. */
+  raw = (id: number) => this.prepared.get(id)?.raw;
+
+  /** Makes one picture again, for settings that belong to it alone. */
+  refresh = (id: number) => void this.run(id);
+
   private async run(id: number) {
     const item = this.items.find((it) => it.id === id);
     if (!item || !this.makeJob) return;

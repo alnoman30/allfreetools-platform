@@ -32,6 +32,7 @@ export const image_pack: (a: number, b: number, c: number, d: number, e: number,
 export const image_pad: (a: number, b: number, c: number, d: number) => [number, number, number];
 export const image_profile: (a: number) => [number, number];
 export const image_resize: (a: number, b: number, c: number) => [number, number, number];
+export const image_retouch: (a: number, b: number, c: number, d: number) => [number, number, number];
 export const image_rgba: (a: number) => [number, number];
 export const image_transparent: (a: number) => number;
 export const image_width: (a: number) => number;

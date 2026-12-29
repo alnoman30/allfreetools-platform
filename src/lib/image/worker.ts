@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import init, { Image, strip } from "./engine/engine";
-import type { InspectResult, OutputFormat, PictureInfo, PictureJob, PictureResult, Raw, ReadResult, SizeRule, Task, TaskResult } from "./types";
+import type { CanvasResult, InspectResult, OutputFormat, PictureInfo, PictureJob, PictureResult, Raw, ReadResult, SizeRule, Task, TaskResult } from "./types";
 
 /**
  * Runs the Rust engine away from the page, so the page never freezes. One worker
@@ -25,7 +25,7 @@ self.onmessage = async ({ data }: MessageEvent<WorkerRequest>) => {
   try {
     await ready;
     const result = await run(task);
-    const heavy = "planes" in result && result.planes ? [result.planes.buffer] : [];
+    const heavy = "planes" in result && result.planes ? [result.planes.buffer] : "cut" in result ? [result.cut.buffer, result.original.buffer] : [];
     self.postMessage({ id, result } satisfies WorkerReply, heavy);
   } catch (error) {
     // After a crash inside WebAssembly its memory cannot be trusted any more.
@@ -44,6 +44,8 @@ function run(task: Task): Promise<TaskResult<Task>> {
       return read(task.file, task.previewSide, task.planes);
     case "cut":
       return cut(task.file, task.mask);
+    case "canvas":
+      return canvas(task.file, task.side);
   }
 }
 
@@ -144,6 +146,14 @@ async function make(file: Blob | Raw, job: PictureJob): Promise<PictureResult> {
         base.free();
       }
     }
+    if (!(file instanceof Blob) && file.original && job.strokes?.length) {
+      const original = await load(file.original);
+      try {
+        step(image.retouch(original, job.strokes));
+      } finally {
+        original.free();
+      }
+    }
     for (const turn of job.turns ?? []) image = image.orient(turn);
     if (job.crop) step(image.crop(job.crop.x, job.crop.y, job.crop.width, job.crop.height));
     if (job.trim) {
@@ -225,8 +235,22 @@ async function cut(file: Raw, mask: Float32Array): Promise<Raw> {
     const subject = image.cut(mask);
     const raw = unload(subject);
     subject.free();
-    return raw;
+    return { ...raw, original: file };
   } finally {
     image.free();
   }
+}
+
+async function canvas(file: Raw, side: number): Promise<CanvasResult> {
+  const scale = Math.min(1, side / Math.max(file.width, file.height));
+  const [width, height] = [Math.max(1, Math.round(file.width * scale)), Math.max(1, Math.round(file.height * scale))];
+  const small = async (raw: Raw) => {
+    const image = await load(raw);
+    const resized = image.resize(width, height);
+    image.free();
+    const pixels = resized.rgba() as Uint8Array<ArrayBuffer>;
+    resized.free();
+    return pixels;
+  };
+  return { width, height, cut: await small(file), original: await small(file.original!) };
 }

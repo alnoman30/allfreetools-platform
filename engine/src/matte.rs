@@ -212,3 +212,87 @@ pub fn bounds(picture: &Picture) -> [u32; 4] {
     }
     if right == 0 { [0, 0, picture.width, picture.height] } else { [left as u32, top as u32, (right - left) as u32, (bottom - top) as u32] }
 }
+
+/// Corrections painted by hand. `original` is the picture before the background was
+/// taken out, in the same size. Each stroke is a list of numbers: 1 to bring the
+/// original back or 0 to erase, the radius of the brush, how many points follow, and
+/// the points as x and y. Everything is measured in widths of the picture, so strokes
+/// painted on a small preview fit the full size.
+///
+/// src/lib/image/retouch.ts does the same for the preview. Change them together.
+pub fn retouch(cut: &Picture, original: &Picture, strokes: &[f32]) -> Result<Picture> {
+    if (cut.width, cut.height) != (original.width, original.height) {
+        return Err("The pictures have different sizes.".into());
+    }
+    let mut out = cut.with_pixels(cut.width, cut.height, 4, cut.to_rgba());
+    let (width, height) = (cut.width as usize, cut.height as usize);
+    let unit = cut.width as f32;
+    let mut rest = strokes;
+    while let [mode, radius, count, tail @ ..] = rest {
+        let (points, later) = tail.split_at_checked(*count as usize * 2).ok_or("A stroke is not complete.")?;
+        rest = later;
+        let points: Vec<[f32; 2]> = points.as_chunks::<2>().0.iter().map(|p| [p[0] * unit, p[1] * unit]).collect();
+        let radius = (radius * unit).max(0.5);
+        let soft = (radius * SOFT).max(1.0);
+        if points.is_empty() || points.iter().flatten().any(|v| !v.is_finite()) || !radius.is_finite() {
+            continue;
+        }
+        // Only the rectangle that the stroke can touch.
+        let span = |axis: usize, most: usize| {
+            let (low, high) = points.iter().fold((f32::MAX, f32::MIN), |(l, h), p| (l.min(p[axis]), h.max(p[axis])));
+            ((low - radius).floor().max(0.0) as usize).min(most)..((high + radius).ceil().max(0.0) as usize + 1).min(most)
+        };
+        let (across, down) = (span(0, width), span(1, height));
+        if across.is_empty() || down.is_empty() {
+            continue;
+        }
+        // A stroke that crosses itself still counts once, so its edge stays soft.
+        let mut cover = vec![0f32; across.len() * down.len()];
+        for i in 0..points.len() {
+            let (from, to) = (points[i.saturating_sub(1)], points[i]);
+            let part = |axis: usize, all: &std::ops::Range<usize>| {
+                let low = (from[axis].min(to[axis]) - radius).floor().max(0.0) as usize;
+                let high = (from[axis].max(to[axis]) + radius).ceil().max(0.0) as usize + 1;
+                low.max(all.start)..high.min(all.end)
+            };
+            let (dx, dy) = (to[0] - from[0], to[1] - from[1]);
+            let length = dx * dx + dy * dy;
+            for y in part(1, &down) {
+                for x in part(0, &across) {
+                    let (px, py) = (x as f32 + 0.5 - from[0], y as f32 + 0.5 - from[1]);
+                    let along = if length > 0.0 { ((px * dx + py * dy) / length).clamp(0.0, 1.0) } else { 0.0 };
+                    let (ex, ey) = (px - along * dx, py - along * dy);
+                    let far = (ex * ex + ey * ey).sqrt();
+                    let c = &mut cover[(y - down.start) * across.len() + x - across.start];
+                    *c = c.max(((radius - far) / soft).clamp(0.0, 1.0));
+                }
+            }
+        }
+        for (y, line) in down.clone().zip(cover.chunks_exact(across.len())) {
+            for (x, &c) in across.clone().zip(line) {
+                if c == 0.0 {
+                    continue;
+                }
+                let at = y * width + x;
+                let p = &mut out.data[at * 4..][..4];
+                let alpha = p[3] as f32;
+                if *mode == 0.0 {
+                    p[3] = (alpha * (1.0 - c) + 0.5) as u8;
+                    continue;
+                }
+                let o = &original.data[at * original.channels..][..original.channels];
+                let full = if original.channels == 4 { o[3] as f32 } else { 255.0 };
+                // Where nothing was left, the old color means nothing.
+                let mix = if alpha == 0.0 { 1.0 } else { c };
+                for i in 0..3 {
+                    p[i] = (p[i] as f32 + (o[i] as f32 - p[i] as f32) * mix + 0.5) as u8;
+                }
+                p[3] = (alpha + (full - alpha).max(0.0) * c + 0.5) as u8;
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// Part of the brush, from its edge inward, that fades out.
+const SOFT: f32 = 0.2;

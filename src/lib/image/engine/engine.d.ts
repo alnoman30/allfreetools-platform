@@ -52,6 +52,10 @@ export class Image {
      */
     pad(width: number, height: number, color: number): Image;
     resize(width: number, height: number): Image;
+    /**
+     * Corrections painted by hand, see `matte::retouch`.
+     */
+    retouch(original: Image, strokes: Float32Array | number[]): Image;
     rgba(): Uint8Array;
     readonly animated: boolean;
     readonly format: string;
@@ -126,6 +130,7 @@ export interface InitOutput {
     readonly image_pad: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly image_profile: (a: number) => [number, number];
     readonly image_resize: (a: number, b: number, c: number) => [number, number, number];
+    readonly image_retouch: (a: number, b: number, c: number, d: number) => [number, number, number];
     readonly image_rgba: (a: number) => [number, number];
     readonly image_transparent: (a: number) => number;
     readonly image_width: (a: number) => number;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Brush } from "lucide-react";
 
 import { Bench } from "@/components/image/bench";
 import { Compare } from "@/components/image/compare";
@@ -8,8 +9,10 @@ import { Start, useIntake } from "@/components/image/drop-area";
 import { ColorField, parseColor, Segmented, Setting, ToggleRow } from "@/components/image/fields";
 import { PictureList } from "@/components/image/picture-list";
 import type { MakeJob, PictureItem, Preparation } from "@/components/image/picture-store";
+import { Retoucher } from "@/components/image/retoucher";
 import { looks, plainColors } from "@/components/image/settings";
 import { resultName, usePictures } from "@/components/image/use-pictures";
+import { Button } from "@/components/ui/button";
 import { formatBytes } from "@/lib/format";
 import { removeBackground } from "@/lib/image/cutout";
 import type { OutputFormat } from "@/lib/image/types";
@@ -37,15 +40,21 @@ export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
   const [format, setFormat] = useState<OutputFormat>("png");
   const [trim, setTrim] = useState(false);
   const clear = paper === "transparent";
+  /** Strokes painted by hand, by picture. */
+  const [strokes] = useState(() => new Map<number, Float32Array>());
+  const [fixing, setFixing] = useState<number>();
+  const fixButton = useRef<HTMLButtonElement>(null);
+  const wasFixing = useRef(false);
 
   const makeJob = useCallback<MakeJob>(
-    () => ({
+    ({ id }) => ({
+      strokes: strokes.get(id),
       trim,
       fill: clear ? undefined : parseColor(paper),
       format,
       goal: format === "png" ? { kind: "exact" } : { kind: "look", value: looks.best },
     }),
-    [trim, clear, paper, format],
+    [strokes, trim, clear, paper, format],
   );
   const pictures = usePictures(makeJob, undefined, preparation);
   const { items, current, add } = pictures;
@@ -55,6 +64,12 @@ export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
     [clear],
   );
 
+  // Back to the button that opened the brushes.
+  useEffect(() => {
+    if (wasFixing.current && fixing === undefined) fixButton.current?.focus({ preventScroll: true });
+    wasFixing.current = fixing !== undefined;
+  }, [fixing]);
+
   if (!current) {
     return (
       <Start
@@ -63,6 +78,22 @@ export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
         title="Drop your photos here"
         button="Choose photos"
         hint="People, animals, products and cars work well. The first time, this tool downloads about 50 MB."
+      />
+    );
+  }
+
+  if (fixing === current.id) {
+    return (
+      <Retoucher
+        raw={pictures.raw(current.id)}
+        strokes={strokes.get(current.id)}
+        paper={paper}
+        onCancel={() => setFixing(undefined)}
+        onDone={(painted) => {
+          strokes.set(current.id, painted);
+          pictures.refresh(current.id);
+          setFixing(undefined);
+        }}
       />
     );
   }
@@ -93,6 +124,12 @@ export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
       list={items.length > 1 && <PictureList pictures={pictures} nameOf={nameOf} />}
       settings={
         <>
+          <Setting title="Something cut wrong?">
+            <Button ref={fixButton} variant="outline" className="w-full" disabled={!result || Boolean(progress)} onClick={() => setFixing(current.id)}>
+              <Brush strokeWidth={1.75} />
+              Fix by hand
+            </Button>
+          </Setting>
           <Setting title="New background">
             <ColorField
               label="New background"

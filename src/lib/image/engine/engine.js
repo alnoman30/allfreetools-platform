@@ -287,6 +287,22 @@ export class Image {
         return Image.__wrap(ret[0]);
     }
     /**
+     * Corrections painted by hand, see `matte::retouch`.
+     * @param {Image} original
+     * @param {Float32Array | number[]} strokes
+     * @returns {Image}
+     */
+    retouch(original, strokes) {
+        _assertClass(original, Image);
+        const ptr0 = passArrayF32ToWasm0(strokes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.image_retouch(this.__wbg_ptr, original.__wbg_ptr, ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return Image.__wrap(ret[0]);
+    }
+    /**
      * @returns {Uint8Array}
      */
     rgba() {

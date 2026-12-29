@@ -216,3 +216,34 @@ fn blending_and_bleeding() {
     let spread = Picture::new(9, 9, 4, data).unwrap().bleed();
     assert!(spread.data.as_chunks::<4>().0.iter().enumerate().all(|(i, p)| p[..3] == [200, 10, 10] && (p[3] == 255) == (i == 40)));
 }
+
+#[test]
+fn strokes_bring_back_and_erase() {
+    use image_engine::matte;
+    let original = scene(200, 100, 3);
+    // The left half is cut away.
+    let mut cut = original.to_rgba();
+    for (i, p) in cut.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        if i % 200 < 100 {
+            *p = [0, 0, 0, 0];
+        }
+    }
+    let cut = Picture::new(200, 100, 4, cut).unwrap();
+    // Back at the left, away at the right. Sizes are in widths of the picture.
+    let strokes = [1.0, 0.1, 2.0, 0.2, 0.25, 0.3, 0.25, 0.0, 0.1, 1.0, 0.8, 0.25];
+    let out = matte::retouch(&cut, &original, &strokes).unwrap();
+    let at = |p: &Picture, x: usize, y: usize| p.data[(y * 200 + x) * 4..][..4].to_vec();
+    let color = |x: usize, y: usize| [&original.data[(y * 200 + x) * 3..][..3], &[255]].concat();
+    assert_eq!(at(&out, 50, 50), color(50, 50));
+    assert_eq!(at(&out, 40, 40), color(40, 40));
+    assert_eq!(at(&out, 50, 80)[3], 0);
+    assert_eq!(at(&out, 160, 50)[3], 0);
+    assert_eq!(at(&out, 160, 80), color(160, 80));
+    // Soft at the rim, and nothing outside the brush.
+    assert!((1..255).contains(&at(&out, 50, 32)[3]), "{:?}", at(&out, 50, 32));
+    assert_eq!(at(&out, 120, 10), color(120, 10));
+    // Nothing painted, partly outside the picture, and a list that is cut short.
+    assert_eq!(matte::retouch(&cut, &original, &[]).unwrap().data, cut.data);
+    assert!(matte::retouch(&cut, &original, &[0.0, 0.3, 1.0, -0.1, 2.0]).is_ok());
+    assert!(matte::retouch(&cut, &original, &[1.0, 0.1, 5.0, 0.1]).is_err());
+}

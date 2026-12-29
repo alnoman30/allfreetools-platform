@@ -128,6 +128,10 @@ impl Image {
     pub fn cut(&self, mask: &[f32]) -> Result<Image, String> {
         matte::cut(&self.0, mask).map(Image)
     }
+    /// Corrections painted by hand, see `matte::retouch`.
+    pub fn retouch(&self, original: &Image, strokes: &[f32]) -> Result<Image, String> {
+        matte::retouch(&self.0, &original.0, strokes).map(Image)
+    }
     /// The rectangle around everything that can be seen: x, y, width, height.
     pub fn bounds(&self) -> Vec<u32> {
         matte::bounds(&self.0).to_vec()
