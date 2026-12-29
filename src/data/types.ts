@@ -1,0 +1,59 @@
+import type { IconName } from "@/lib/icons";
+
+/** The five families that decide a format chip's color. */
+export type FormatFamily = "document" | "image" | "media" | "text" | "data";
+
+/** One half of an in-out pair, for example { label: "PDF", family: "document" }. */
+export interface Format {
+  label: string;
+  family: FormatFamily;
+}
+
+export type Plan = "free" | "pro";
+
+/** "planned" tools are listed but not connected. "live" tools work. */
+export type ToolStatus = "planned" | "live";
+
+/** Which workspace layout the tool page loads. */
+export type Workspace = "document" | "image" | "media" | "text" | "form";
+
+/** Where the work happens. Drives the file label on every tool page. */
+export type Runtime = "browser" | "server";
+
+export interface Category {
+  slug: string;
+  name: string;
+  icon: IconName;
+  description: string;
+}
+
+export interface Tool {
+  slug: string;
+  category: string;
+  name: string;
+  description: string;
+  icon: IconName;
+  input: Format;
+  output: Format;
+  plan: Plan;
+  status: ToolStatus;
+  workspace: Workspace;
+  runtime: Runtime;
+  /** File extensions the tool accepts, without the dot. Empty when it takes no file, ["*"] for any file. */
+  accepts: readonly string[];
+  /** True when the tool works on several files at once. */
+  multiple: boolean;
+  /** Extra words people may type when looking for this tool. */
+  keywords: readonly string[];
+  /** Position in the Popular tools section. Set by the team, not by usage data. */
+  featured?: number;
+}
+
+/** Optional page copy for one tool, keyed by "category/slug". */
+export interface ToolContent {
+  /** Longer line under the title. Falls back to the tool description. */
+  lead?: string;
+  steps?: readonly { title: string; body: string }[];
+  faqs?: readonly { question: string; answer: string }[];
+  about?: readonly string[];
+}

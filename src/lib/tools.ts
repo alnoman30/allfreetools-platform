@@ -1,0 +1,70 @@
+import { categories } from "@/data/categories";
+import { tools } from "@/data/tools";
+import type { Category, Tool } from "@/data/types";
+
+/** All reads of the tool registry go through this file. */
+
+export const toolCount = tools.length;
+
+export const toolsByName: readonly Tool[] = [...tools].sort((a, b) => a.name.localeCompare(b.name, "en"));
+
+export const featuredTools: readonly Tool[] = tools
+  .filter((tool) => tool.featured)
+  .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+
+const byId = new Map(tools.map((tool) => [toolId(tool), tool]));
+const categoryBySlug = new Map<string, Category>(categories.map((category) => [category.slug, category]));
+
+export function toolId(tool: Pick<Tool, "category" | "slug">) {
+  return `${tool.category}/${tool.slug}`;
+}
+
+export function toolHref(tool: Pick<Tool, "category" | "slug">) {
+  return `/tools/${tool.category}/${tool.slug}/`;
+}
+
+export function categoryHref(slug: string) {
+  return `/tools/${slug}/`;
+}
+
+export function getTool(id: string) {
+  return byId.get(id);
+}
+
+export function getCategory(slug: string) {
+  return categoryBySlug.get(slug);
+}
+
+export function getToolsInCategory(slug: string) {
+  return toolsByName.filter((tool) => tool.category === slug);
+}
+
+export const categoriesWithCount = categories.map((category) => ({
+  ...category,
+  count: tools.filter((tool) => tool.category === category.slug).length,
+}));
+
+/** The reverse tool first, then the same category and the same kind of file. */
+export function getRelatedTools(tool: Tool, limit = 4): Tool[] {
+  const score = (other: Tool) => {
+    let points = 0;
+    if (other.category === tool.category) points += 2;
+    if (other.accepts.some((ext) => tool.accepts.includes(ext))) points += 2;
+    if (other.input.label === tool.output.label) points += 1;
+    // The way back is the most useful neighbor: PDF to Word next to Word to PDF.
+    if (other.input.label === tool.output.label && other.output.label === tool.input.label) points += 5;
+    if (other.featured) points += 1;
+    return points;
+  };
+  return toolsByName
+    .filter((other) => other !== tool)
+    .map((other) => ({ other, points: score(other) }))
+    .filter(({ points }) => points > 0)
+    .sort((a, b) => b.points - a.points)
+    .slice(0, limit)
+    .map(({ other }) => other);
+}
+
+export function plural(count: number, one: string, many = `${one}s`) {
+  return `${count} ${count === 1 ? one : many}`;
+}

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Design tokens. Names and values match the Figma variables one to one.
+ * Change a value here and it changes everywhere.
+ */
+:root {
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f8f7;
+  --bg-muted: #e9efee;
+  --bg-brand: #004b49;
+  --bg-brand-hover: #003b39;
+  --bg-brand-deep: #002b2a;
+  --bg-brand-tint: #eef6f5;
+  --bg-brand-soft: #dceeec;
+  --bg-accent: #ffc247;
+
+  /* Text */
+  --text-primary: #0a2e2d;
+  --text-secondary: #38504e;
+  --text-tertiary: #586b69;
+  --text-brand: #00605c;
+  --text-on-brand: #ffffff;
+  --text-on-brand-muted: #b5d8d4;
+  --text-on-accent: #0a2e2d;
+
+  /* Borders */
+  --border-default: #d5dfdd;
+  --border-strong: #b4c3c1;
+  --border-brand: #007a74;
+  --border-focus: #007a74;
+  --border-focus-on-brand: #ffc247;
+
+  /* File families, used by format chips only */
+  --family-document: #a8321a;
+  --family-document-soft: #fbe7e1;
+  --family-image: #1d57b0;
+  --family-image-soft: #e3ecfb;
+  --family-media: #762c82;
+  --family-media-soft: #f4e6f6;
+  --family-text: #00605c;
+  --family-text-soft: #dceeec;
+  --family-data: #7a5200;
+  --family-data-soft: #fbefd0;
+
+  /* Status */
+  --status-success: #17683a;
+  --status-success-soft: #dff3e6;
+  --status-error: #b42318;
+  --status-error-soft: #fde8e6;
+  --status-warning: #7a5200;
+  --status-warning-soft: #fbefd0;
+
+  /* Layout: phone first, then tablet, laptop and desktop */
+  --layout-margin: 1.25rem;
+  --layout-section: 3.5rem;
+  --layout-gutter: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-margin: 2rem;
+    --layout-section: 4.5rem;
+    --layout-gutter: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --layout-margin: 3rem;
+    --layout-section: 5.5rem;
+    --layout-gutter: 1.25rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root {
+    --layout-margin: 5rem;
+    --layout-section: 6.5rem;
+    --layout-gutter: 1.5rem;
+  }
+}
+
+@theme {
+  --breakpoint-xl: 75rem;
+  --breakpoint-2xl: 90rem;
+
+  --radius-chip: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --shadow-overlay: 0 24px 48px -12px rgb(0 43 42 / 0.2), 0 4px 12px -2px rgb(0 43 42 / 0.08);
+
+  --text-display: 2.125rem;
+  --text-display--line-height: 2.375rem;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 2.75rem;
+  --text-h1--line-height: 3rem;
+  --text-h1--letter-spacing: -0.025em;
+  --text-h2: 2rem;
+  --text-h2--line-height: 2.375rem;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.75rem;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: 1.0625rem;
+  --text-h4--line-height: 1.375rem;
+  --text-h4--letter-spacing: -0.005em;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.875rem;
+  --text-lead--letter-spacing: -0.005em;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-narrow: var(--font-archivo-narrow), var(--font-archivo), ui-sans-serif, sans-serif;
+
+  /* shadcn/ui names */
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--bg-page);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--bg-page);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--bg-brand);
+  --color-primary-foreground: var(--text-on-brand);
+  --color-secondary: var(--bg-page);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted: var(--bg-muted);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--bg-brand-tint);
+  --color-accent-foreground: var(--text-brand);
+  --color-destructive: var(--status-error);
+  --color-border: var(--border-default);
+  --color-input: var(--border-strong);
+  --color-ring: var(--border-focus);
+
+  /* Platform names */
+  --color-subtle: var(--bg-subtle);
+  --color-brand: var(--bg-brand);
+  --color-brand-hover: var(--bg-brand-hover);
+  --color-brand-deep: var(--bg-brand-deep);
+  --color-brand-tint: var(--bg-brand-tint);
+  --color-brand-soft: var(--bg-brand-soft);
+  --color-brand-line: var(--border-brand);
+  --color-brand-text: var(--text-brand);
+  --color-on-brand-muted: var(--text-on-brand-muted);
+  --color-tertiary: var(--text-tertiary);
+  --color-amber: var(--bg-accent);
+  --color-on-amber: var(--text-on-accent);
+
+  --color-family-document: var(--family-document);
+  --color-family-document-soft: var(--family-document-soft);
+  --color-family-image: var(--family-image);
+  --color-family-image-soft: var(--family-image-soft);
+  --color-family-media: var(--family-media);
+  --color-family-media-soft: var(--family-media-soft);
+  --color-family-text: var(--family-text);
+  --color-family-text-soft: var(--family-text-soft);
+  --color-family-data: var(--family-data);
+  --color-family-data-soft: var(--family-data-soft);
+
+  --color-success: var(--status-success);
+  --color-success-soft: var(--status-success-soft);
+  --color-error: var(--status-error);
+  --color-error-soft: var(--status-error-soft);
+  --color-warning: var(--status-warning);
+  --color-warning-soft: var(--status-warning-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-default);
+  }
+
+  html {
+    scroll-padding-top: 1.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="option"],
+  summary {
+    cursor: pointer;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  /* One focus style for the whole site: a white gap, then a petrol ring. */
+  :focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  .on-brand :focus-visible {
+    outline-color: var(--border-focus-on-brand);
+  }
+
+  /* Controls on a light panel inside a petrol area go back to the petrol ring. */
+  .on-brand .on-light :focus-visible {
+    outline-color: var(--border-focus);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Page column: the 1440 design width with its margin. */
+@utility shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
+}
+
+@utility section-y {
+  padding-block: var(--layout-section);
+}
+
+@utility gutter {
+  gap: var(--layout-gutter);
+}
+
+/* Hero headline: one style per screen size, as in Figma. */
+@utility hero-title {
+  font-weight: 600;
+  font-size: 2.125rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.03em;
+
+  @media (width < 23.5rem) {
+    font-size: 1.875rem;
+    line-height: 2.125rem;
+  }
+  @media (width >= 48rem) {
+    font-size: 3.5rem;
+    line-height: 3.625rem;
+  }
+  @media (width >= 64rem) {
+    font-size: 3.75rem;
+    line-height: 3.875rem;
+    letter-spacing: -0.035em;
+  }
+  @media (width >= 75rem) {
+    font-size: 4.25rem;
+    line-height: 4.375rem;
+  }
+  @media (width >= 90rem) {
+    font-size: 5rem;
+    line-height: 5.125rem;
+  }
+}
+
+@utility section-title {
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 2.375rem;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+
+  @media (width >= 64rem) {
+    font-size: 2.75rem;
+    line-height: 3rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* The joint. "in" ends in a point, "out" starts with the matching notch. */
+@utility joint-in {
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+}
+
+@utility joint-out {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7px 50%);
+}
