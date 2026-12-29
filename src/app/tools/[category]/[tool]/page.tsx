@@ -31,9 +31,10 @@ async function findTool(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = await findTool(params);
   if (!tool) return {};
+  const { title, lead } = getToolContent(tool);
   return {
-    title: tool.name,
-    description: getToolContent(tool).lead,
+    title,
+    description: lead,
     alternates: { canonical: toolHref(tool) },
     // A page for a tool that does not work yet should not be in search results.
     robots: tool.status === "live" ? undefined : { index: false, follow: true },

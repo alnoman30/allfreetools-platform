@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
 import { Check, RotateCcw, Share2, Trophy, Volume2, VolumeX } from "lucide-react";
 
 import { Coin, Face, FLIGHT, type CoinHandle } from "@/components/coin/coin";
@@ -31,6 +31,7 @@ import {
 } from "@/lib/coin/game";
 import { play, setSound, useSound } from "@/lib/coin/sound";
 import { randomBits } from "@/lib/random";
+import { useHash } from "@/lib/use-hash";
 import { cn } from "@/lib/utils";
 
 const SIDES = [0, 1] as const;
@@ -47,15 +48,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** The setup in the address, for people who open a shared link. */
 function useSharedSetup() {
-  const hash = useSyncExternalStore(
-    (onChange) => {
-      window.addEventListener("hashchange", onChange);
-      return () => window.removeEventListener("hashchange", onChange);
-    },
-    () => window.location.hash,
-    () => "",
-  );
-  return setupFromHash(hash);
+  return setupFromHash(useHash());
 }
 
 interface Result {

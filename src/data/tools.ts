@@ -3,8 +3,8 @@ import type { CategorySlug } from "./categories";
 import type { Format, FormatFamily, Plan, Runtime, Tool, ToolStatus, Workspace } from "./types";
 
 /**
- * The image tools, Flip a Coin and the QR code generator work. All others are SAMPLE DATA for
- * tools the platform plans to offer: they are "planned", their page says that they are
+ * The image tools, Flip a Coin, KG to LBS and the QR code generator work. All others are SAMPLE
+ * DATA for tools the platform plans to offer: they are "planned", their page says that they are
  * not connected yet, and search engines are told not to index it. Set `status: "live"`
  * once a tool works.
  *
@@ -64,6 +64,7 @@ export const tools: readonly Tool[] = [
     ["timestamp-converter", "Timestamp Converter", "Change Unix time to a date, and back.", "history", "n:Unix time", "n:Date", "", "epoch, unix"],
   ]),
   ...define("unit-converters", { workspace: "form", runtime: "browser" }, [
+    ["kg-to-lbs", "KG to LBS", "Turn kilograms into pounds and ounces, or pounds into kilograms.", "weight", "n:Kilograms", "n:Pounds", "", "kilograms to pounds, kilogram, kilo, kilos, kgs, lb, lbs to kg, pounds to kilograms, pound, ounces, oz, stone, weight converter, mass, body weight, luggage", { status: "live" }],
     ["unit-converter", "Unit Converter", "Convert length, weight, heat and volume.", "arrow-left-right", "n:Miles", "n:Kilometers", "", "metric, imperial, kg, lbs, feet"],
   ]),
   ...define("business-finance", { workspace: "form", runtime: "browser" }, [

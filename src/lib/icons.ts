@@ -44,6 +44,7 @@ import {
   Trash2,
   Type,
   WandSparkles,
+  Weight,
   WholeWord,
   Zap,
   type LucideIcon,
@@ -99,6 +100,7 @@ export const icons = {
   "trash-2": Trash2,
   type: Type,
   "wand-sparkles": WandSparkles,
+  weight: Weight,
   "whole-word": WholeWord,
   zap: Zap,
 } satisfies Record<string, LucideIcon>;

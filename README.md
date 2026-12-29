@@ -39,6 +39,7 @@ npm run dev
 | --- | --- |
 | Compressor, Resizer, PNG/JPG/WebP/HEIC converter, Crop, Watermark | `src/components/image/tools/` |
 | Flip a Coin | `src/components/coin/`, `src/lib/coin/`, `src/lib/random.ts` |
+| KG to LBS | `src/components/units/`, `src/lib/units/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
 | Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
@@ -89,9 +90,11 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
 
+**KG to LBS:** লেখা সংখ্যা পড়া আর দেখানো `src/lib/units/number.ts`-এ, ওজনের হিসাব `src/lib/units/weight.ts`-এ। নতুন converter (যেমন CM to Inches) বানালে `number.ts`-টাই ব্যবহার করুন, তাহলে "1,234.5" আর "70,5" সব জায়গায় একইভাবে কাজ করবে। তালিকায় কোন কোন ওজন থাকবে সেটা `src/components/units/weight-table.tsx`-এর `lists`-এ।
+
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়।
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
 

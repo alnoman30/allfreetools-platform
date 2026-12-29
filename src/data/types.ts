@@ -53,6 +53,8 @@ export interface Tool {
 
 /** Optional page copy for one tool, keyed by "category/slug". */
 export interface ToolContent {
+  /** For the browser tab and search results, when the name alone says too little. */
+  title?: string;
   /** Longer line under the title. Falls back to the tool description. */
   lead?: string;
   steps?: readonly { title: string; body: string }[];
