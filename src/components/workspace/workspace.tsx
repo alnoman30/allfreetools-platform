@@ -22,7 +22,7 @@ const apps: Record<string, React.ComponentType<ToolAppProps>> = {
   "image/webp-to-png": dynamic(() => import("@/components/image/tools/converter").then((m) => m.WebpToPng)),
   "image/heic-to-jpg": dynamic(() => import("@/components/image/tools/converter").then((m) => m.HeicToJpg)),
   "image/crop-image": dynamic(() => import("@/components/image/tools/cropper").then((m) => m.Cropper)),
-  "image/qr-code-generator": dynamic(() => import("@/components/image/tools/qr-maker").then((m) => m.QrMaker)),
+  "generators/qr-code-generator": dynamic(() => import("@/components/image/tools/qr-maker").then((m) => m.QrMaker)),
   "image/image-upscaler": dynamic(() => import("@/components/image/tools/upscaler").then((m) => m.Upscaler)),
   "image/background-remover": dynamic(() => import("@/components/image/tools/background-remover").then((m) => m.BackgroundRemover)),
   "image/watermark-image": dynamic(() => import("@/components/image/tools/watermarker").then((m) => m.Watermarker)),

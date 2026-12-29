@@ -5,8 +5,10 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Icon } from "@/components/tools/icon";
 import { ToolRow } from "@/components/tools/tool-row";
+import { Button } from "@/components/ui/button";
 import { categories } from "@/data/categories";
-import { categoriesWithCount, categoryHref, getCategory, getToolsInCategory, plural, toolId } from "@/lib/tools";
+import { categoriesWithCount, categoryHref, countLabel, getCategory, getToolsInCategory, toolCount, toolId } from "@/lib/tools";
+import { cn } from "@/lib/utils";
 
 interface Props {
   params: Promise<{ category: string }>;
@@ -25,6 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: category.name,
     description: category.description,
     alternates: { canonical: categoryHref(category.slug) },
+    // An empty list is of no use in a search engine.
+    ...(getToolsInCategory(category.slug).length ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -47,15 +51,26 @@ export default async function CategoryPage({ params }: Props) {
             <h1 className="section-title">{category.name}</h1>
             <p className="mt-2 text-muted-foreground md:mt-3 md:text-lead">{category.description}</p>
           </div>
-          <p className="text-muted-foreground md:text-lead">{plural(tools.length, "tool")}</p>
+          <p className="text-muted-foreground md:text-lead">{countLabel(tools.length)}</p>
         </div>
-        <ul className="@container mt-8 border-t lg:mt-10">
-          {tools.map((tool) => (
-            <li key={toolId(tool)}>
-              <ToolRow tool={tool} showCategory={false} />
-            </li>
-          ))}
-        </ul>
+        {tools.length > 0 ? (
+          <ul className="@container mt-8 border-t lg:mt-10">
+            {tools.map((tool) => (
+              <li key={toolId(tool)}>
+                <ToolRow tool={tool} showCategory={false} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="mt-8 flex flex-col items-center rounded-panel bg-subtle px-6 py-12 text-center lg:mt-10">
+            <Icon name={category.icon} className="size-9 text-brand-text" />
+            <p className="mt-4 text-h3 font-semibold">No tools here yet</p>
+            <p className="mt-2 max-w-100 text-muted-foreground">They will be listed on this page once they are built.</p>
+            <Button asChild variant="outline" className="mt-5">
+              <Link href="/tools/">See all {toolCount} tools</Link>
+            </Button>
+          </div>
+        )}
       </div>
 
       <section aria-labelledby="other-title" className="section-y bg-subtle">
@@ -66,12 +81,13 @@ export default async function CategoryPage({ params }: Props) {
           <ul className="mt-6 grid gap-x-6 border-t md:grid-cols-2 lg:grid-cols-3">
             {categoriesWithCount
               .filter((other) => other.slug !== category.slug)
-              .map((other) => (
-                <li key={other.slug} className="border-b">
+              .map((other, index) => (
+                // Eight are enough on phones: the footer right below has them all.
+                <li key={other.slug} className={cn("border-b", index >= 8 && "max-md:hidden")}>
                   <Link href={categoryHref(other.slug)} className="group flex h-15 items-center gap-4 px-1">
                     <Icon name={other.icon} className="size-5.5 text-brand-text" />
                     <span className="flex-1 font-medium group-hover:text-brand-text group-hover:underline">{other.name}</span>
-                    <span className="text-sm text-tertiary">{plural(other.count, "tool")}</span>
+                    <span className="text-sm text-tertiary">{countLabel(other.count)}</span>
                   </Link>
                 </li>
               ))}

@@ -15,7 +15,7 @@ export function FormWorkspace({ tool }: { tool: Tool }) {
       <p className="mt-2 max-w-100 text-muted-foreground">Its fields will be here when it is ready. You can look around the other tools meanwhile.</p>
       {category && (
         <Button asChild variant="outline" className="mt-5">
-          <Link href={categoryHref(category.slug)}>See all {category.name.toLowerCase().replace(/^(pdf|seo|ai)\b/, (word) => word.toUpperCase())}</Link>
+          <Link href={categoryHref(category.slug)}>More in {category.name}</Link>
         </Button>
       )}
     </div>

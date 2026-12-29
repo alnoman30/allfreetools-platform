@@ -46,10 +46,20 @@ export function getToolsInCategory(slug: string) {
   return toolsByName.filter((tool) => tool.category === slug);
 }
 
-export const categoriesWithCount = categories.map((category) => ({
+const counted = categories.map((category) => ({
   ...category,
   count: tools.filter((tool) => tool.category === category.slug).length,
 }));
+
+/** Every category, the ones without tools last. */
+export const categoriesWithCount = [...counted.filter(({ count }) => count > 0), ...counted.filter(({ count }) => count === 0)];
+
+/** Categories that have something to open. */
+export const filledCategories = counted.filter(({ count }) => count > 0);
+
+export function countLabel(count: number) {
+  return count ? plural(count, "tool") : "Coming soon";
+}
 
 /** The reverse tool first, then the same category and the same kind of file. */
 export function getRelatedTools(tool: Tool, limit = 4): Tool[] {

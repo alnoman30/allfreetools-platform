@@ -12,11 +12,22 @@ const isolated = [
 ];
 const forever = { key: "Cache-Control", value: "public, max-age=31536000, immutable" };
 
+// Pages that were listed in the sitemap under an older address.
+const moved = [
+  ["/tools/image/qr-code-generator/", "/tools/generators/qr-code-generator/"],
+  ["/tools/video/:tool*/", "/tools/video-audio/:tool*/"],
+  ["/tools/audio/:tool*/", "/tools/video-audio/:tool*/"],
+  ["/tools/developer/", "/tools/development/"],
+  ["/tools/document/", "/tools/pdf/"],
+  ["/tools/calculators/", "/tools/math/"],
+];
+
 const nextConfig: NextConfig = {
   // Tool URLs end with a slash: /tools/pdf/pdf-to-word/
   trailingSlash: true,
   // Where scripts/copy-runtime.mjs put ONNX Runtime.
   env: { ORT_PATH: `/ort/${version}/` },
+  redirects: async () => moved.map(([source, destination]) => ({ source, destination, permanent: true })),
   headers: async () => [
     { source: "/tools/image/background-remover/", headers: isolated },
     // Workers of an isolated page need the second header on their own files.

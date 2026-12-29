@@ -8,11 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { categories } from "@/data/categories";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { countOptions, emptyFilters, filterTools, hasFilters, LETTERS, serializeFilters, type ExplorerFilters } from "@/lib/explorer";
 import { fileExtension } from "@/lib/search";
-import { plural, toolCount, toolId } from "@/lib/tools";
+import { filledCategories, plural, toolCount, toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 const plans = [
@@ -83,7 +82,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
           <fieldset>
             <legend className="pb-1 text-sm leading-4.5 font-medium">Category</legend>
             <div className="grid gap-1">
-              {categories.map((category) => {
+              {filledCategories.map((category) => {
                 const checked = filters.categories.includes(category.slug);
                 return (
                   <FilterOption key={category.slug} label={category.name} count={counts.category.get(category.slug) ?? 0}>
@@ -170,7 +169,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
                   {filters.categories.length} categories
                 </option>
               )}
-              {categories.map((category) => (
+              {filledCategories.map((category) => (
                 <option key={category.slug} value={category.slug}>
                   {category.name} ({counts.category.get(category.slug)})
                 </option>
@@ -284,7 +283,7 @@ function describe(filters: ExplorerFilters, fileName: string | null, count: numb
 
 function FilterOption({ label, count, children }: { label: string; count: number; children: React.ReactNode }) {
   return (
-    <label className="flex h-9 cursor-pointer items-center gap-3 rounded-control px-2 text-sm transition-colors duration-120 hover:bg-accent">
+    <label className="flex min-h-9 cursor-pointer items-center gap-3 rounded-control px-2 py-1.5 text-sm transition-colors duration-120 hover:bg-accent">
       {children}
       <span className="flex-1 leading-5">{label}</span>
       <span className="text-tertiary">{count}</span>

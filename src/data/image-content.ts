@@ -178,7 +178,7 @@ export const imageContent: Record<string, ToolContent> = {
     ],
     about: ["A watermark tells people whose picture they are looking at, also after it has been shared a few times.", "White text at about 60% strength is easy to read on most photos without hiding them. On light pictures, use black."],
   },
-  "image/qr-code-generator": {
+  "generators/qr-code-generator": {
     lead: "Make a QR code for a link, Wi-Fi, a contact and more, in your own colors.",
     steps: [
       { title: "Choose what the code holds", body: "A link, text, Wi-Fi, a contact, an email or a phone number. Then fill in the fields." },

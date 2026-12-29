@@ -28,7 +28,7 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
         <span className="hidden w-full truncate text-sm text-muted-foreground @lg:block">{tool.description}</span>
         <IOPair input={tool.input} output={tool.output} className="@lg:hidden" />
       </span>
-      {showCategory && <span className="hidden w-32 shrink-0 text-sm text-tertiary @3xl:block">{getCategory(tool.category)?.name}</span>}
+      {showCategory && <span className="hidden w-42 shrink-0 text-sm text-tertiary @3xl:block">{getCategory(tool.category)?.name}</span>}
       <span className="hidden w-49 shrink-0 @lg:block">
         <IOPair input={tool.input} output={tool.output} />
       </span>

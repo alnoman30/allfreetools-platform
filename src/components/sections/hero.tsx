@@ -15,7 +15,7 @@ const shortcuts = [
   { id: "image/image-compressor", className: "max-md:order-1" },
   { id: "image/image-resizer", className: "max-xl:hidden" },
   { id: "text/word-counter", className: "max-md:order-3" },
-  { id: "developer/json-formatter", className: "max-xl:hidden" },
+  { id: "development/json-formatter", className: "max-xl:hidden" },
 ];
 
 export function Hero() {
