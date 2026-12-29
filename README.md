@@ -1,8 +1,8 @@
 # AllFreeTools
 
-৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৬টা নমুনা tool page।
+৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
 
-**১০টা Image tool আর QR Code Generator আসলেই কাজ করে।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**১০টা Image tool, QR Code Generator আর Flip a Coin আসলেই কাজ করে।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -33,11 +33,12 @@ npm run dev
 
 অন্য কোথাও host করলে `next.config.ts`-এর `headers` গুলো কাজ করছে কি না দেখে নিন। ওগুলো ছাড়াও সব চলে, শুধু graphics card নেই এমন device-এ Background Remover ধীর হয়।
 
-## Image tools
+## যে tool গুলো কাজ করে
 
 | Tool | Code |
 | --- | --- |
 | Compressor, Resizer, PNG/JPG/WebP/HEIC converter, Crop, Watermark | `src/components/image/tools/` |
+| Flip a Coin | `src/components/coin/`, `src/lib/coin/`, `src/lib/random.ts` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
 | Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
@@ -86,9 +87,11 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **নতুন category:** `src/data/categories.ts`-এ একটা object, তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
 
+**Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
+
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়।
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়।
 
 **কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
 

@@ -1,11 +1,13 @@
 import { getCategory, getRelatedTools } from "@/lib/tools";
 
+import { generatorContent } from "./generator-content";
 import { imageContent } from "./image-content";
 import type { Tool, ToolContent, Workspace } from "./types";
 
 /** Written per tool. Anything missing falls back to the defaults below. */
 const content: Record<string, ToolContent> = {
   ...imageContent,
+  ...generatorContent,
   "pdf/pdf-to-word": {
     lead: "Turn a PDF into a Word file you can edit. Works best with text PDFs, not scans.",
     steps: [

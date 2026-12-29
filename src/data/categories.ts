@@ -10,7 +10,7 @@ export const categories = [
   { slug: "date-time", name: "Date & Time", icon: "calendar-days", description: "Count days, work out ages and convert times." },
   { slug: "unit-converters", name: "Unit Converters", icon: "ruler", description: "Change length, weight, heat and volume units." },
   { slug: "business-finance", name: "Business & Finance", icon: "briefcase-business", description: "Work out loans, discounts and shared bills." },
-  { slug: "generators", name: "Generators & Randomizers", icon: "dices", description: "Make QR codes, random IDs and filler text." },
+  { slug: "generators", name: "Generators & Randomizers", icon: "dices", description: "Flip a coin, make QR codes, IDs and filler text." },
   { slug: "ai", name: "AI Tools", icon: "wand-sparkles", description: "Summarize, reword and translate text." },
   { slug: "text", name: "Writing & Text", icon: "type", description: "Count, clean, sort and check your writing." },
   { slug: "health-fitness", name: "Health & Fitness", icon: "heart-pulse", description: "Body mass index and other health numbers." },

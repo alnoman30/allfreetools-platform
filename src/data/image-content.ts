@@ -178,25 +178,6 @@ export const imageContent: Record<string, ToolContent> = {
     ],
     about: ["A watermark tells people whose picture they are looking at, also after it has been shared a few times.", "White text at about 60% strength is easy to read on most photos without hiding them. On light pictures, use black."],
   },
-  "generators/qr-code-generator": {
-    lead: "Make a QR code for a link, Wi-Fi, a contact and more, in your own colors.",
-    steps: [
-      { title: "Choose what the code holds", body: "A link, text, Wi-Fi, a contact, an email or a phone number. Then fill in the fields." },
-      { title: "Make it yours", body: "Pick the dots and colors, and add a logo if you like. After every change the code is read back, and you see if it would be hard to scan." },
-      { title: "Download", body: "PNG for screens, SVG for print." },
-    ],
-    faqs: [
-      { question: "Does the code expire?", answer: "No. Your link or text is stored in the code itself, so it works as long as the page behind the link does. We are not in between." },
-      { question: "Can I change the link later?", answer: "No. What is in the code stays in it. If the address may change, use a link on your own site that you can forward." },
-      { question: "Can I see how often it was scanned?", answer: "Not with this kind of code, because nothing is sent to us. You can add a tag to your link, such as ?from=poster, and look for it in your website’s own statistics." },
-      { question: "How large should I print it?", answer: "At least 2 cm wide for something people hold in their hand. For a poster, about a tenth of the distance people stand away. Keep the empty border, and test it with a phone before you print many." },
-      { question: "Is my Wi-Fi password safe?", answer: "It is put into the code in your browser and not sent to us. Anyone who can scan the code can read it, so only hang it where guests may see it." },
-    ],
-    about: [
-      "A QR code is text written as dots. Phones have read them with the normal camera for years, so nobody needs an app.",
-      "Part of the code is spare, so it still scans with a scratch or a logo on it. With a logo, this tool uses the strongest level, which can make up for about 30% of the code.",
-    ],
-  },
   "image/image-upscaler": {
     lead: "Enlarge small or blurry pictures 2 or 4 times, with sharper edges.",
     steps: [

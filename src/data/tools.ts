@@ -3,7 +3,7 @@ import type { CategorySlug } from "./categories";
 import type { Format, FormatFamily, Plan, Runtime, Tool, ToolStatus, Workspace } from "./types";
 
 /**
- * The image tools and the QR code generator work. All others are SAMPLE DATA for
+ * The image tools, Flip a Coin and the QR code generator work. All others are SAMPLE DATA for
  * tools the platform plans to offer: they are "planned", their page says that they are
  * not connected yet, and search engines are told not to index it. Set `status: "live"`
  * once a tool works.
@@ -72,6 +72,7 @@ export const tools: readonly Tool[] = [
     ["tip-calculator", "Tip Calculator", "Add a tip and split the bill.", "calculator", "n:Bill", "n:Total", "", "restaurant, split bill"],
   ]),
   ...define("generators", { workspace: "form", runtime: "browser" }, [
+    ["flip-a-coin", "Flip a Coin", "Get heads or tails, or put your own names on the coin.", "coins", "n:Two choices", "t:One answer", "", "heads or tails, coin toss, coin flip, coin flipper, toss a coin, best of 3, best of three, best of 5, random, decide, decision, yes or no, fifty fifty", { status: "live" }],
     ["qr-code-generator", "QR Code Generator", "Make a QR code from a link or some text.", "qr-code", "t:Link", "i:QR code", "", "barcode, scan, url", { featured: 8, status: "live" }],
     ["uuid-generator", "UUID Generator", "Create random unique IDs.", "plus", "n:Amount", "t:UUIDs", "", "guid, random id"],
     ["lorem-ipsum-generator", "Lorem Ipsum Generator", "Make filler text for a layout.", "type", "n:Length", "t:Text", "", "placeholder, dummy text"],
