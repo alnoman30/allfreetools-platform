@@ -11,7 +11,7 @@ export const generatorContent: Record<string, ToolContent> = {
     ],
     faqs: [
       { question: "Is it really 50/50?", answer: "Yes. Every flip is one random bit from your browser’s cryptographic generator, so both sides are equally likely. The result is fixed before the coin takes off, and the animation only shows it." },
-      { question: "How does best of 3 work?", answer: "You flip until one side has won twice, so after two or three flips there is a winner. Best of 5 needs three wins, best of 7 needs four. The circles next to the names show how far each side is." },
+      { question: "How does best of 3 work?", answer: "You flip three times, and the side that comes up most wins the match. Best of 5 is five flips and best of 7 is seven. The number is always odd, so there is never a tie." },
       { question: "Why did I get the same side five times in a row?", answer: "That is normal. A coin does not remember its last flip. In five flips, all five are the same about once in 16 tries." },
       { question: "Will my friend see the same result when I share the link?", answer: "No. The link holds the names and the rules, not the result, so everyone flips their own coin. To settle something together, flip on one screen that both of you can see." },
       { question: "Can I flip many coins at once?", answer: "Yes, up to 10,000. Up to ten are shown as coins, more as one dot per coin. You get the count and the share of each side." },

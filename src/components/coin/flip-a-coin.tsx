@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Check, RotateCcw, Share2, Volume2, VolumeX } from "lucide-react";
+import { Check, RotateCcw, Share2, Trophy, Volume2, VolumeX } from "lucide-react";
 
 import { Coin, Face, FLIGHT, type CoinHandle } from "@/components/coin/coin";
 import { DotField } from "@/components/coin/dot-field";
+import { WinningTail } from "@/components/coin/win";
 import { NumberField, Segmented, Setting } from "@/components/image/fields";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +14,7 @@ import {
   emptyScore,
   matchLine,
   matchWinner,
+  matchWins,
   MAX_COINS,
   NAME_LENGTH,
   setupFromHash,
@@ -29,7 +31,6 @@ import {
 } from "@/lib/coin/game";
 import { play, setSound, useSound } from "@/lib/coin/sound";
 import { randomBits } from "@/lib/random";
-import { plural } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 const SIDES = [0, 1] as const;
@@ -37,6 +38,9 @@ const ideas: readonly Pair<string>[] = [DEFAULT_NAMES, ["Yes", "No"], ["You", "M
 const amounts = [2, 5, 10, 100, 1000] as const;
 /** Coins that are tossed together land one shortly after the other. */
 const STAGGER = 55;
+/** After the last flip of a match: time to see it, then time for the tail to open. */
+const PAUSE = 650;
+const PARTY = 900;
 
 const number = (value: number) => value.toLocaleString("en-US");
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -70,7 +74,9 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
   const coins = mode === "many" ? setup.coins : 1;
 
   const [score, setScore] = useState<Score>(emptyScore);
-  const [wins, setWins] = useState<Pair<number>>([0, 0]);
+  /** The flips of the match so far. */
+  const [match, setMatch] = useState<readonly Side[]>([]);
+  const [champion, setChampion] = useState<Side>();
   const [result, setResult] = useState<Result>();
   const [thrown, setThrown] = useState<Uint8Array>();
   const [busy, setBusy] = useState(false);
@@ -80,14 +86,17 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
   const handles = useRef<(CoinHandle | null)[]>([]);
   /** Goes up when a toss is dropped, so that a late landing changes nothing. */
   const round = useRef(0);
+  const lastPress = useRef(0);
 
-  const winner = mode === "best" ? matchWinner(wins, best) : undefined;
+  /** All flips of the match are done. The coin then rests until someone starts a new match. */
+  const over = mode === "best" && match.length === Number(best);
 
   /** Clears the table, but not the score. */
   function clearTable() {
     round.current++;
     setBusy(false);
-    setWins([0, 0]);
+    setMatch([]);
+    setChampion(undefined);
     setResult(undefined);
     setThrown(undefined);
   }
@@ -98,10 +107,8 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
   }
 
   async function flip() {
-    if (busy) return;
+    if (busy || over) return;
     const turn = ++round.current;
-    const before = winner === undefined ? wins : ([0, 0] as const);
-    if (winner !== undefined) setWins(before);
     setBusy(true);
     setResult(undefined);
 
@@ -129,9 +136,9 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
     const total = addFlips(score, sides);
     setScore(total);
     setLandings((count) => count + 1);
-    setBusy(false);
 
     if (coins > 1) {
+      setBusy(false);
       const { count } = addFlips(emptyScore, sides);
       const [first, second] = shares(count);
       const lead = count[0] === count[1] ? undefined : count[0] > count[1] ? 0 : 1;
@@ -144,24 +151,50 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
 
     const side = sides[0] as Side;
     if (mode === "best") {
-      const after: Pair<number> = side ? [before[0], before[1] + 1] : [before[0] + 1, before[1]];
+      const after = [...match, side];
       const won = matchWinner(after, best);
-      setWins(after);
-      if (won !== undefined) play("win", { after: 0.42 });
-      setResult(won === undefined ? { side, title: names[side], note: matchLine(after, best, names) } : { side, title: `${names[won]} it is`, note: `${after[won]} to ${after[1 - won]} in best of ${best}` });
+      setMatch(after);
+      if (won === undefined) {
+        setBusy(false);
+        setResult({ side, title: names[side], note: matchLine(after, best, names) });
+        return;
+      }
+      setResult({ side, title: names[side], note: "That was the last flip" });
+      await wait(still ? 0 : PAUSE);
+      if (round.current !== turn) return;
+      const wins = matchWins(after);
+      play("win");
+      handles.current[0]?.present(won);
+      setChampion(won);
+      setLandings((count) => count + 1);
+      setResult({ side: won, title: `${names[won]} it is`, note: `${wins[won]} to ${wins[1 - won]} in best of ${best}` });
+      // A new match can only start once people have seen who won this one.
+      await wait(still ? 0 : PARTY);
+      if (round.current === turn) setBusy(false);
       return;
     }
+    setBusy(false);
     setResult({ side, title: names[side], note: total.run.length > 2 ? `${total.run.length} times in a row` : undefined });
   }
 
-  // The space bar flips, as long as the coin is in view and nothing else needs the key.
+  /** The large button: the next flip, or a clean start when the match is over. */
+  function press({ timeStamp }: { timeStamp: number }) {
+    const sincePress = timeStamp - lastPress.current;
+    lastPress.current = timeStamp;
+    if (busy) return;
+    if (!over) void flip();
+    // Someone who keeps tapping fast should not run past the winner into a new match.
+    else if (sincePress > 500) clearTable();
+  }
+
+  // The space bar works like the button, as long as the coin is in view and nothing else needs the key.
   const onSpace = useEffectEvent((event: KeyboardEvent) => {
     if (event.key !== " " || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.target instanceof Element && event.target.closest("input, textarea, select, button, a, summary, [role], [contenteditable]")) return;
     const box = stage.current?.getBoundingClientRect();
     if (!box || box.bottom < 120 || box.top > window.innerHeight - 120 || document.querySelector("[role=dialog], [role=alertdialog]")) return;
     event.preventDefault();
-    void flip();
+    press(event);
   });
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onSpace(event);
@@ -169,19 +202,22 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
     return () => document.removeEventListener("keydown", listener);
   }, []);
 
-  const label = coins > 1 ? `Flip ${number(coins)} coins` : winner !== undefined ? "Play again" : "Flip the coin";
+  const label = coins > 1 ? `Flip ${number(coins)} coins` : mode !== "best" ? "Flip the coin" : over ? "New match" : `Flip ${match.length + 1} of ${best}`;
 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_23.75rem] xl:gap-6">
       <div ref={stage} className="overflow-hidden rounded-panel border border-input bg-card">
-        <Board names={names} score={score} wins={mode === "best" ? wins : undefined} best={best} side={busy ? undefined : result?.side} />
+        <Board names={names} count={mode === "best" ? matchWins(match) : score.count} side={result?.side} champion={champion} />
 
-        <div className="relative bg-brand-tint px-4 pt-14 pb-6 md:px-6 md:pb-8">
+        {/* A match leaves room for the winner's tail below the row of flips. */}
+        <div className={cn("relative bg-brand-tint px-4 pb-6 md:px-6 md:pb-8", mode === "best" ? "pt-20" : "pt-14")}>
+          {mode === "best" && <Slots match={match} best={best} />}
           <SoundButton />
           {/* The whole table flips the coin. Keyboards and screen readers use the button below. */}
-          <div onClick={flip} className={cn("relative mx-auto grid h-62 max-w-170 place-items-center md:h-68", !busy && "cursor-pointer")}>
+          <div onClick={flip} className={cn("relative mx-auto grid h-62 max-w-170 place-items-center", mode === "best" ? "md:h-64" : "md:h-68", !busy && !over && "cursor-pointer")}>
             {coins === 1 ? (
               <span className="relative block size-46 md:size-52">
+                {champion !== undefined && <WinningTail side={champion} />}
                 {landings > 0 && result?.side !== undefined && (
                   <span key={landings} aria-hidden className={cn("coin-ripple absolute inset-0 rounded-full border-4", result.side ? "border-brand-line" : "border-amber")} />
                 )}
@@ -213,7 +249,7 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
 
           <div className="mt-4 flex flex-col items-center gap-3">
             {/* It stays in place and keeps the focus while the coin is in the air. */}
-            <Button className="h-14 w-full max-w-80 text-h4" onClick={flip}>
+            <Button className="h-14 w-full max-w-80 text-h4" onClick={press}>
               {label}
             </Button>
             <p className="text-sm text-tertiary pointer-coarse:hidden">or press the space bar</p>
@@ -274,7 +310,7 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
                   onChange={(next) => change({ best: next })}
                   options={(["3", "5", "7"] as const).map((value) => ({ value, label: `Best of ${value}` }))}
                 />
-                <p className="mt-2 text-sm text-tertiary">The first side with {Math.ceil(Number(best) / 2)} wins takes the match.</p>
+                <p className="mt-2 text-sm text-tertiary">{best} flips. The side that comes up most wins the match.</p>
               </div>
             )}
             {mode === "many" && (
@@ -343,9 +379,8 @@ function Table({ coins, handles }: { coins: number; handles: React.RefObject<(Co
   );
 }
 
-/** Both sides with their score. In a match every win fills one circle. */
-function Board({ names, score, wins, best, side }: { names: Pair<string>; score: Score; wins?: Pair<number>; best: BestOf; side?: Side }) {
-  const needed = Math.ceil(Number(best) / 2);
+/** Both sides with their score: of the match in a best of, of all flips otherwise. */
+function Board({ names, count, side, champion }: { names: Pair<string>; count: Pair<number>; side?: Side; champion?: Side }) {
   return (
     <div className="grid grid-cols-2 divide-x border-b">
       {SIDES.map((each) => (
@@ -357,23 +392,27 @@ function Board({ names, score, wins, best, side }: { names: Pair<string>; score:
           {/* Name above score on phones, next to it elsewhere. */}
           <div className={cn("flex min-w-0 flex-1 flex-col md:items-center md:justify-between md:gap-3", each ? "items-end md:flex-row-reverse" : "items-start md:flex-row")}>
             <span className="max-w-full truncate font-semibold md:text-h4">{names[each]}</span>
-            {wins ? (
-              <span className={cn("flex h-7 shrink-0 items-center gap-1", each === 1 && "flex-row-reverse")}>
-                <span className="sr-only">{plural(wins[each], "win")}</span>
-                {Array.from({ length: needed }, (_, index) => (
-                  <span
-                    key={index}
-                    aria-hidden
-                    className={cn("size-3 rounded-full border transition-colors duration-200", index < wins[each] ? (each ? "border-primary bg-primary" : "border-[#b97f1d] bg-amber") : "border-tertiary/60 bg-background")}
-                  />
-                ))}
-              </span>
-            ) : (
-              <span className="shrink-0 text-h3 font-semibold tabular-nums">{number(score.count[each])}</span>
-            )}
+            <span className={cn("flex shrink-0 items-center gap-2 text-h3 font-semibold tabular-nums", each === 1 && "flex-row-reverse")}>
+              {champion === each && <Trophy role="img" aria-label="Winner" className="winner-cup size-5 text-brand-text" strokeWidth={2} />}
+              {number(count[each])}
+            </span>
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** One place for every flip of the match. */
+function Slots({ match, best }: { match: readonly Side[]; best: BestOf }) {
+  return (
+    <div className="absolute top-3 left-4 flex h-10 items-center gap-1.5 md:left-6">
+      <span className="sr-only">
+        {match.length} of {best} flips done
+      </span>
+      {Array.from({ length: Number(best) }, (_, index) =>
+        index < match.length ? <Face key={index} side={match[index]} className="winner-cup size-6" /> : <span key={index} aria-hidden className="size-6 rounded-full border-2 border-dashed border-tertiary/50" />,
+      )}
     </div>
   );
 }
@@ -391,7 +430,7 @@ function SoundButton() {
       className="absolute top-3 right-3 z-1 flex h-10 items-center gap-2 rounded-control px-3 text-sm font-medium text-brand-text transition-colors duration-120 hover:bg-brand-soft"
     >
       <Icon aria-hidden className="size-5" strokeWidth={1.75} />
-      {on ? "Sound on" : "Sound off"}
+      <span className="max-[23rem]:sr-only">{on ? "Sound on" : "Sound off"}</span>
     </button>
   );
 }

@@ -22,6 +22,8 @@ const FALL = "cubic-bezier(0.33, 0, 0.66, 0.33)";
 export interface CoinHandle {
   /** Tosses the coin so that it lands with this side up. */
   flip: (side: Side, delay?: number) => void;
+  /** Lifts the coin and shows this side, turning it over when needed. */
+  present: (side: Side) => void;
 }
 
 interface CoinProps {
@@ -89,6 +91,16 @@ export function Coin({ ref, height = 42, depth = 5, shadow, className }: CoinPro
         ],
         timing,
       );
+    },
+    present(side) {
+      const from = up.current * 180;
+      const to = side * 180;
+      up.current = side;
+      if (!body.current || !lift.current) return;
+      body.current.style.transform = `rotateX(${to}deg)`;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (from !== to) body.current.animate([{ transform: `rotateX(${from}deg)` }, { transform: `rotateX(${side ? to : 360}deg)` }], { duration: 420, easing: "ease-in-out" });
+      lift.current.animate([{ transform: "scale(1)", easing: "ease-out" }, { transform: "scale(1.16)", offset: 0.4, easing: "ease-in-out" }, { transform: "scale(0.98)", offset: 0.75, easing: "ease-out" }, { transform: "scale(1)" }], { duration: 640 });
     },
   }));
 

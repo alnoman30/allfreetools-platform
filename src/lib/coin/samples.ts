@@ -58,7 +58,7 @@ export type SoundName = "toss" | "land" | "win";
 export const BOUNCES = [0, 0.24, 0.38] as const;
 
 export function makeSound(name: SoundName, rate: number): Float32Array<ArrayBuffer> {
-  const data = new Float32Array(Math.round(rate * { toss: 1.3, land: 0.9, win: 1.1 }[name]));
+  const data = new Float32Array(Math.round(rate * { toss: 1.3, land: 0.9, win: 1.6 }[name]));
   if (name === "toss") {
     knock(data, rate, 0, 0.16, 320, 0.006);
     ring(data, rate, { at: 0.004, pitch: 2950, gain: 0.17, decay: 0.34, spin: 6 });
@@ -73,8 +73,8 @@ export function makeSound(name: SoundName, rate: number): Float32Array<ArrayBuff
     [0.45, 0.5, 0.54, 0.572, 0.598].forEach((at, index) => ring(data, rate, { at, pitch: 2650 + index * 30, gain: 0.04 * 0.78 ** index, decay: 0.03 }));
   }
   if (name === "win") {
-    ring(data, rate, { at: 0, pitch: 1046.5, gain: 0.12, decay: 0.16 });
-    ring(data, rate, { at: 0.11, pitch: 1568, gain: 0.13, decay: 0.24 });
+    // Four rising notes, one for each part of the tail that opens.
+    [784, 988, 1175, 1568].forEach((pitch, index) => ring(data, rate, { at: index * 0.1, pitch, gain: 0.1, decay: index === 3 ? 0.3 : 0.14 }));
   }
   return data;
 }

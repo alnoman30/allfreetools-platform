@@ -65,20 +65,25 @@ export function shares(count: Pair<number>): Pair<number> {
   return [first, Math.round((100 - first) * step) / step];
 }
 
-export function matchWinner(wins: Pair<number>, best: BestOf): Side | undefined {
-  const needed = Math.ceil(Number(best) / 2);
-  if (wins[0] >= needed) return 0;
-  if (wins[1] >= needed) return 1;
+export function matchWins(match: readonly Side[]): Pair<number> {
+  const second = match.reduce<number>((sum, side) => sum + side, 0);
+  return [match.length - second, second];
 }
 
-/** One line about where the match stands. */
-export function matchLine(wins: Pair<number>, best: BestOf, names: Pair<string>) {
-  if (wins[0] === wins[1]) {
-    const deciding = wins[0] === Math.ceil(Number(best) / 2) - 1;
-    return `${wins[0]} to ${wins[1]}${deciding ? ", the next flip decides" : ""}`;
-  }
+/** A match always plays all its flips. Their number is odd, so there is no tie. */
+export function matchWinner(match: readonly Side[], best: BestOf): Side | undefined {
+  if (match.length < Number(best)) return undefined;
+  const wins = matchWins(match);
+  return wins[0] > wins[1] ? 0 : 1;
+}
+
+/** One line about where the match stands while flips are left. */
+export function matchLine(match: readonly Side[], best: BestOf, names: Pair<string>) {
+  const wins = matchWins(match);
+  if (wins[0] === wins[1]) return `${wins[0]} to ${wins[1]}${match.length === Number(best) - 1 ? ", the last flip decides" : ""}`;
   const ahead = wins[0] > wins[1] ? 0 : 1;
-  return `${wins[ahead]} to ${wins[1 - ahead]} for ${names[ahead]}`;
+  const safe = wins[ahead] > Number(best) / 2;
+  return `${wins[ahead]} to ${wins[1 - ahead]}${safe ? `, ${names[ahead]} can’t be caught` : ` for ${names[ahead]}`}`;
 }
 
 /**
