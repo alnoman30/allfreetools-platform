@@ -1,6 +1,6 @@
 export const site = {
-  /** Working name. Change it here and it changes across the site. */
-  name: "Kitform",
+  /** Change it here and it changes across the site. */
+  name: "AllFreeTools",
   title: "Everything You Need. One Simple Platform.",
   description: "Convert, edit, optimize and manage your files with powerful online tools.",
   /** Set NEXT_PUBLIC_SITE_URL in production so canonical links and the sitemap are right. */

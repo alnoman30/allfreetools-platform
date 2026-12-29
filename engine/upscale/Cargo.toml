@@ -1,0 +1,21 @@
+[package]
+name = "upscale-engine"
+version = "0.1.0"
+edition = "2024"
+description = "Runs the Real-ESRGAN general x4v3 network on parts of a picture."
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.131"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

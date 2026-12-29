@@ -1,1 +1,114 @@
+# AllFreeTools
 
+৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ১২টা category page আর ৯৬টা নমুনা tool page।
+
+**১১টা Image tool আসলেই কাজ করে।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+
+## চালানো
+
+Node.js 20.9 বা তার নতুন version লাগবে।
+
+```bash
+npm install
+npm run dev
+```
+
+তারপর browser-এ http://localhost:3000 খুলুন।
+
+| Command | কাজ |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Production build চালানো |
+| `npm run lint` | Code-এর নিয়ম পরীক্ষা |
+| `npm run typecheck` | TypeScript পরীক্ষা |
+
+## Vercel-এ তোলা
+
+1. Project টা GitHub-এ push করুন।
+2. Vercel-এ repo টা import করুন। কোনো setting বদলাতে হবে না।
+3. Environment variable দিন: `NEXT_PUBLIC_SITE_URL` = আপনার আসল domain, যেমন `https://example.com`। Canonical link আর sitemap এটা ব্যবহার করে।
+
+`npm run dev` আর `npm run build` নিজে থেকেই ONNX Runtime-এর file গুলো `public/ort`-এ copy করে নেয়।
+
+অন্য কোথাও host করলে `next.config.ts`-এর `headers` গুলো কাজ করছে কি না দেখে নিন। ওগুলো ছাড়াও সব চলে, শুধু graphics card নেই এমন device-এ Background Remover ধীর হয়।
+
+## Image tools
+
+| Tool | Code |
+| --- | --- |
+| Compressor, Resizer, PNG/JPG/WebP/HEIC converter, Crop, Watermark | `src/components/image/tools/` |
+| QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
+| Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
+| Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
+
+- Rust code `engine/`-এ, আর কীভাবে build করতে হয় সেটা `engine/README.md`-এ। Site চালাতে Rust লাগে না।
+- একসাথে কয়েকটা ছবির কাজ চলে (`src/lib/image/pool.ts`), তাই page আটকে যায় না।
+- Background Remover প্রথমবার প্রায় ৫০ MB download করে (network আর তার runtime), তারপর browser সেটা রেখে দেয়।
+- Image Upscaler আর Background Remover "Pro" হিসেবে চিহ্নিত, কিন্তু payment নেই বলে এখন সবার জন্য খোলা।
+
+## কোথায় কী আছে
+
+```text
+src/
+  app/                    Page আর route
+    tools/                /tools/, /tools/pdf/, /tools/pdf/pdf-to-word/
+    (info)/               Pricing, About, Contact, Privacy, Terms, Sign in
+    globals.css           সব রং, মাপ আর font size (Figma variable-এর সাথে এক)
+  components/
+    ui/                   shadcn/ui ধাঁচের button, dialog, switch...
+    sections/             Homepage-এর একেকটা অংশ
+    search/               Search bar, panel আর Ctrl K dialog
+    tools/                Tool card, row, filter তালিকা, file label
+    workspace/            Tool page-এর কাজের জায়গা (file, text, form)
+    image/                Image tool-এর interface
+  data/                   Tool, category, plan আর লেখা
+  lib/                    Search, filter, recent tools
+  lib/api/                Go API-এর জন্য type আর client
+  lib/image/, lib/qr/     Image engine-এর সাথে যোগাযোগ
+  config/site.ts          নাম, menu, file মোছার সময়
+engine/                   Rust code
+public/models/            দুটো neural network
+```
+
+## সাধারণ কাজ
+
+**নাম বদলানো:** `src/config/site.ts`-এ `name`। Logo: `src/components/brand/logo-mark.png`। Favicon: `src/app/favicon.ico`, `icon.png` আর `apple-icon.png`।
+
+**নতুন tool যোগ করা:** `src/data/tools.ts`-এ category-র নিচে একটা লাইন যোগ করুন।
+
+```ts
+["avif-to-png", "AVIF to PNG", "Change AVIF images into PNG files.", "file-image", "i:AVIF", "i:PNG", "avif", "convert, transparent"],
+```
+
+Search, filter, category page আর নিজের page, সব জায়গায় tool টা নিজে থেকেই চলে আসবে।
+
+**নতুন category:** `src/data/categories.ts`-এ একটা object, তারপর `tools.ts`-এ তার tool গুলো।
+
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়।
+
+**কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
+
+**Smooth scroll (Lenis):** `src/components/layout/smooth-scroll.tsx`। আরও ধীর বা দ্রুত করতে `new Lenis({ ... })`-এ `lerp` দিন: default `0.1`, ছোট সংখ্যা মানে আরও নরম। নতুন কোনো popup বা panel-এর নিজের scroll থাকলে তাতে `data-lenis-prevent` দিন।
+
+**Pro-র দাম বসানো:** `src/data/plans.ts`-এ `proPrice`, যেমন `{ amount: "$9", per: "month" }`। তখন "Price at launch"-এর জায়গায় দাম দেখাবে। Plan-এর সুবিধা আর তুলনার সারিও একই file-এ।
+
+**Popular tools বদলানো:** `tools.ts`-এ `featured` সংখ্যা। এটা হাতে সাজানো, ব্যবহারের হিসাব নয়।
+
+## Go API যুক্ত করা
+
+1. `NEXT_PUBLIC_API_URL` দিন (`.env.example` দেখুন)।
+2. `src/lib/api/types.ts`-এর type গুলো backend-এর সাথে মিলিয়ে নিন। এগুলো প্রস্তাব, চূড়ান্ত নয়।
+3. `src/components/workspace/file-workspace.tsx`-এর Start button-এ `createJob` আর `getJob` বসান। Uploading, Processing, Ready আর Failed অবস্থার UI `file-row.tsx`-এ তৈরি আছে।
+4. Tool টা সত্যি কাজ করলে `tools.ts`-এ `status: "live"` দিন। তখন Start button চালু হবে, আর page টা sitemap ও Google-এ যাবে।
+
+## Launch-এর আগে
+
+- [ ] `src/config/site.ts`-এ file মোছার সময় (`deletedAfter`) আর কী রাখা হয় (`kept`)
+- [ ] Privacy Policy, Terms আর Contact page-এর লেখা (এখন search engine থেকে লুকানো)
+- [ ] Pro-র দাম আর limit
+- [ ] Background Remover-এর network-এর licence (`engine/README.md` দেখুন): commercial ব্যবহারের অনুমতি পরিষ্কার নয়
+- [ ] HEIC খোলার জন্য HEVC patent-এর বিষয়ে আইনি মত
+- [ ] Homepage-এর "What happens to your file" অংশের চারটা কথা backend-এ সত্যি হওয়া: HTTPS upload, live progress, save করার আগে preview, আর নিজে থেকে file মুছে যাওয়া
+
+ব্যবহার করা software-এর licence: `public/licenses.txt`। Font: Archivo ও Archivo Narrow, SIL Open Font License (`src/app/fonts/OFL.txt`)।

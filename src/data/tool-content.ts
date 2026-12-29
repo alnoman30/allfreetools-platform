@@ -1,7 +1,11 @@
+import { getCategory, getRelatedTools } from "@/lib/tools";
+
+import { imageContent } from "./image-content";
 import type { Tool, ToolContent, Workspace } from "./types";
 
 /** Written per tool. Anything missing falls back to the defaults below. */
 const content: Record<string, ToolContent> = {
+  ...imageContent,
   "pdf/pdf-to-word": {
     lead: "Turn a PDF into a Word file you can edit. Works best with text PDFs, not scans.",
     steps: [
@@ -62,12 +66,55 @@ const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
   ],
 };
 
+/** "Page info" becomes "page info", and "PDF" stays "PDF". */
+const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
+
+const list = (words: readonly string[], last = "and") => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`);
+
+/**
+ * Questions that can be answered from the registry alone. They only say what is true
+ * for the tool as it is now, so a planned tool says that it does not work yet.
+ */
+function defaultFaqs(tool: Tool): NonNullable<ToolContent["faqs"]> {
+  const faqs = [];
+  if (tool.status === "planned") {
+    faqs.push({ question: "Can I use this tool already?", answer: "Not yet. This page shows how it will work. The tool itself still has to be connected." });
+  }
+  if (tool.accepts.length) {
+    const types = [...new Set(tool.accepts.map((type) => ({ jpeg: "JPG", htm: "HTML", heif: "HEIC" })[type] ?? type.toUpperCase()))];
+    faqs.push({
+      question: "Which files can I use?",
+      answer: `${tool.accepts[0] === "*" ? "Any kind of file." : `${list(types)} files.`} ${tool.multiple ? "You can add several at once." : "One file at a time."}`,
+    });
+  } else {
+    faqs.push({ question: "Do I need a file?", answer: `No. You only enter ${inSentence(tool.input.label)} on the page.` });
+  }
+  faqs.push(
+    tool.runtime === "browser"
+      ? { question: "Is anything uploaded?", answer: "No. This tool is made to run in your browser, so what you enter stays on your device." }
+      : { question: "Where does the work happen?", answer: "On our servers. The label on this page shows how your file is sent, when it is deleted and what is kept." },
+    tool.plan === "free"
+      ? { question: "Does it cost anything?", answer: "No. It is part of the free plan." }
+      : { question: "Does it cost anything?", answer: "It is part of the Pro plan. The pricing page shows what else is in it." },
+  );
+  return faqs;
+}
+
+function defaultAbout(tool: Tool): NonNullable<ToolContent["about"]> {
+  const near = getRelatedTools(tool, 3).map((other) => other.name);
+  const category = getCategory(tool.category)?.name;
+  return [
+    `${tool.description} What goes in: ${inSentence(tool.input.label)}. What comes out: ${inSentence(tool.output.label)}.`,
+    ...(category && near.length ? [`You find it under ${category}. Tools that go well with it: ${list(near)}.`] : []),
+  ];
+}
+
 export function getToolContent(tool: Tool) {
   const own = content[`${tool.category}/${tool.slug}`] ?? {};
   return {
     lead: own.lead ?? tool.description,
     steps: own.steps ?? defaultSteps[tool.workspace],
-    faqs: own.faqs ?? [],
-    about: own.about ?? [],
+    faqs: own.faqs ?? defaultFaqs(tool),
+    about: own.about ?? defaultAbout(tool),
   };
 }

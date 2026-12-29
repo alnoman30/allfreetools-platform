@@ -1,11 +1,46 @@
+import dynamic from "next/dynamic";
+
 import type { Tool } from "@/data/types";
+import { toolId } from "@/lib/tools";
 
 import { FileWorkspace } from "./file-workspace";
 import { FormWorkspace } from "./form-workspace";
 import { TextWorkspace } from "./text-workspace";
 
-/** Picks the workspace a tool needs. Add a case here for a new kind of tool. */
-export function Workspace({ tool }: { tool: Tool }) {
+/** What every finished tool receives. */
+export interface ToolAppProps {
+  /** The file label. Tools show it next to the drop area, until the work starts. */
+  aside: React.ReactNode;
+}
+
+/** Finished tools. Each is a download of its own, so a page only loads its tool. */
+const apps: Record<string, React.ComponentType<ToolAppProps>> = {
+  "image/image-compressor": dynamic(() => import("@/components/image/tools/compressor").then((m) => m.Compressor)),
+  "image/image-resizer": dynamic(() => import("@/components/image/tools/resizer").then((m) => m.Resizer)),
+  "image/png-to-jpg": dynamic(() => import("@/components/image/tools/converter").then((m) => m.PngToJpg)),
+  "image/jpg-to-png": dynamic(() => import("@/components/image/tools/converter").then((m) => m.JpgToPng)),
+  "image/webp-to-png": dynamic(() => import("@/components/image/tools/converter").then((m) => m.WebpToPng)),
+  "image/heic-to-jpg": dynamic(() => import("@/components/image/tools/converter").then((m) => m.HeicToJpg)),
+  "image/crop-image": dynamic(() => import("@/components/image/tools/cropper").then((m) => m.Cropper)),
+  "image/qr-code-generator": dynamic(() => import("@/components/image/tools/qr-maker").then((m) => m.QrMaker)),
+  "image/image-upscaler": dynamic(() => import("@/components/image/tools/upscaler").then((m) => m.Upscaler)),
+  "image/background-remover": dynamic(() => import("@/components/image/tools/background-remover").then((m) => m.BackgroundRemover)),
+  "image/watermark-image": dynamic(() => import("@/components/image/tools/watermarker").then((m) => m.Watermarker)),
+};
+
+/** Picks the workspace a tool needs. Add a finished tool to `apps` above. */
+export function Workspace({ tool, aside }: { tool: Tool; aside: React.ReactNode }) {
+  const App = apps[toolId(tool)];
+  if (App) return <App aside={aside} />;
+  return (
+    <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_23.75rem] xl:gap-12 2xl:gap-16">
+      <Placeholder tool={tool} />
+      {aside}
+    </div>
+  );
+}
+
+function Placeholder({ tool }: { tool: Tool }) {
   if (tool.workspace === "text") return <TextWorkspace tool={tool} />;
   if (tool.workspace === "form" || !tool.accepts.length) return <FormWorkspace tool={tool} />;
   return <FileWorkspace tool={tool} />;

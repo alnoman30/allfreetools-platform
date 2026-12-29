@@ -1,0 +1,53 @@
+/* tslint:disable */
+/* eslint-disable */
+
+/**
+ * A square of dots, row by row: 1 is dark. `repair` runs from 0 (7% may be covered)
+ * to 3 (30%). A higher level is used when it does not make the code larger.
+ * Returns nothing when the text is too long.
+ */
+export function encode(text: string, repair: number): Uint8Array | undefined;
+
+/**
+ * Reads a painted code back from RGBA pixels. `side` is the width of the picture in
+ * pixels and `cells` the width of the code in dots; `edge` dots of paper go around it.
+ *
+ * It measures every dot, so it notices a logo that hides too much, colors that are too
+ * close and a light code on dark paper. Nothing comes back when the code would not scan.
+ */
+export function read(rgba: Uint8Array | number[], side: number, cells: number, edge: number): string | undefined;
+
+export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
+
+export interface InitOutput {
+    readonly memory: WebAssembly.Memory;
+    readonly encode: (a: number, b: number, c: number) => [number, number];
+    readonly read: (a: number, b: number, c: number, d: number, e: number) => [number, number];
+    readonly __wbindgen_externrefs: WebAssembly.Table;
+    readonly __wbindgen_malloc: (a: number, b: number) => number;
+    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_start: () => void;
+}
+
+export type SyncInitInput = BufferSource | WebAssembly.Module;
+
+/**
+ * Instantiates the given `module`, which can either be bytes or
+ * a precompiled `WebAssembly.Module`.
+ *
+ * @param {{ module: SyncInitInput }} module - Passing `SyncInitInput` directly is deprecated.
+ *
+ * @returns {InitOutput}
+ */
+export function initSync(module: { module: SyncInitInput } | SyncInitInput): InitOutput;
+
+/**
+ * If `module_or_path` is {RequestInfo} or {URL}, makes a request and
+ * for everything else, calls `WebAssembly.instantiate` directly.
+ *
+ * @param {{ module_or_path: InitInput | Promise<InitInput> }} module_or_path - Passing `InitInput` directly is deprecated.
+ *
+ * @returns {Promise<InitOutput>}
+ */
+export default function __wbg_init (module_or_path?: { module_or_path: InitInput | Promise<InitInput> } | InitInput | Promise<InitInput>): Promise<InitOutput>;

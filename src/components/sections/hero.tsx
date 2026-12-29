@@ -1,11 +1,11 @@
-import Link from "next/link";
 
 import { HeroShapes } from "@/components/brand/hero-shapes";
 import { PhoneSearchButton } from "@/components/search/phone-search-button";
 import { ToolSearch } from "@/components/search/tool-search";
 import { Icon } from "@/components/tools/icon";
+import { ToolLink } from "@/components/tools/tool-link";
 import { site } from "@/config/site";
-import { getTool, toolHref } from "@/lib/tools";
+import { getTool } from "@/lib/tools";
 
 /** Fewer shortcuts on small screens. Phones also change the order so two fit on a line. */
 const shortcuts = [
@@ -44,13 +44,13 @@ export function Hero() {
               if (!tool) return null;
               return (
                 <li key={id} className={className}>
-                  <Link
-                    href={toolHref(tool)}
+                  <ToolLink
+                    tool={tool}
                     className="flex h-10 items-center gap-2 rounded-control border border-brand-line bg-brand-hover px-3 text-sm font-medium whitespace-nowrap transition-colors duration-120 hover:bg-brand-deep"
                   >
                     <Icon name={tool.icon} className="size-4.5 text-on-brand-muted" />
                     {tool.name}
-                  </Link>
+                  </ToolLink>
                 </li>
               );
             })}

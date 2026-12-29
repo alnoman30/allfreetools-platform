@@ -1,0 +1,34 @@
+[package]
+name = "image-engine"
+version = "0.1.0"
+edition = "2024"
+description = "Decodes, resizes, compresses and encodes images. Runs in the browser as WebAssembly, or natively on a server."
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fast_image_resize = "6.2.0"
+heic-rs = { version = "0.2.0", default-features = false, features = ["std"] }
+image-webp = "0.2.5"
+libwebp-sys = { version = "0.14.5", default-features = false }
+mozjpeg-rs = "0.10.0"
+oxipng = { version = "10.2.1", default-features = false, features = ["freestanding"] }
+png = "0.18.1"
+zune-core = "0.5"
+zune-jpeg = { version = "0.5.19", default-features = false, features = ["std"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+libm = "0.2"
+wasm-bindgen = "=0.2.131"
+
+[dev-dependencies]
+fast-ssim2 = "0.10.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

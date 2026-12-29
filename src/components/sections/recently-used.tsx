@@ -5,6 +5,7 @@ import { useId, useRef, useState } from "react";
 import { ChevronRight, Trash2 } from "lucide-react";
 
 import { Icon } from "@/components/tools/icon";
+import { ToolLink } from "@/components/tools/tool-link";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
@@ -54,8 +55,8 @@ export function RecentlyUsed() {
             <ul className="grid gap-3 md:grid-cols-2 md:gap-4">
               {entries.map(({ tool, openedAt }) => (
                 <li key={toolHref(tool)}>
-                  <Link
-                    href={toolHref(tool)}
+                  <ToolLink
+                    tool={tool}
                     className="group flex h-19 items-center gap-4 rounded-panel border px-4 transition-colors duration-120 hover:border-brand-line hover:bg-accent"
                   >
                     <Icon name={tool.icon} className="size-6 shrink-0 text-brand-text" />
@@ -64,7 +65,7 @@ export function RecentlyUsed() {
                       <span className="block text-sm text-tertiary">{openedLabel(openedAt)}</span>
                     </span>
                     <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary" strokeWidth={1.75} />
-                  </Link>
+                  </ToolLink>
                 </li>
               ))}
             </ul>

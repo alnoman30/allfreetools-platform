@@ -1,16 +1,23 @@
 import { categories } from "@/data/categories";
 import { tools } from "@/data/tools";
-import type { Category, Tool } from "@/data/types";
+import type { Category, Plan, Tool } from "@/data/types";
 
 /** All reads of the tool registry go through this file. */
 
 export const toolCount = tools.length;
+export const freeCount = tools.filter((tool) => tool.plan === "free").length;
 
 export const toolsByName: readonly Tool[] = [...tools].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 export const featuredTools: readonly Tool[] = tools
   .filter((tool) => tool.featured)
   .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+
+/** Tools of one plan: the ones that work first, then the popular ones. */
+export function getToolsInPlan(plan: Plan): Tool[] {
+  const rank = (tool: Tool) => (tool.status === "live" ? 0 : 100) + (tool.featured ?? 50);
+  return tools.filter((tool) => tool.plan === plan).sort((a, b) => rank(a) - rank(b));
+}
 
 const byId = new Map(tools.map((tool) => [toolId(tool), tool]));
 const categoryBySlug = new Map<string, Category>(categories.map((category) => [category.slug, category]));

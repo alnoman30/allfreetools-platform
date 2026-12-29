@@ -1,9 +1,12 @@
 {
-  "name": "kitform",
+  "name": "allfreetools",
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "runtime": "node scripts/copy-runtime.mjs",
+    "predev": "npm run runtime",
     "dev": "next dev",
+    "prebuild": "npm run runtime",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -15,6 +18,7 @@
     "lenis": "^1.3.32",
     "lucide-react": "^1.96.0",
     "next": "16.5.3",
+    "onnxruntime-web": "1.31.1",
     "radix-ui": "^1.10.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -43,6 +43,8 @@ export interface Tool {
   accepts: readonly string[];
   /** True when the tool works on several files at once. */
   multiple: boolean;
+  /** Needs a page of its own to use several processor cores. See next.config.ts. */
+  isolated?: boolean;
   /** Extra words people may type when looking for this tool. */
   keywords: readonly string[];
   /** Position in the Popular tools section. Set by the team, not by usage data. */

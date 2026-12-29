@@ -1,11 +1,11 @@
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 import { Icon } from "@/components/tools/icon";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
+import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
-import { getCategory, toolHref } from "@/lib/tools";
+import { getCategory } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,8 +15,8 @@ import { cn } from "@/lib/utils";
  */
 export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; showCategory?: boolean; className?: string }) {
   return (
-    <Link
-      href={toolHref(tool)}
+    <ToolLink
+      tool={tool}
       className={cn(
         "group flex min-h-19 items-center gap-4 border-b px-1 py-2 transition-colors duration-120 hover:bg-accent @lg:min-h-15 @lg:px-3",
         className,
@@ -36,6 +36,6 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
         <PlanBadge plan={tool.plan} />
       </span>
       <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary group-hover:text-brand-text" strokeWidth={1.75} />
-    </Link>
+    </ToolLink>
   );
 }

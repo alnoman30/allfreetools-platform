@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Written by engine/build.sh.
+    "src/lib/*/engine/**", "src/lib/image/upscale/engine*",
+    "engine/**",
+    // Copied from node_modules.
+    "public/ort/**",
   ]),
 ]);
 

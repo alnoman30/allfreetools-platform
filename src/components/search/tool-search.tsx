@@ -10,6 +10,7 @@ import { Icon } from "@/components/tools/icon";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { Button } from "@/components/ui/button";
+import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
 import { useRecentTools } from "@/lib/recent-tools";
 import { fileExtension, searchTools, toolsForExtension } from "@/lib/search";
@@ -118,7 +119,10 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
       setActive(current === -1 && step === -1 ? options.length - 1 : (current + step + options.length) % options.length);
     } else if (event.key === "Enter" && open && options[current]) {
       event.preventDefault();
-      go(toolHref(options[current]));
+      const tool = options[current];
+      // See components/tools/tool-link.tsx.
+      if (tool.isolated) location.assign(toolHref(tool));
+      else go(toolHref(tool));
     } else if (event.key === "Escape" && variant === "hero" && open) {
       event.preventDefault();
       setOpen(false);
@@ -329,9 +333,9 @@ function ToolOption({
   onOpen: () => void;
 }) {
   return (
-    <Link
+    <ToolLink
       id={id}
-      href={toolHref(tool)}
+      tool={tool}
       prefetch={false}
       role="option"
       aria-selected={active}
@@ -354,7 +358,7 @@ function ToolOption({
         <PlanBadge plan={tool.plan} />
       </span>
       <CornerDownLeft aria-hidden className={cn("size-4.5 shrink-0 text-tertiary max-md:hidden", !active && "invisible")} strokeWidth={1.75} />
-    </Link>
+    </ToolLink>
   );
 }
 

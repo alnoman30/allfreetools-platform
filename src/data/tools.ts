@@ -2,9 +2,9 @@ import type { IconName } from "@/lib/icons";
 import type { Format, FormatFamily, Plan, Runtime, Tool, ToolStatus, Workspace } from "./types";
 
 /**
- * SAMPLE DATA. These entries describe tools the platform plans to offer.
- * Every tool starts as "planned": its page says it is not connected yet, and
- * search engines are told not to index it. Set `status: "live"` once it works.
+ * The image tools work. All others are SAMPLE DATA for tools the platform plans to
+ * offer: they are "planned", their page says that they are not connected yet, and
+ * search engines are told not to index it. Set `status: "live"` once a tool works.
  *
  * To add a tool, add one row under its category. It then appears in search, its
  * category, the A to Z list, the sitemap (when live) and on its own page.
@@ -22,7 +22,7 @@ type Row = [
   output: string,
   accepts?: string,
   keywords?: string,
-  extra?: { plan?: Plan; workspace?: Workspace; runtime?: Runtime; status?: ToolStatus; multiple?: boolean; featured?: number },
+  extra?: { plan?: Plan; workspace?: Workspace; runtime?: Runtime; status?: ToolStatus; multiple?: boolean; featured?: number; isolated?: boolean },
 ];
 
 function format(value: string): Format {
@@ -30,7 +30,7 @@ function format(value: string): Format {
   return { family: F[family], label };
 }
 
-function define(category: string, defaults: { workspace: Workspace; runtime: Runtime }, rows: Row[]): Tool[] {
+function define(category: string, defaults: { workspace: Workspace; runtime: Runtime; status?: ToolStatus }, rows: Row[]): Tool[] {
   return rows.map(([slug, name, description, icon, input, output, accepts = "", keywords = "", extra = {}]) => ({
     slug,
     category,
@@ -45,12 +45,13 @@ function define(category: string, defaults: { workspace: Workspace; runtime: Run
     plan: extra.plan ?? "free",
     workspace: extra.workspace ?? defaults.workspace,
     runtime: extra.runtime ?? defaults.runtime,
-    status: extra.status ?? "planned",
+    status: extra.status ?? defaults.status ?? "planned",
+    ...(extra.isolated ? { isolated: true } : {}),
     ...(extra.featured ? { featured: extra.featured } : {}),
   }));
 }
 
-const IMG = "jpg jpeg png webp";
+const IMG = "jpg jpeg png webp heic heif avif";
 const VID = "mp4 mov webm avi mkv";
 const AUD = "mp3 wav m4a ogg flac";
 
@@ -69,18 +70,18 @@ export const tools: readonly Tool[] = [
     ["watermark-pdf", "Watermark PDF", "Put text or a logo on every page.", "file-text", "d:PDF", "d:PDF", "pdf", "stamp, logo, draft"],
     ["crop-pdf", "Crop PDF", "Trim the margins of PDF pages.", "scaling", "d:PDF", "d:PDF", "pdf", "margins, trim"],
   ]),
-  ...define("image", { workspace: "image", runtime: "server" }, [
-    ["image-compressor", "Image Compressor", "Cut image file size and keep it looking good.", "image-down", "i:Image", "i:Smaller image", IMG, "compress, reduce, optimize, kb, shrink photo", { featured: 4 }],
-    ["image-resizer", "Image Resizer", "Change an image to the exact size you need.", "scaling", "i:Image", "i:Resized image", IMG, "dimensions, pixels, scale, width, height", { featured: 5 }],
-    ["png-to-jpg", "PNG to JPG", "Change PNG images into JPG files.", "file-image", "i:PNG", "i:JPG", "png", "convert, jpeg", { featured: 6 }],
-    ["jpg-to-png", "JPG to PNG", "Change JPG images into PNG files.", "images", "i:JPG", "i:PNG", "jpg jpeg", "convert, jpeg, transparent", { featured: 7 }],
+  ...define("image", { workspace: "image", runtime: "browser", status: "live" }, [
+    ["image-compressor", "Image Compressor", "Cut image file size and keep it looking good.", "image-down", "i:Image", "i:Smaller image", IMG, "compress, reduce, optimize, kb, shrink photo", { featured: 4, multiple: true }],
+    ["image-resizer", "Image Resizer", "Change an image to the exact size you need.", "scaling", "i:Image", "i:Resized image", IMG, "dimensions, pixels, scale, width, height", { featured: 5, multiple: true }],
+    ["png-to-jpg", "PNG to JPG", "Change PNG images into JPG files.", "file-image", "i:PNG", "i:JPG", "png", "convert, jpeg", { featured: 6, multiple: true }],
+    ["jpg-to-png", "JPG to PNG", "Change JPG images into PNG files.", "images", "i:JPG", "i:PNG", "jpg jpeg", "convert, jpeg, transparent", { featured: 7, multiple: true }],
     ["qr-code-generator", "QR Code Generator", "Make a QR code from a link or some text.", "qr-code", "t:Link", "i:QR code", "", "barcode, scan, url", { featured: 8, workspace: "form", runtime: "browser" }],
     ["crop-image", "Crop Image", "Cut an image down to the part you want.", "scaling", "i:Image", "i:Image", IMG, "trim, cut, aspect ratio"],
-    ["webp-to-png", "WebP to PNG", "Open WebP images anywhere by saving as PNG.", "file-image", "i:WebP", "i:PNG", "webp", "convert"],
-    ["heic-to-jpg", "HEIC to JPG", "Turn iPhone photos into JPG files.", "file-image", "i:HEIC", "i:JPG", "heic heif", "iphone, apple photo, convert"],
-    ["watermark-image", "Watermark Image", "Add text or a logo over an image.", "image", "i:Image", "i:Image", IMG, "logo, copyright, stamp"],
-    ["image-upscaler", "Image Upscaler", "Make a small image larger and sharper.", "scaling", "i:Image", "i:Larger image", IMG, "enlarge, enhance, increase resolution", { plan: "pro" }],
-    ["background-remover", "Background Remover", "Cut the subject out of its background.", "scissors", "i:Photo", "i:PNG", IMG, "remove bg, transparent, cutout", { plan: "pro" }],
+    ["webp-to-png", "WebP to PNG", "Open WebP images anywhere by saving as PNG.", "file-image", "i:WebP", "i:PNG", "webp", "convert", { multiple: true }],
+    ["heic-to-jpg", "HEIC to JPG", "Turn iPhone photos into JPG files.", "file-image", "i:HEIC", "i:JPG", "heic heif", "iphone, apple photo, convert", { multiple: true }],
+    ["watermark-image", "Watermark Image", "Add text or a logo over an image.", "image", "i:Image", "i:Image", IMG, "logo, copyright, stamp", { multiple: true }],
+    ["image-upscaler", "Image Upscaler", "Make a small image larger and sharper.", "scaling", "i:Image", "i:Larger image", IMG, "enlarge, enhance, increase resolution", { plan: "pro", multiple: true }],
+    ["background-remover", "Background Remover", "Cut the subject out of its background.", "scissors", "i:Photo", "i:PNG", IMG, "remove bg, transparent, cutout", { plan: "pro", multiple: true, isolated: true }],
   ]),
   ...define("video", { workspace: "media", runtime: "server" }, [
     ["video-converter", "Video Converter", "Change a video to MP4, MOV, WebM and more.", "clapperboard", "m:Video", "m:MP4", VID, "mp4, mov, avi, convert"],

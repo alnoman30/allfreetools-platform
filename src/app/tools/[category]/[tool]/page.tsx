@@ -68,9 +68,8 @@ export default async function ToolPage({ params }: Props) {
             <PlanBadge plan={tool.plan} />
           </p>
         </div>
-        <div className="mt-8 grid items-start gap-6 lg:mt-10 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_23.75rem] xl:gap-12 2xl:gap-16">
-          <Workspace tool={tool} />
-          <FileLabel tool={tool} />
+        <div className="mt-8 lg:mt-10">
+          <Workspace tool={tool} aside={<FileLabel tool={tool} />} />
         </div>
       </div>
 
@@ -88,30 +87,26 @@ export default async function ToolPage({ params }: Props) {
         </ol>
       </Block>
 
-      {content.faqs.length > 0 && (
-        <Block title="Questions">
-          {content.faqs.map((faq, index) => (
-            <details key={faq.question} open={index === 0} className="group border-b lg:first:-mt-5">
-              <summary className="flex list-none items-center justify-between gap-4 rounded-chip py-5 text-h4 font-semibold hover:text-brand-text [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <Plus aria-hidden className="size-5 shrink-0 text-brand-text group-open:hidden" strokeWidth={1.75} />
-                <Minus aria-hidden className="hidden size-5 shrink-0 text-brand-text group-open:block" strokeWidth={1.75} />
-              </summary>
-              <p className="-mt-2 max-w-170 pb-5 text-muted-foreground">{faq.answer}</p>
-            </details>
-          ))}
-        </Block>
-      )}
+      <Block title="Questions">
+        {content.faqs.map((faq, index) => (
+          <details key={faq.question} open={index === 0} className="group border-b lg:first:-mt-5">
+            <summary className="flex list-none items-center justify-between gap-4 rounded-chip py-5 text-h4 font-semibold hover:text-brand-text [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <Plus aria-hidden className="size-5 shrink-0 text-brand-text group-open:hidden" strokeWidth={1.75} />
+              <Minus aria-hidden className="hidden size-5 shrink-0 text-brand-text group-open:block" strokeWidth={1.75} />
+            </summary>
+            <p className="-mt-2 max-w-170 pb-5 text-muted-foreground">{faq.answer}</p>
+          </details>
+        ))}
+      </Block>
 
-      {content.about.length > 0 && (
-        <Block title="About this tool">
-          <div className="max-w-180 space-y-4 text-muted-foreground">
-            {content.about.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </Block>
-      )}
+      <Block title="About this tool">
+        <div className="max-w-180 space-y-4 text-muted-foreground">
+          {content.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Block>
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="bg-subtle py-14 lg:py-18">

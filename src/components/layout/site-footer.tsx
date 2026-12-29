@@ -35,7 +35,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="mt-12 border-t border-brand-line/60 pt-6 text-sm text-on-brand-muted lg:mt-16">
-          © {new Date().getFullYear()} {site.name} (working name)
+          © {new Date().getFullYear()} {site.name}
         </p>
       </div>
     </footer>
