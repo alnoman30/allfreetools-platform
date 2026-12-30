@@ -14,7 +14,7 @@ export function Logo({ onBrand = false, className }: { onBrand?: boolean; classN
   return (
     <span className={cn("inline-flex items-center gap-2.5 align-top", className)}>
       <LogoMark />
-      <span className={cn("text-h3 font-semibold", onBrand ? "text-primary-foreground" : "text-foreground")}>{site.name}</span>
+      <span className={cn("text-h3 font-semibold", onBrand ? "text-primary-foreground" : "text-foreground over-hero:text-primary-foreground")}>{site.name}</span>
     </span>
   );
 }

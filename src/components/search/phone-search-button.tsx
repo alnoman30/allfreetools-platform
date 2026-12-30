@@ -18,7 +18,7 @@ export function PhoneSearchButton({ className }: { className?: string }) {
       <span aria-hidden className="flex-1 truncate text-tertiary">
         Try “resize photo”
       </span>
-      <span className="flex h-11 items-center rounded-control bg-primary px-5 leading-5 font-medium text-primary-foreground">
+      <span className="flex h-11 items-center rounded-control bg-amber px-5 leading-5 font-medium text-on-amber max-[23rem]:px-3.5">
         Search<span className="sr-only"> tools</span>
       </span>
     </button>

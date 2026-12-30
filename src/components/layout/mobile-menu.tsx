@@ -17,7 +17,7 @@ export function MobileMenu() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Open menu" className="-mr-2 text-foreground md:-mr-2.5 lg:hidden">
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="-mr-2 text-foreground md:-mr-2.5 lg:hidden over-hero:text-primary-foreground over-hero:hover:bg-white/10">
           <Menu strokeWidth={1.75} />
         </Button>
       </DialogTrigger>

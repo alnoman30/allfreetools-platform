@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* The site header while it lies on the homepage hero. Without :has() it stays a white bar above it. */
+@custom-variant over-hero (body:has([data-hero]) &:is(.site-header, .site-header *));
+
 /*
  * Design tokens. Names and values match the Figma variables one to one.
  * Change a value here and it changes everywhere.
@@ -16,6 +19,12 @@
   --bg-brand-tint: #eef6f5;
   --bg-brand-soft: #dceeec;
   --bg-accent: #ffc247;
+
+  /* Hero stripes between the petrol and the amber */
+  --stripe-teal: #2b9a90;
+  --stripe-aqua: #7cc4ba;
+  --stripe-mint: #cfe8e4;
+  --stripe-cream: #fdf0cf;
 
   /* Text */
   --text-primary: #0a2e2d;
@@ -151,6 +160,11 @@
   --color-amber: var(--bg-accent);
   --color-on-amber: var(--text-on-accent);
 
+  --color-stripe-teal: var(--stripe-teal);
+  --color-stripe-aqua: var(--stripe-aqua);
+  --color-stripe-mint: var(--stripe-mint);
+  --color-stripe-cream: var(--stripe-cream);
+
   --color-family-document: var(--family-document);
   --color-family-document-soft: var(--family-document-soft);
   --color-family-image: var(--family-image);
@@ -207,6 +221,11 @@
     outline-color: var(--border-focus-on-brand);
   }
 
+  /* On its own, because a browser without :has() drops the whole rule. */
+  body:has([data-hero]) .site-header :focus-visible {
+    outline-color: var(--border-focus-on-brand);
+  }
+
   /* Controls on a light panel inside a petrol area go back to the petrol ring. */
   .on-brand .on-light :focus-visible {
     outline-color: var(--border-focus);
@@ -239,33 +258,20 @@
   gap: var(--layout-gutter);
 }
 
-/* Hero headline: one style per screen size, as in Figma. */
+/* Hero headline: grows with the screen, and stays small enough on low ones. */
 @utility hero-title {
   font-weight: 600;
-  font-size: 2.125rem;
-  line-height: 2.375rem;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 9.5vw, 2.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 
-  @media (width < 23.5rem) {
-    font-size: 1.875rem;
-    line-height: 2.125rem;
-  }
   @media (width >= 48rem) {
-    font-size: 3.5rem;
-    line-height: 3.625rem;
+    font-size: 4.125rem;
+    line-height: 0.99;
+    letter-spacing: -0.045em;
   }
   @media (width >= 64rem) {
-    font-size: 3.75rem;
-    line-height: 3.875rem;
-    letter-spacing: -0.035em;
-  }
-  @media (width >= 75rem) {
-    font-size: 4.25rem;
-    line-height: 4.375rem;
-  }
-  @media (width >= 90rem) {
-    font-size: 5rem;
-    line-height: 5.125rem;
+    font-size: clamp(3.5rem, min(5.9vw, 9.4svh), 6.75rem);
   }
 }
 

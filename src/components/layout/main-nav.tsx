@@ -20,7 +20,7 @@ export function MainNav() {
                 href={item.href}
                 aria-current={active ? (pathname === item.href ? "page" : "true") : undefined}
                 className={cn(
-                  "relative flex h-11 items-center rounded-control px-3 leading-5 font-medium transition-colors duration-120 hover:bg-accent hover:text-brand-text",
+                  "relative flex h-11 items-center rounded-control px-3 leading-5 font-medium transition-colors duration-120 hover:bg-accent hover:text-brand-text over-hero:text-primary-foreground over-hero:hover:bg-white/10",
                   active && "text-brand-text after:absolute after:inset-x-3 after:-bottom-4.25 after:h-0.5 after:bg-brand-text",
                 )}
               >

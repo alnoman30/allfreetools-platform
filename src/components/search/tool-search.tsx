@@ -165,7 +165,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           "flex items-center bg-background",
           isDialog
             ? "h-15 shrink-0 gap-3 border-b pr-2 pl-5 md:h-17 md:pr-4"
-            : "h-19 gap-4 rounded-panel pr-4 pl-6 has-[input:focus-visible]:outline-4 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-amber",
+            : "h-17 gap-4 rounded-panel pr-3 pl-6 lg:h-19 has-[input:focus-visible]:outline-4 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-amber",
           dragging && "outline-4 outline-amber",
         )}
       >
@@ -198,9 +198,8 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           )}
         />
         {!isDialog && !query && !dragging && (
-          // Two lengths, so the hint never gets cut off on tablets.
           <span aria-hidden className="pointer-events-none absolute left-16 text-lead text-tertiary">
-            What do you need to do?<span className="max-lg:hidden"> Try “resize photo” or “kg to lbs”</span>
+            What do you need to do?
           </span>
         )}
         {isDialog ? (
@@ -210,7 +209,9 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
         ) : (
           <>
             <KeyCap className="px-2">Ctrl K</KeyCap>
-            <Button type="submit">Search</Button>
+            <Button type="submit" variant="amber" className="lg:h-13 lg:px-7">
+              Search
+            </Button>
           </>
         )}
       </form>
@@ -221,11 +222,12 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
 
       {open && (
         <div
+          ref={isDialog ? undefined : fitBelow}
           // Keep the field focused while people use the panel with a mouse.
           onMouseDown={(event) => event.preventDefault()}
           className={cn(
             "flex flex-col bg-background",
-            isDialog ? "min-h-0 flex-1 rounded-b-panel" : "absolute inset-x-0 top-full z-30 mt-2 max-h-[min(32rem,70dvh)] rounded-panel shadow-overlay",
+            isDialog ? "min-h-0 flex-1 rounded-b-panel" : "absolute inset-x-0 top-full z-30 mt-2 max-h-[clamp(14rem,var(--room,70dvh),32rem)] rounded-panel shadow-overlay",
           )}
         >
           <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 md:p-3">
@@ -301,7 +303,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
             )}
           </div>
 
-          <p aria-hidden className="flex shrink-0 items-center gap-4 border-t px-6 py-3 text-sm text-tertiary max-md:hidden">
+          <p aria-hidden className="flex shrink-0 items-center gap-4 border-t px-6 py-3 text-sm text-tertiary max-md:hidden [@media(height<50rem)]:hidden">
             <span className="flex items-center gap-1.5">
               <KeyCap>↑</KeyCap>
               <KeyCap>↓</KeyCap> Move
@@ -317,6 +319,15 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
       )}
     </div>
   );
+}
+
+/** The field sits low on the first screen, so the panel takes the height that is left under it. */
+function fitBelow(panel: HTMLDivElement | null) {
+  if (!panel) return;
+  const fit = () => panel.style.setProperty("--room", `${window.innerHeight - panel.getBoundingClientRect().top - 16}px`);
+  fit();
+  window.addEventListener("resize", fit);
+  return () => window.removeEventListener("resize", fit);
 }
 
 function ToolOption({
