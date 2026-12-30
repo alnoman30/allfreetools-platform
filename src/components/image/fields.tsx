@@ -159,7 +159,7 @@ export function NumberField({
       <label htmlFor={id} className={hideLabel ? "sr-only" : "mb-1.5 block text-sm text-muted-foreground"}>
         {label}
       </label>
-      <div className="flex h-11 items-center rounded-control border border-input bg-background pr-3 transition-colors duration-120 focus-within:border-brand-line has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring">
+      <div className="flex h-11 items-center rounded-control border border-input bg-background pr-3 transition-colors duration-120 field hover:border-brand-line">
         <input
           id={id}
           inputMode="numeric"

@@ -2,6 +2,7 @@ import { getCategory, getRelatedTools } from "@/lib/tools";
 
 import { generatorContent } from "./generator-content";
 import { imageContent } from "./image-content";
+import { timeContent } from "./time-content";
 import type { Tool, ToolContent, Workspace } from "./types";
 import { unitContent } from "./unit-content";
 
@@ -10,6 +11,7 @@ const content: Record<string, ToolContent> = {
   ...imageContent,
   ...generatorContent,
   ...unitContent,
+  ...timeContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

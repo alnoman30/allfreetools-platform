@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
 
-**১০টা Image tool, QR Code Generator আর Flip a Coin আসলেই কাজ করে।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**২৫টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -39,7 +39,8 @@ npm run dev
 | --- | --- |
 | Compressor, Resizer, PNG/JPG/WebP/HEIC converter, Crop, Watermark | `src/components/image/tools/` |
 | Flip a Coin | `src/components/coin/`, `src/lib/coin/`, `src/lib/random.ts` |
-| KG to LBS | `src/components/units/`, `src/lib/units/` |
+| Unit converter ছয়টা | `src/components/units/`, `src/lib/units/` |
+| Date & Time-এর সাতটা tool | `src/components/time/`, `src/lib/time/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
 | Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
@@ -100,6 +101,10 @@ Search, filter, category page আর নিজের page, সব জায়�
 **LBS to KG:** Pounds and ounces আর stone পড়া হয় `weight.ts`-এর `readPair`-এ। Gym-এর plate-এর হিসাব `src/lib/units/plates.ts`, baby chart `baby-chart.tsx`, আর spreadsheet থেকে অনেক ওজন একসাথে বদলানো `list-converter.tsx`। একসাথে কত লাইন নেবে সেটা ওখানকার `MAX_LINES`।
 
 **MM, CM to Inches আর Celsius, Fahrenheit:** দৈর্ঘ্যের হিসাব `src/lib/units/length.ts`-এ (ভগ্নাংশ, ফুট-ইঞ্চি, "30 x 20 x 10"), তাপমাত্রার হিসাব `src/lib/units/temperature.ts`-এ (oven আর gas mark-সহ)। Page দুটো `src/components/units/length.tsx` আর `temperature.tsx`, প্রতিটা দুটো করে tool চালায়। টেনে মাপ বসানোর ruler আর thermometer একই component, `scale.tsx`। তালিকা `quick-table.tsx`, একসাথে অনেক মাপ `column-converter.tsx`। Inches to CM বানালে `length.tsx`-এর `SwapButton`-এর জায়গায় `SwapLink` দিন, তাহলে swap চাপলে ওই page-এ যাবে।
+
+**Date & Time-এর সাতটা tool:** সব হিসাব `src/lib/time/`-এ, আর React ছাড়াই চলে: ঘড়ির সময় `clock.ts`, তারিখ আর বয়স `calendar.ts`, বেতন আর overtime `time-card.ts`, stopwatch `stopwatch.ts`। প্রতিটা tool-এর page `src/components/time/`-এ, আর সবার common অংশ (সময় আর তারিখের input, উত্তরের box) `parts.tsx`-এ। এখনকার সময় লাগলে `src/lib/use-now.ts`-এর `useNow` বা `useToday` ব্যবহার করুন, সরাসরি `new Date()` নয়, না হলে server আর browser-এর লেখা মিলবে না। Time Card আর Stopwatch-এর তথ্য visitor-এর নিজের browser-এ থাকে (`src/lib/use-saved.ts`)। Page-এর লেখা `src/data/time-content.ts` আর `time-explainers.ts`-এ।
+
+**Input-এর focus border:** Click করলে শুধু ১px petrol border দেখায়। একা input, textarea বা select-এ এটা নিজে থেকেই হয় (`globals.css`)। Input-এর সাথে একই box-এ একক বা button থাকলে box-এ `field` class দিন।
 
 **"How to convert" section:** Unit converter-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
 

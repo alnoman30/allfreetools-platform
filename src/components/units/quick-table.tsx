@@ -20,6 +20,8 @@ export interface QuickList {
   row: (value: number) => readonly [string, string?];
   /** Other widths for the columns. */
   columns?: string;
+  /** Other numbers of rows next to each other. */
+  flow?: string;
 }
 
 /** A tab that is not a list, such as a chart. */
@@ -35,6 +37,7 @@ export function QuickTable({
   thing,
   name,
   unit,
+  write = (value) => `${value} ${unit}`,
   lists,
   extra,
   chosen,
@@ -46,7 +49,9 @@ export function QuickTable({
   /** Of the first column. */
   name: string;
   /** Written after every value in the first column. */
-  unit: string;
+  unit?: string;
+  /** For values that are not shown as they are, such as minutes that stand for a time. */
+  write?: (value: number) => string;
   lists: readonly QuickList[];
   extra?: ExtraTab;
   /** The value in the boxes above, in `unit`. */
@@ -71,7 +76,7 @@ export function QuickTable({
       </div>
       {lists.map((list) => (
         <div key={list.value} hidden={list.value !== which}>
-          <Rows name={name} unit={unit} list={list} all={open.includes(list.value)} chosen={chosen} onPick={onPick} onOpen={() => setOpen([...open, list.value])} />
+          <Rows name={name} write={write} list={list} all={open.includes(list.value)} chosen={chosen} onPick={onPick} onOpen={() => setOpen([...open, list.value])} />
         </div>
       ))}
       {extra && <div hidden={extra.value !== which}>{extra.content}</div>}
@@ -79,7 +84,7 @@ export function QuickTable({
   );
 }
 
-function Rows({ name, unit, list, all, chosen, onPick, onOpen }: { name: string; unit: string; list: QuickList; all: boolean; chosen?: number; onPick: (value: number) => void; onOpen: () => void }) {
+function Rows({ name, write, list, all, chosen, onPick, onOpen }: { name: string; write: (value: number) => string; list: QuickList; all: boolean; chosen?: number; onPick: (value: number) => void; onOpen: () => void }) {
   const cut = (index: number, [first, end]: readonly [number, number]) => !all && (index < first || index >= end);
   const wideHasAll = list.wide[1] - list.wide[0] === list.values.length;
   const three = list.heads[1] !== undefined;
@@ -100,7 +105,7 @@ function Rows({ name, unit, list, all, chosen, onPick, onOpen }: { name: string;
             )}
           </tr>
         </thead>
-        <tbody role="rowgroup" className="block gap-x-8 sm:columns-2 xl:columns-3">
+        <tbody role="rowgroup" className={cn("block gap-x-8", list.flow ?? "sm:columns-2 xl:columns-3")}>
           {list.values.map((value, index) => {
             const [result, other] = list.row(value);
             return (
@@ -117,7 +122,7 @@ function Rows({ name, unit, list, all, chosen, onPick, onOpen }: { name: string;
                 <td role="cell" className="text-left text-muted-foreground">
                   {/* The button covers the whole row. */}
                   <button type="button" aria-pressed={value === chosen} onClick={() => onPick(value)} className="text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring">
-                    {value} {unit}
+                    {write(value)}
                   </button>
                 </td>
                 <td role="cell" className="font-semibold">

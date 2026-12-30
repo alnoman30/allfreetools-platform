@@ -104,7 +104,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex h-14 items-center gap-3 rounded-panel border border-input bg-background pr-1.5 pl-4 transition-colors duration-120 focus-within:border-brand-line has-[input[type=search]:focus-visible]:outline-2 has-[input[type=search]:focus-visible]:outline-ring">
+          <div className="flex h-14 items-center gap-3 rounded-panel border border-input bg-background pr-1.5 pl-4 transition-colors duration-120 field hover:border-brand-line">
             <Search aria-hidden className="size-5 shrink-0 text-brand-text" strokeWidth={1.75} />
             <input
               ref={searchInput}

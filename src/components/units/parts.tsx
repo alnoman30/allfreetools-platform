@@ -60,6 +60,7 @@ export function SwapLink({ to, name, hash = "" }: { to: string; name: string; ha
 export interface BoxPart {
   /** For screen readers, when a box has two parts. */
   name?: string;
+  /** Can be empty, for a number that needs none. */
   unit: string;
   value: string;
   onChange: (value: string) => void;
@@ -77,6 +78,7 @@ export function UnitBox({
   dot,
   result,
   onSign,
+  after,
 }: {
   name: string;
   parts: readonly BoxPart[];
@@ -91,6 +93,8 @@ export function UnitBox({
   result?: boolean;
   /** Switches between plus and minus. The number keys of a phone may have no minus. */
   onSign?: () => void;
+  /** Goes behind the number, such as a switch for AM and PM. */
+  after?: React.ReactNode;
 }) {
   const id = useId();
   const two = parts.length > 1;
@@ -103,7 +107,7 @@ export function UnitBox({
       </Name>
       <div
         className={cn(
-          "flex h-17 items-center rounded-control border pr-2 transition-colors duration-120 hover:border-brand-line focus-within:border-brand-line has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring sm:h-24",
+          "flex h-17 items-center rounded-control border pr-2 transition-colors duration-120 hover:border-brand-line field sm:h-24",
           result ? "bg-brand-tint" : "bg-background",
           problem ? "border-error" : "border-input",
         )}
@@ -136,12 +140,15 @@ export function UnitBox({
                 onBlur={onBlur}
                 className={cn("h-full w-full min-w-0 bg-transparent font-semibold tracking-[-0.02em] tabular-nums focus-visible:outline-none", two ? "text-[clamp(1.1875rem,22cqw,2.25rem)]" : "text-[clamp(1.625rem,14cqw,2.875rem)]")}
               />
-              <span aria-hidden className={cn("shrink-0 font-medium text-tertiary", two ? "px-1.5 text-[clamp(0.9375rem,14cqw,1.25rem)]" : "px-2 text-lead")}>
-                {part.unit}
-              </span>
+              {part.unit && (
+                <span aria-hidden className={cn("shrink-0 font-medium text-tertiary", two ? "px-1.5 text-[clamp(0.9375rem,14cqw,1.25rem)]" : "px-2 text-lead")}>
+                  {part.unit}
+                </span>
+              )}
             </span>
           </Fragment>
         ))}
+        {after}
         <CopyButton text={problem ? undefined : copyText} label={copyLabel} />
       </div>
       <div id={`${id}-note`} className="mt-2 min-h-6 text-sm leading-6 break-words text-muted-foreground tabular-nums">

@@ -15,6 +15,7 @@ export interface Line {
 }
 
 interface ColumnConverterProps {
+  title?: string;
   from: string;
   to: string;
   hint: string;
@@ -24,15 +25,19 @@ interface ColumnConverterProps {
   sumUp: (lines: readonly string[]) => string;
   /** "a weight", for lines that cannot be read. */
   thing: string;
+  /** Shown while there is no list yet. */
+  idle?: string;
+  /** Where one value ends and the next begins. */
+  split?: RegExp;
 }
 
 /** Many values at once, for example a column out of a spreadsheet. */
-export function ColumnConverter({ from, to, hint, placeholder, read, sumUp, thing }: ColumnConverterProps) {
+export function ColumnConverter({ from, to, hint, placeholder, read, sumUp, thing, title = "Convert a list", idle = "The answers use the decimals you chose.", split = /\r?\n|\t|;/ }: ColumnConverterProps) {
   const id = useId();
   const [text, setText] = useState("");
   const [copied, setCopied] = useState<string>();
 
-  const lines = text.replace(/\s+$/, "").split(/\r?\n|\t|;/).slice(0, MAX_LINES);
+  const lines = text.replace(/\s+$/, "").split(split).slice(0, MAX_LINES);
   const answers = lines.map(read);
   const good = lines.filter((_, index) => answers[index].text !== undefined);
   const wrong = answers.filter((line) => line.wrong).length;
@@ -44,7 +49,7 @@ export function ColumnConverter({ from, to, hint, placeholder, read, sumUp, thin
   return (
     <section aria-labelledby={`${id}-title`} className="rounded-panel border border-input bg-card p-4 pt-5 md:p-6">
       <h2 id={`${id}-title`} className="text-h4 font-semibold">
-        Convert a list
+        {title}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{hint}</p>
       <div className="mt-4 grid grid-cols-2 gap-3 md:gap-5">
@@ -72,7 +77,7 @@ export function ColumnConverter({ from, to, hint, placeholder, read, sumUp, thin
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm text-muted-foreground tabular-nums">
-          {good.length === 0 && !wrong && "The answers use the decimals you chose."}
+          {good.length === 0 && !wrong && idle}
           {good.length > 0 && sumUp(good)}
           {wrong > 0 && <span className="text-error"> {wrong === 1 ? "One line is" : `${wrong} lines are`} not {thing}.</span>}
         </p>

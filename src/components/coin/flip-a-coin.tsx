@@ -431,7 +431,7 @@ function SoundButton() {
 function NameField({ side, value, onChange }: { side: Side; value: string; onChange: (value: string) => void }) {
   const id = useId();
   return (
-    <div className="flex h-12 items-center gap-3 rounded-control border border-input bg-background pl-2 transition-colors duration-120 focus-within:border-brand-line hover:border-brand-line has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring">
+    <div className="flex h-12 items-center gap-3 rounded-control border border-input bg-background pl-2 transition-colors duration-120 field hover:border-brand-line">
       <Face side={side} className="size-8 shrink-0" />
       <label htmlFor={id} className="sr-only">
         Name for {DEFAULT_NAMES[side]}

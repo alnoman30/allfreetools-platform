@@ -217,6 +217,25 @@
     outline-color: var(--border-focus-on-brand);
   }
 
+  /* Fields are different: every click puts the cursor in them, so they only get a thin colored border. See `field`. */
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select):focus-visible {
+    /* Nothing to see, except in the high contrast mode of Windows, which colors it in. */
+    outline: 1px solid transparent !important;
+    outline-offset: 0;
+    border-color: var(--text-brand) !important;
+
+    &[aria-invalid="true"] {
+      border-color: var(--status-error) !important;
+    }
+  }
+
+  .on-brand input:not([aria-invalid="true"]):focus-visible {
+    border-color: var(--border-focus-on-brand) !important;
+  }
+  .on-brand input[aria-invalid="true"]:focus-visible {
+    border-color: #ffb4a8 !important;
+  }
+
   /* Controls on a light panel inside a petrol area go back to the petrol ring. */
   .on-brand .on-light :focus-visible {
     outline-color: var(--border-focus);
@@ -230,6 +249,16 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+  }
+}
+
+/* A box with an input and something next to it, such as a unit. The border shows where people type. */
+@utility field {
+  &:has(input:focus) {
+    border-color: var(--text-brand);
+  }
+  &:has(input[aria-invalid="true"]) {
+    border-color: var(--status-error);
   }
 }
 
@@ -457,6 +486,49 @@
 @keyframes winner-cup {
   from {
     transform: scale(0.2);
+  }
+}
+
+/*
+ * The countdown to Christmas. A flake sits at the top of a layer as tall as the scene,
+ * so moving the layer by its own height lets it fall all the way down.
+ */
+@utility snowfall {
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  from {
+    transform: translateY(-4%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@utility snow-sway {
+  animation: snow-sway ease-in-out infinite alternate;
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(10px);
+  }
+}
+
+@utility twinkle {
+  animation: twinkle 2600ms ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
   }
 }
 

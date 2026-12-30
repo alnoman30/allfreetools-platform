@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { PictureStore, type Choices, type MakeJob, type PictureItem, type Preparation } from "@/components/image/picture-store";
 import { warmUp } from "@/lib/image/pool";
 import { uniqueNames, zip } from "@/lib/image/zip";
+import { save } from "@/lib/save-file";
 
 const none: readonly PictureItem[] = [];
 
@@ -38,13 +39,7 @@ export function usePictures(makeJob: MakeJob, wait?: number, preparation?: Prepa
 
 export type Pictures = ReturnType<typeof usePictures>;
 
-export function save(blob: Blob, name: string) {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = name;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
-}
+export { save };
 
 /** One file as it is, several as a ZIP. */
 export async function saveAll(items: readonly PictureItem[], nameOf: (item: PictureItem) => string, zipName: string) {

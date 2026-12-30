@@ -23,7 +23,7 @@ type Row = [
   output: string,
   accepts?: string,
   keywords?: string,
-  extra?: { plan?: Plan; workspace?: Workspace; runtime?: Runtime; status?: ToolStatus; multiple?: boolean; featured?: number; isolated?: boolean },
+  extra?: { plan?: Plan; workspace?: Workspace; runtime?: Runtime; status?: ToolStatus; multiple?: boolean; featured?: number; isolated?: boolean; remembers?: boolean },
 ];
 
 function format(value: string): Format {
@@ -47,6 +47,7 @@ function define(category: CategorySlug, defaults: { workspace: Workspace; runtim
     runtime: extra.runtime ?? defaults.runtime,
     status: extra.status ?? defaults.status ?? "planned",
     ...(extra.isolated ? { isolated: true } : {}),
+    ...(extra.remembers ? { remembers: true } : {}),
     ...(extra.featured ? { featured: extra.featured } : {}),
   }));
 }
@@ -62,13 +63,13 @@ export const tools: readonly Tool[] = [
     ["magic-8-ball", "Magic 8 Ball", "Ask a yes or no question and shake the ball.", "t:Question", "t:Answer", "", "eight ball, 8ball, fortune, decide"],
   ]),
   ...define("date-time", { workspace: "form", runtime: "browser" }, [
-    ["age-calculator", "Age Calculator", "Get an exact age in years, months and days.", "n:Birthday", "n:Age", "", "birthday, how old, date of birth"],
-    ["stopwatch", "Stopwatch", "Time anything, with laps.", "n:Start and stop", "n:Time", "", "timer, lap, seconds, online stopwatch", { workspace: "play" }],
-    ["countdown-to-christmas", "Countdown to Christmas", "See how many days are left until Christmas.", "n:Today's date", "n:Days left", "", "how many days until christmas, days till xmas, december 25", { workspace: "play" }],
-    ["time-calculator", "Time Calculator", "Add and subtract hours, minutes and seconds.", "n:Times", "n:Total time", "", "add time, subtract time, duration"],
-    ["hours-calculator", "Hours Calculator", "Count the hours between two times.", "n:Start and end", "n:Hours", "", "hours between, how many hours, work hours"],
-    ["military-time-converter", "Military Time Converter", "Switch between 24-hour and AM or PM time.", "n:Military time", "n:Standard time", "", "24 hour clock, 12 hour, am pm, 1800 hours"],
-    ["time-card-calculator", "Time Card Calculator", "Add up a work week from clock-in and clock-out times.", "n:Clock-in times", "n:Weekly hours", "", "timesheet, payroll, work hours, overtime"],
+    ["age-calculator", "Age Calculator", "Get an exact age in years, months and days, today or on any date.", "n:Date of birth", "n:Age", "", "birthday, how old am i, date of birth, dob, born, next birthday, days old, age difference, age gap, leap day, chronological age", { status: "live" }],
+    ["stopwatch", "Stopwatch", "Time anything to a hundredth of a second, with laps.", "n:Start and stop", "n:Time", "", "timer, lap, laps, split, seconds, hundredths, online stopwatch, chronometer, race, workout", { workspace: "play", status: "live", remembers: true }],
+    ["countdown-to-christmas", "Countdown to Christmas", "See the days, hours and seconds until Christmas, live.", "n:Today's date", "n:Days left", "", "how many days until christmas, days till xmas, december 25, christmas eve, sleeps, advent, holiday countdown, orthodox christmas", { workspace: "play", status: "live" }],
+    ["time-calculator", "Time Calculator", "Add and subtract hours, minutes and seconds, or count on from a time of day.", "n:Times", "n:Total time", "", "add time, subtract time, duration, sum of times, minutes, seconds, hours from now, what time will it be, playlist length", { status: "live" }],
+    ["hours-calculator", "Hours Calculator", "Count the hours between two times, with a break and past midnight.", "n:Start and end", "n:Hours", "", "hours between, how many hours, time between, work hours, shift, night shift, decimal hours, time duration, lunch break", { status: "live" }],
+    ["military-time-converter", "Military Time Converter", "Switch between military time and AM or PM, and see how to say it.", "n:Military time", "n:Standard time", "", "24 hour clock, 24 hour time, 12 hour, am pm, 1800 hours, army time, zulu time, utc, military time chart", { status: "live" }],
+    ["time-card-calculator", "Time Card Calculator", "Add up a work week with breaks, overtime and pay.", "n:Clock-in times", "n:Weekly hours", "", "timesheet, time sheet, payroll, work hours, overtime, clock in, clock out, punch card, lunch, weekly hours, wages, hourly pay", { status: "live", remembers: true }],
   ]),
   ...define("unit-converters", { workspace: "form", runtime: "browser" }, [
     ["kg-to-lbs", "KG to LBS", "Turn kilograms into pounds and ounces, or pounds into kilograms.", "n:Kilograms", "n:Pounds", "", "kilograms to pounds, kilogram, kilo, kilos, kgs, lb, lbs, pounds, pound, ounces, oz, stone, weight converter, mass, body weight, luggage", { status: "live" }],

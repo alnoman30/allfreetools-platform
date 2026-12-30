@@ -39,6 +39,8 @@ export interface Tool {
   accepts: readonly string[];
   /** True when the tool works on several files at once. */
   multiple: boolean;
+  /** Keeps what people enter in their own browser, so it is there after a reload. */
+  remembers?: true;
   /** Needs a page of its own to use several processor cores. See next.config.ts. */
   isolated?: boolean;
   /** Extra words people may type when looking for this tool. */
@@ -64,9 +66,11 @@ export interface Explainer {
   lead: string;
   /** Both ways, the one of the page first. */
   formulas: readonly { from: string; by: string; to: string }[];
+  /** What the second formula is for. "The other way round" when this is left out. */
+  second?: string;
   examples: readonly { from: string; sum: string; to: string }[];
-  method: { title: string; lead: string; steps: readonly { title: string; body: string; sum: string }[]; strips: readonly Strip[] };
-  units: readonly { name: string; sign: string; body: string; facts: readonly (readonly [string, string])[]; picture: string }[];
+  method: { title: string; lead: string; steps: readonly { title: string; body: string; sum: string }[]; strips?: readonly Strip[] };
+  units?: readonly { name: string; sign: string; body: string; facts: readonly (readonly [string, string])[]; picture: string }[];
 }
 
 /** Optional page copy for one tool, keyed by "category/slug". */

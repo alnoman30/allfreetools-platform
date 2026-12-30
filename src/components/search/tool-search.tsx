@@ -165,7 +165,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           "flex items-center bg-background",
           isDialog
             ? "h-15 shrink-0 gap-3 border-b pr-2 pl-5 md:h-17 md:pr-4"
-            : "h-17 gap-4 rounded-panel pr-3 pl-6 lg:h-19 has-[input:focus-visible]:outline-4 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-amber",
+            : "h-17 gap-4 rounded-panel pr-3 pl-6 lg:h-19 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-amber",
           dragging && "outline-4 outline-amber",
         )}
       >
