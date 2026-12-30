@@ -17,6 +17,13 @@ export const fileHandling: { deletedAfter: string | null; kept: string | null } 
   kept: null,
 };
 
+/**
+ * Where the newsletter form in the footer sends an address: a POST with `{ "email": "…" }`.
+ * Any 2xx answer means that a confirmation email is on its way. Empty until an email
+ * service is connected, and then the form says that the newsletter is not open yet.
+ */
+export const newsletterUrl = process.env.NEXT_PUBLIC_NEWSLETTER_URL || null;
+
 export const mainNav = [
   { label: "Tools", href: "/tools/" },
   { label: "Categories", href: "/#categories" },

@@ -108,6 +108,14 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Icon-এর রং:** `src/components/tools/icon-tile.tsx`। Tool-এর রং আসে তার output থেকে (format chip-এর একই রং), category-র রং `categories.ts`-এর `tone`। কাজ না করা tool ধূসর।
 
+## Newsletter চালু করা
+
+Footer-এর form (`src/components/layout/newsletter-form.tsx`) এখন কোথাও email পাঠায় না। কেউ Subscribe চাপলে লেখা আসে যে newsletter এখনো চালু হয়নি, ঠিকানা রাখা হয়নি।
+
+1. `NEXT_PUBLIC_NEWSLETTER_URL`-এ আপনার server-এর ঠিকানা দিন। Form সেখানে `POST {"email": "..."}` পাঠাবে।
+2. Server ঠিকানাটা email service-এ (Mailchimp, Brevo, Kit) দেবে। Service-এর গোপন key শুধু server-এ রাখবেন, `NEXT_PUBLIC_` নামে নয়।
+3. Service-এ double opt-in চালু রাখুন। 2xx উত্তর পেলে form বলে একটা confirm email পাঠানো হয়েছে, তাই email টা সত্যিই যেতে হবে।
+
 ## Go API যুক্ত করা
 
 1. `NEXT_PUBLIC_API_URL` দিন (`.env.example` দেখুন)।
@@ -119,6 +127,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 - [ ] `src/config/site.ts`-এ file মোছার সময় (`deletedAfter`) আর কী রাখা হয় (`kept`)
 - [ ] Privacy Policy, Terms আর Contact page-এর লেখা (এখন search engine থেকে লুকানো)
+- [ ] Newsletter চালু করার আগে Privacy Policy-তে email জমা রাখার কথা লেখা
 - [ ] Pro-র দাম আর limit
 - [ ] Background Remover-এর network-এর licence (`engine/README.md` দেখুন): commercial ব্যবহারের অনুমতি পরিষ্কার নয়
 - [ ] HEIC খোলার জন্য HEVC patent-এর বিষয়ে আইনি মত

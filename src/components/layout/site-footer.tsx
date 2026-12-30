@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { companyNav, legalNav, site } from "@/config/site";
 import { categoriesWithCount, categoryHref, liveTools, toolHref } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -18,11 +19,14 @@ export function SiteFooter() {
     <footer className="on-brand bg-brand-deep text-primary-foreground">
       <div className="shell pt-12 pb-8 md:pt-14 lg:pt-18">
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-10 xl:gap-16">
-          <div className="lg:w-55 xl:w-65">
-            <Logo onBrand />
-            <p className="mt-4 max-w-75 text-sm text-on-brand-muted lg:max-w-60">
-              Online tools for files, text and numbers. Pick one, use it, get on with your day.
-            </p>
+          <div className="grid gap-9 md:grid-cols-2 md:gap-10 lg:block lg:w-60 lg:shrink-0 xl:w-75">
+            <div>
+              <Logo onBrand />
+              <p className="mt-4 max-w-75 text-sm text-on-brand-muted lg:max-w-60">
+                Online tools for files, text and numbers. Pick one, use it, get on with your day.
+              </p>
+            </div>
+            <NewsletterForm className="lg:mt-9" />
           </div>
           <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 xl:grid-cols-4">
             <FooterGroup
