@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
 
-**৩০টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৫টা Game, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮০টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৩৭টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৭৩টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -41,6 +41,7 @@ npm run dev
 | Flip a Coin | `src/components/coin/`, `src/lib/coin/`, `src/lib/random.ts` |
 | Unit converter ছয়টা | `src/components/units/`, `src/lib/units/` |
 | Date & Time-এর সাতটা tool | `src/components/time/`, `src/lib/time/` |
+| Business & Finance-এর সাতটা calculator | `src/components/money/`, `src/lib/money/`, `src/data/finance-content.ts` |
 | পাঁচটা game | `src/components/games/`, `src/lib/games/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
@@ -50,6 +51,8 @@ npm run dev
 - একসাথে কয়েকটা ছবির কাজ চলে (`src/lib/image/pool.ts`), তাই page আটকে যায় না।
 - Background Remover প্রথমবার প্রায় ৫০ MB download করে (network আর তার runtime), তারপর browser সেটা রেখে দেয়।
 - Background Remover-এর "Fix by hand" brush: `src/components/image/retoucher.tsx` আর `src/lib/image/retouch.ts` (preview), `engine/src/matte.rs`-এর `retouch` (পুরো মাপের file)। হিসাব দুই জায়গায় এক, বদলালে দুটোই বদলাবেন।
+- **401(k)-এর সীমা প্রতি বছর বদলায়।** IRS সাধারণত November-এ নতুন সংখ্যা দেয়। তখন `src/lib/money/growth.ts`-এর `LIMITS` আর `src/data/finance-content.ts`-এর প্রথম প্রশ্নের উত্তর (আর title-এর বছর) বদলাবেন। এখন ২০২৭ সালের সংখ্যা আছে (IRS Notice 2026-66)।
+- Image converter-গুলো শুধু নামের format-টাই নেয় (`src/components/image/tools/converter.tsx`-এর `endings`)। নতুন converter বানালে `endings` আর `converters`-এ একটা করে line যোগ করবেন।
 - Image Upscaler আর Background Remover "Pro" হিসেবে চিহ্নিত, কিন্তু payment নেই বলে এখন সবার জন্য খোলা।
 
 ## কোথায় কী আছে

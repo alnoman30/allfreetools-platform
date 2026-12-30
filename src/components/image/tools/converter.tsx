@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Download, LoaderCircle, Lock, Plus, X } from "lucide-react";
 
 import { ConverterRow, LookField, SizeField, TextButton } from "@/components/image/converter-row";
-import { PICTURE_TYPES, Problem, Start, useIntake } from "@/components/image/drop-area";
+import { Problem, Start, useIntake } from "@/components/image/drop-area";
 import { parseColor } from "@/components/image/fields";
 import type { Choices, MakeJob, PictureItem } from "@/components/image/picture-store";
 import { looks } from "@/components/image/settings";
@@ -18,10 +18,19 @@ import { cn } from "@/lib/utils";
 
 interface ConverterProps {
   aside: React.ReactNode;
-  /** The type in the tool's name. Other pictures work too. */
+  /** The type in the tool's name, and the only one it takes. */
   from: "PNG" | "JPG" | "WebP" | "HEIC";
   to: "jpeg" | "png";
 }
+
+const endings: Record<ConverterProps["from"], readonly string[]> = { PNG: ["png"], JPG: ["jpg", "jpeg"], WebP: ["webp"], HEIC: ["heic", "heif"] };
+/** Where a file that does not fit can go instead. */
+const converters = [
+  { from: "PNG", slug: "png-to-jpg", name: "PNG to JPG" },
+  { from: "JPG", slug: "jpg-to-png", name: "JPG to PNG" },
+  { from: "WebP", slug: "webp-to-png", name: "WebP to PNG" },
+  { from: "HEIC", slug: "heic-to-jpg", name: "HEIC to JPG" },
+] as const;
 
 const usual: Required<Choices> = { quality: "best", fewer: false, percent: 100, background: "#ffffff" };
 /** The toolbar and the pictures share these edges. */
@@ -61,10 +70,15 @@ export function Converter({ aside, from, to }: ConverterProps) {
   );
   const { items, add, remove, clear, adjust } = usePictures(makeJob);
 
-  const own = to === "jpeg" ? ["jpg", "jpeg"] : ["png"];
   const intake = useIntake({
-    types: PICTURE_TYPES.filter((type) => !own.includes(type)),
-    refusal: `Choose ${from} files. Other pictures work too, as long as they are not ${target} already.`,
+    types: endings[from],
+    refuse: (files, kind) => {
+      const other = converters.find((converter) => kind && endings[converter.from].includes(kind));
+      return {
+        text: `${files.length === 1 ? `“${files[0].name}” is not a ${from} file` : `${files.length} files are not ${from}`}. This tool only takes ${from}.`,
+        link: other && { href: `/tools/image/${other.slug}/`, name: other.name },
+      };
+    },
     onFiles: (files) => {
       // An empty page starts from the usual settings.
       if (!items.length) setCommon({});

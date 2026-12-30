@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ImagePlus } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ImagePlus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { fileExtension } from "@/lib/search";
@@ -10,31 +11,44 @@ import { cn } from "@/lib/utils";
 /** Endings that the engine or the browser can open. */
 export const PICTURE_TYPES = ["jpg", "jpeg", "png", "webp", "heic", "heif", "avif"];
 
+/** What a file is, by its name. A pasted picture can come without one, and then its type tells. */
+const kinds: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic", "image/heif": "heif", "image/avif": "avif" };
+const kindOf = (file: File) => fileExtension(file.name) || (kinds[file.type] ?? "");
+
+interface Refusal {
+  text: string;
+  /** A tool that does take the file. */
+  link?: { href: string; name: string };
+}
+
 interface IntakeOptions {
+  /** Endings of the files that are taken. All pictures when it is left out. */
   types?: readonly string[];
   multiple?: boolean;
-  /** Shown when a file is refused, for example "This tool takes PNG pictures." */
-  refusal?: string;
+  /** What to say about files that do not fit. `kind` is their ending, if they all have the same. */
+  refuse?: (files: readonly File[], kind?: string) => Refusal;
   onFiles: (files: File[]) => void;
 }
+
+const named = (files: readonly File[]) => (files.length === 1 ? `“${files[0].name}”` : `${files.length} files`);
+const refuseOthers = (files: readonly File[]): Refusal => ({ text: `${named(files)} cannot be used here. Choose JPG, PNG, WebP, HEIC or AVIF pictures.` });
 
 /**
  * All the ways to bring pictures in: the file dialog, dropping them anywhere on the
  * page, and pasting. Returns what a drop area and an "add more" button need.
  */
-export function useIntake({ types = PICTURE_TYPES, multiple = true, refusal, onFiles }: IntakeOptions) {
+export function useIntake({ types = PICTURE_TYPES, multiple = true, refuse = refuseOthers, onFiles }: IntakeOptions) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
-  const [problem, setProblem] = useState<string>();
+  const [problem, setProblem] = useState<Refusal>();
   const latest = useRef<(files: File[]) => void>(() => {});
 
   useEffect(() => {
     latest.current = (files) => {
-      const good = files.filter((file) => types.includes(fileExtension(file.name)) || (!fileExtension(file.name) && file.type.startsWith("image/")));
+      const good = files.filter((file) => types.includes(kindOf(file)));
       const bad = files.filter((file) => !good.includes(file));
-      setProblem(
-        bad.length ? `${bad.length === 1 ? `“${bad[0].name}”` : `${bad.length} files`} cannot be used here. ${refusal ?? "Choose JPG, PNG, WebP, HEIC or AVIF pictures."}` : undefined,
-      );
+      const kind = bad.length && bad.every((file) => kindOf(file) === kindOf(bad[0])) ? kindOf(bad[0]) : undefined;
+      setProblem(bad.length ? refuse(bad, kind) : undefined);
       if (good.length) onFiles(multiple ? good : good.slice(0, 1));
     };
   });
@@ -94,7 +108,7 @@ export function useIntake({ types = PICTURE_TYPES, multiple = true, refusal, onF
       }}
     />
   );
-  return { field, dragging, problem, browse: () => input.current?.click(), dismiss: () => setProblem(undefined) };
+  return { field, dragging, problem, types, browse: () => input.current?.click(), dismiss: () => setProblem(undefined) };
 }
 
 export type Intake = ReturnType<typeof useIntake>;
@@ -129,7 +143,8 @@ function DropArea({ intake, title, button, hint }: { intake: Intake; title: stri
           <ImagePlus aria-hidden className="size-8" strokeWidth={1.5} />
         </span>
         <p className="mt-5 text-h3 font-semibold">{intake.dragging ? "Let go to add" : title}</p>
-        <p className="mt-1 text-muted-foreground max-md:hidden">Or press Ctrl V to paste a picture.</p>
+        {/* A picture that is copied from a page or the screen is always a PNG. */}
+        {intake.types.includes("png") && <p className="mt-1 text-muted-foreground max-md:hidden">Or press Ctrl V to paste a picture.</p>}
         <Button
           type="button"
           className="mt-5"
@@ -151,7 +166,16 @@ function DropArea({ intake, title, button, hint }: { intake: Intake; title: stri
 export function Problem({ intake, className }: { intake: Intake; className?: string }) {
   return (
     <p role="alert" className={intake.problem ? cn("rounded-control bg-error-soft px-4 py-3 text-sm text-error", className) : "sr-only"}>
-      {intake.problem}
+      {intake.problem?.text}
+      {intake.problem?.link && (
+        <>
+          {" "}
+          <Link href={intake.problem.link.href} className="inline-flex items-center gap-1 font-semibold whitespace-nowrap underline underline-offset-2">
+            Open {intake.problem.link.name}
+            <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </>
+      )}
     </p>
   );
 }

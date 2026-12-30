@@ -98,6 +98,7 @@ export const imageContent: Record<string, ToolContent> = {
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
+      { question: "Which files does it take?", answer: "Only PNG. For HEIC photos there is HEIC to JPG, and for WebP pictures WebP to PNG. If you add something else by mistake, the page says so and leaves it out." },
       { question: "What happens to a transparent background?", answer: "JPG cannot be see-through, so those parts get a color. It is white unless you choose another one. To keep them see-through, stay with PNG or use WebP." },
       { question: "Is JPG always smaller?", answer: "For photos, almost always, and often by a lot. For logos, drawings and screenshots with few colors, PNG can be smaller and sharper." },
       uploaded,
@@ -117,6 +118,7 @@ export const imageContent: Record<string, ToolContent> = {
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
+      { question: "Which files does it take?", answer: "Only JPG. It can end in .jpg or .jpeg. For WebP pictures there is WebP to PNG. If you add something else by mistake, the page says so and leaves it out." },
       { question: "Does PNG make my picture look better?", answer: "No. Detail that JPG left out does not come back. PNG makes sure that nothing more is lost when you edit and save the picture again." },
       { question: "Why is the PNG so much larger?", answer: "PNG stores every pixel exactly, and photos have many. Choose “Small file”, or keep photos as JPG." },
       { question: "Will the background become transparent?", answer: "No, changing the type does not remove anything. Use Background Remover for that. It saves a PNG as well." },
@@ -133,6 +135,7 @@ export const imageContent: Record<string, ToolContent> = {
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
+      { question: "Which files does it take?", answer: "Only WebP. For JPG pictures there is JPG to PNG. If you add something else by mistake, the page says so and leaves it out." },
       { question: "Is transparency kept?", answer: "Yes. See-through and half see-through parts stay the way they are." },
       { question: "What about animated WebP files?", answer: "You get the first picture of the animation. PNG files made here do not move." },
       { question: "Why is the PNG larger than the WebP?", answer: "WebP packs pictures more tightly. PNG needs more room for the same pixels, and in return it opens nearly everywhere." },
@@ -149,6 +152,7 @@ export const imageContent: Record<string, ToolContent> = {
       { title: "Download", body: "Save one photo, or all of them together in a ZIP file." },
     ],
     faqs: [
+      { question: "Which files does it take?", answer: "Only HEIC. It can end in .heic or .heif. For PNG pictures there is PNG to JPG. If you add something else by mistake, the page says so and leaves it out." },
       { question: "Why does my iPhone save HEIC files?", answer: "They take about half the room of a JPG. To take JPG photos from now on, go to the Camera settings on your iPhone, open Formats and choose Most Compatible." },
       { question: "Does this work on Windows and Android?", answer: "Yes. The page brings its own HEIC reader, so your system does not need to know the format." },
       { question: "Why is the JPG larger?", answer: "HEIC is the more modern format, and JPG needs more room for the same quality. Choose “Balanced” if size matters." },

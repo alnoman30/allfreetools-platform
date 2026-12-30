@@ -1,5 +1,6 @@
 import { getCategory, getRelatedTools } from "@/lib/tools";
 
+import { financeContent } from "./finance-content";
 import { gameContent } from "./game-content";
 import { generatorContent } from "./generator-content";
 import { imageContent } from "./image-content";
@@ -14,6 +15,7 @@ const content: Record<string, ToolContent> = {
   ...unitContent,
   ...timeContent,
   ...gameContent,
+  ...financeContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

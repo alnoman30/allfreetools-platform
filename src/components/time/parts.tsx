@@ -182,7 +182,7 @@ export function Answer({ title, children, note, copyText, problem, className }: 
     <div className={cn("flex items-center justify-between gap-3 rounded-control bg-brand-tint py-4 pr-2 pl-4 md:py-5 md:pl-6", className)}>
       <div aria-live="polite" className="min-w-0">
         <p className="text-sm font-medium text-muted-foreground">{title}</p>
-        {problem ? <p className="mt-1 text-h4 text-error">{problem}</p> : <p className="mt-0.5 text-[clamp(1.5rem,5.5vw,2.375rem)] leading-tight font-semibold tracking-[-0.02em] text-balance tabular-nums">{children}</p>}
+        {problem ? <p className="mt-1 text-h4 text-error">{problem}</p> : <p className="mt-0.5 text-[clamp(1.5rem,5.5vw,2.375rem)] leading-tight font-semibold tracking-[-0.02em] text-balance wrap-anywhere tabular-nums">{children}</p>}
         <p className="mt-1 min-h-6 text-muted-foreground tabular-nums">{!problem && note}</p>
       </div>
       <CopyButton text={problem ? undefined : copyText} label="Copy the answer" />

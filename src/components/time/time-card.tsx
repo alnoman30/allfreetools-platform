@@ -278,7 +278,7 @@ export function TimeCard({ aside }: { aside: React.ReactNode }) {
                   <input value={card[key]} maxLength={60} autoComplete="off" onChange={(event) => set({ [key]: event.target.value })} className="mt-1.5 h-11 w-full rounded-control border border-input bg-background px-3 text-base text-foreground transition-colors duration-120 hover:border-brand-line" />
                 </label>
               ))}
-              <Button disabled={!worked} onClick={() => printCard({ title: "Time card", facts: [["Name", card.name.trim()], ["Week of", card.week.trim()]], heads, rows, sums })}>
+              <Button disabled={!worked} onClick={() => printCard({ title: "Time card", facts: [["Name", card.name.trim()], ["Week of", card.week.trim()]], heads, rows, sums, sign: ["Employee, date", "Supervisor, date"] })}>
                 <Printer strokeWidth={1.75} />
                 Print or save as PDF
               </Button>

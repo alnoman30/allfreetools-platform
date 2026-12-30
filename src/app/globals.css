@@ -48,6 +48,11 @@
   --family-data: #7a5200;
   --family-data-soft: #fbefd0;
 
+  /* Charts. Tested for color blindness as a set, so keep them in this order. */
+  --chart-1: #008a7d;
+  --chart-2: #e39a00;
+  --chart-3: #3d6fc4;
+
   /* Status */
   --status-success: #17683a;
   --status-success-soft: #dff3e6;
@@ -166,6 +171,10 @@
   --color-family-text-soft: var(--family-text-soft);
   --color-family-data: var(--family-data);
   --color-family-data-soft: var(--family-data-soft);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
 
   --color-success: var(--status-success);
   --color-success-soft: var(--status-success-soft);
