@@ -82,7 +82,7 @@ public/models/            দুটো neural network
 
 ## সাধারণ কাজ
 
-**নাম বদলানো:** `src/config/site.ts`-এ `name`। Logo: `src/components/brand/logo-mark.png`। Favicon: `src/app/favicon.ico`, `icon.png` আর `apple-icon.png`।
+**নাম বদলানো:** `src/config/site.ts`-এ `name`। Logo: `src/components/brand/logo.tsx` (SVG, গাঢ় background-এর রং আলাদা দেওয়া আছে)। Favicon: `src/app/favicon.ico`, `icon.png` আর `apple-icon.png`।
 
 **Tool-এর তালিকা:** `src/data/tools.ts`। এখানে আছে team-এর tool sheet-এর ১০০টা tool, আর sheet-এর বাইরে বানানো হয়ে যাওয়া ১০টা (Image tool আর QR Code)। যেগুলো বানানো হয়নি সেগুলো `planned`, গায়ে "Soon" থাকে।
 
