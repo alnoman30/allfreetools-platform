@@ -928,3 +928,24 @@
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, var(--point) 50%);
   }
 }
+
+/* The logo opens like a fan, once when the site loads. It turns around the pin at the bottom. */
+.logo-tile {
+  transform-origin: 80.0px 84.7px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .logo-tile {
+    animation: logo-open 750ms cubic-bezier(0.3, 1.4, 0.5, 1) 200ms backwards;
+  }
+
+  .site-header .logo-tile:nth-child(-n + 2) {
+    animation-delay: 260ms;
+  }
+}
+
+@keyframes logo-open {
+  from {
+    transform: rotate(var(--fold));
+  }
+}
