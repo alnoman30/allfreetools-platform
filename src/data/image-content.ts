@@ -94,14 +94,14 @@ export const imageContent: Record<string, ToolContent> = {
     lead: "Turn PNG pictures into smaller JPG files that open everywhere.",
     steps: [
       add("PNG files", "They become JPG right away."),
-      { title: "Check the result", body: "Drag the handle to compare. If your picture has see-through parts, pick the color that goes behind them." },
+      { title: "Set each picture, or all", body: "Every picture has its own quality and size. The row on top changes all of them. If a picture has see-through parts, pick the color that goes behind them." },
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
       { question: "What happens to a transparent background?", answer: "JPG cannot be see-through, so those parts get a color. It is white unless you choose another one. To keep them see-through, stay with PNG or use WebP." },
       { question: "Is JPG always smaller?", answer: "For photos, almost always, and often by a lot. For logos, drawings and screenshots with few colors, PNG can be smaller and sharper." },
       uploaded,
-      { question: "Can I convert many files at once?", answer: "Yes. Add them all together. Your device works on several at the same time." },
+      { question: "Can I convert many files at once?", answer: "Yes. Add them all together and scroll through them. Each one has its own settings and its own download, or you take all of them in one ZIP file." },
       hidden,
     ],
     about: [
@@ -113,15 +113,15 @@ export const imageContent: Record<string, ToolContent> = {
     lead: "Save JPG pictures as PNG, with every pixel kept.",
     steps: [
       add("JPG files", "They become PNG right away."),
-      { title: "Choose exact or smaller", body: "Keep every pixel, or let the tool use fewer colors for a smaller file." },
+      { title: "Set each picture, or all", body: "“Best quality” keeps every pixel, “Small file” uses fewer colors. You can also shrink a picture to 75%, 50% or 25%. The row on top changes all pictures." },
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
       { question: "Does PNG make my picture look better?", answer: "No. Detail that JPG left out does not come back. PNG makes sure that nothing more is lost when you edit and save the picture again." },
-      { question: "Why is the PNG so much larger?", answer: "PNG stores every pixel exactly, and photos have many. Turn on “Make the PNG smaller”, or keep photos as JPG." },
+      { question: "Why is the PNG so much larger?", answer: "PNG stores every pixel exactly, and photos have many. Choose “Small file”, or keep photos as JPG." },
       { question: "Will the background become transparent?", answer: "No, changing the type does not remove anything. Use Background Remover for that. It saves a PNG as well." },
       uploaded,
-      { question: "Can I convert many files at once?", answer: "Yes. Add them all together. Your device works on several at the same time." },
+      { question: "Can I convert many files at once?", answer: "Yes. Add them all together and scroll through them. Each one has its own settings and its own download, or you take all of them in one ZIP file." },
     ],
     about: ["PNG is the safe choice when a picture will be edited again, when a program asks for it, or when text and lines must stay sharp.", "The tool writes the PNG in the most compact way it finds, without changing a pixel."],
   },
@@ -129,7 +129,7 @@ export const imageContent: Record<string, ToolContent> = {
     lead: "Open WebP pictures in any program by saving them as PNG.",
     steps: [
       add("WebP files", "They become PNG right away."),
-      { title: "Choose exact or smaller", body: "Keep every pixel, or let the tool use fewer colors for a smaller file." },
+      { title: "Set each picture, or all", body: "“Best quality” keeps every pixel, “Small file” uses fewer colors. You can also shrink a picture to 75%, 50% or 25%. The row on top changes all pictures." },
       { title: "Download", body: "Save one file, or all of them together in a ZIP file." },
     ],
     faqs: [
@@ -137,15 +137,15 @@ export const imageContent: Record<string, ToolContent> = {
       { question: "What about animated WebP files?", answer: "You get the first picture of the animation. PNG files made here do not move." },
       { question: "Why is the PNG larger than the WebP?", answer: "WebP packs pictures more tightly. PNG needs more room for the same pixels, and in return it opens nearly everywhere." },
       uploaded,
-      { question: "Can I convert many files at once?", answer: "Yes. Add them all together. Your device works on several at the same time." },
+      { question: "Can I convert many files at once?", answer: "Yes. Add them all together and scroll through them. Each one has its own settings and its own download, or you take all of them in one ZIP file." },
     ],
-    about: ["Websites like WebP because it loads fast. Office programs, printers and older editing software often do not know it. PNG works in almost all of them.", "Every pixel of the WebP ends up in the PNG unchanged, as long as “Make the PNG smaller” is off."],
+    about: ["Websites like WebP because it loads fast. Office programs, printers and older editing software often do not know it. PNG works in almost all of them.", "Every pixel of the WebP ends up in the PNG unchanged, as long as you stay with “Best quality” and “Full size”."],
   },
   "image/heic-to-jpg": {
     lead: "Turn iPhone photos into JPG files that open on any computer.",
     steps: [
       add("HEIC photos", "They become JPG right away."),
-      { title: "Pick the quality", body: "“Best” keeps the look of the original. “Balanced” makes a smaller file for mail and the web." },
+      { title: "Set each photo, or all", body: "“Best quality” keeps the look of the original, “Balanced” makes a smaller file for mail and the web. The row on top changes all photos." },
       { title: "Download", body: "Save one photo, or all of them together in a ZIP file." },
     ],
     faqs: [

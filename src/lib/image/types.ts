@@ -74,6 +74,8 @@ export interface PictureJob {
   keepExif?: boolean;
   /** Also returns a copy with at most this many pixels per side, for browsers that cannot show HEIC. */
   previewSide?: number;
+  /** Longest side of the small copy of the new picture. Lists with small rows are fine with 160. */
+  thumbSide?: number;
   /** Shows through transparent parts in a JPEG. 0xRRGGBB, white by default. */
   background?: number;
 }

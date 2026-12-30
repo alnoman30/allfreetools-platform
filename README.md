@@ -91,6 +91,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **নতুন category:** `src/data/categories.ts`-এ একটা object, `public/icons/<slug>.svg`-এ তার icon, তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
 
+**PNG to JPG, JPG to PNG, WebP to PNG, HEIC to JPG:** চারটা একই component, `src/components/image/tools/converter.tsx`। একটা ছবির সারি `converter-row.tsx`-এ, আর বড় করে পাশাপাশি দেখা `side-by-side.tsx`-এ। প্রতিটা ছবির নিজের settings থাকে `picture-store.ts`-এর `choices`-এ, আর "For all" সেগুলো সব ছবিতে একসাথে বদলায়। নতুন image converter (যেমন PNG to WebP) বানালে এই component-টাই ব্যবহার করুন।
+
 **Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
 
 **KG to LBS:** লেখা সংখ্যা পড়া আর দেখানো `src/lib/units/number.ts`-এ, ওজনের হিসাব `src/lib/units/weight.ts`-এ। নতুন converter (যেমন CM to Inches) বানালে `number.ts`-টাই ব্যবহার করুন, তাহলে "1,234.5" আর "70,5" সব জায়গায় একইভাবে কাজ করবে। দুই পাতার একই রকম অংশ (box, copy button, হিসাব) `src/components/units/parts.tsx`-এ, আর তালিকায় কোন কোন ওজন থাকবে সেটা `kg-to-lbs.tsx` আর `lbs-to-kg.tsx`-এর `lists`-এ।

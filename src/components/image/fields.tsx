@@ -53,7 +53,7 @@ export function ChoiceList<T extends string>({ label, value, onChange, choices }
   );
 }
 
-/** A few short options side by side. */
+/** A few short options side by side. Without a value, none of them is chosen. */
 export function Segmented<T extends string>({
   label,
   value,
@@ -62,7 +62,7 @@ export function Segmented<T extends string>({
   className,
 }: {
   label: string;
-  value: T;
+  value: T | undefined;
   onChange: (value: T) => void;
   options: readonly { value: T; label: React.ReactNode; name?: string }[];
   className?: string;
@@ -71,7 +71,7 @@ export function Segmented<T extends string>({
     <ToggleGroup.Root
       type="single"
       aria-label={label}
-      value={value}
+      value={value ?? ""}
       onValueChange={(next) => next && onChange(next as T)}
       className={cn("grid auto-cols-fr grid-flow-col gap-1 rounded-control bg-muted p-1", className)}
     >
@@ -198,10 +198,22 @@ export function ToggleRow({ label, note, checked, onChange }: { label: string; n
 }
 
 /** Ready colors and a free choice. */
-export function ColorField({ label, value, onChange, colors }: { label: string; value: string; onChange: (value: string) => void; colors: readonly { value: string; name: string }[] }) {
+export function ColorField({
+  label,
+  value,
+  onChange,
+  colors,
+  className,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  colors: readonly { value: string; name: string }[];
+  className?: string;
+}) {
   const custom = !colors.some((color) => color.value === value);
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={label} className={cn("flex flex-wrap gap-2", className)}>
       {colors.map((color) => (
         <button
           key={color.value}

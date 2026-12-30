@@ -17,6 +17,12 @@ export function finest(file: File, format: PictureJob["format"]): PictureJob["go
   return png ? { kind: "exact" } : { kind: "look", value: looks.best };
 }
 
+export const qualities = [
+  { value: "best", label: "Best" },
+  { value: "balanced", label: "Balanced" },
+  { value: "small", label: "Small file" },
+] as const;
+
 export function QualitySetting({ value, onChange }: { value: Quality; onChange: (value: Quality) => void }) {
   return (
     <Setting title="Quality">
@@ -24,11 +30,7 @@ export function QualitySetting({ value, onChange }: { value: Quality; onChange: 
         label="Quality"
         value={value}
         onChange={onChange}
-        options={[
-          { value: "best", label: "Best" },
-          { value: "balanced", label: "Balanced" },
-          { value: "small", label: "Small file" },
-        ]}
+        options={qualities}
       />
     </Setting>
   );

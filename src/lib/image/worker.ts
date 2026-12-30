@@ -169,7 +169,7 @@ async function make(file: Blob | Raw, job: PictureJob): Promise<PictureResult> {
 
     const format = job.format !== "same" ? job.format : isOutput(source.format) ? source.format : source.transparent ? "png" : "jpeg";
     const value = "value" in job.goal ? job.goal.value : 0;
-    const thumb = smallCopy(image, 160);
+    const thumb = smallCopy(image, job.thumbSide ?? 160);
     const packed = image.pack(format, job.goal.kind, value, job.keepExif ?? false, job.background ?? 0xffffff);
     let bytes = packed.take();
     let { width, height, quality } = packed;

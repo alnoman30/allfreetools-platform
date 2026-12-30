@@ -1,10 +1,23 @@
+import type { Quality } from "@/components/image/settings";
 import { PictureFailure, runTask } from "@/lib/image/pool";
 import type { PictureError, PictureJob, PictureResult, Raw } from "@/lib/image/types";
 import { fileExtension } from "@/lib/search";
 
+/** Settings that a picture has for itself, in tools that show them next to every picture. */
+export interface Choices {
+  quality?: Quality;
+  /** Fewer colors for a smaller PNG. */
+  fewer?: boolean;
+  /** Size of the new picture compared to the old one. */
+  percent?: number;
+  /** Behind see-through parts, as "#rrggbb". */
+  background?: string;
+}
+
 export interface PictureItem {
   id: number;
   file: File;
+  choices?: Choices;
   /** What the page shows as the original. Empty until a preview is ready. */
   url: string;
   state: "working" | "done" | "failed";
@@ -64,8 +77,8 @@ export class PictureStore {
     this.set(this.items.map((item) => (item.id === id ? { ...item, ...change } : item)));
   }
 
-  add(files: readonly File[]) {
-    const added = files.map((file): PictureItem => ({ id: ++this.lastId, file, url: needsPreview(file) ? "" : URL.createObjectURL(file), state: "working" }));
+  add(files: readonly File[], choices?: Choices) {
+    const added = files.map((file): PictureItem => ({ id: ++this.lastId, file, choices, url: needsPreview(file) ? "" : URL.createObjectURL(file), state: "working" }));
     this.set([...this.items, ...added]);
     for (const { id } of added) void this.run(id);
   }
@@ -97,6 +110,15 @@ export class PictureStore {
     clearTimeout(this.timer);
     if (!this.items.length) return;
     this.timer = setTimeout(() => this.items.forEach(({ id }) => void this.run(id)), wait);
+  }
+
+  /** Changes the settings of one picture, or of all, and makes again what is different now. */
+  adjust(choices: Choices, id?: number) {
+    const keys = Object.keys(choices) as (keyof Choices)[];
+    const changed = this.items.filter((item) => (id === undefined || item.id === id) && keys.some((key) => item.choices?.[key] !== choices[key]));
+    if (!changed.length) return;
+    this.set(this.items.map((item) => (changed.includes(item) ? { ...item, choices: { ...item.choices, ...choices } } : item)));
+    for (const item of changed) void this.run(item.id);
   }
 
   /** The result of the slow work, which goes on while settings change. */

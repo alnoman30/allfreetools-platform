@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-import { PictureStore, type MakeJob, type PictureItem, type Preparation } from "@/components/image/picture-store";
+import { PictureStore, type Choices, type MakeJob, type PictureItem, type Preparation } from "@/components/image/picture-store";
 import { warmUp } from "@/lib/image/pool";
 import { uniqueNames, zip } from "@/lib/image/zip";
 
@@ -28,11 +28,12 @@ export function usePictures(makeJob: MakeJob, wait?: number, preparation?: Prepa
   }, [store]);
 
   const current = items.find((item) => item.id === chosen) ?? items[0];
-  const add = useCallback((files: readonly File[]) => store.add(files), [store]);
+  const add = useCallback((files: readonly File[], choices?: Choices) => store.add(files, choices), [store]);
   const remove = useCallback((id: number) => store.remove(id), [store]);
   const clear = useCallback(() => store.clear(), [store]);
+  const adjust = useCallback((choices: Choices, id?: number) => store.adjust(choices, id), [store]);
 
-  return { items, current, choose: setChosen, add, remove, clear, raw: store.raw, refresh: store.refresh };
+  return { items, current, choose: setChosen, add, remove, clear, adjust, raw: store.raw, refresh: store.refresh };
 }
 
 export type Pictures = ReturnType<typeof usePictures>;
