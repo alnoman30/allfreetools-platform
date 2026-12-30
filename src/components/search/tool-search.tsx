@@ -14,7 +14,7 @@ import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
 import { useRecentTools } from "@/lib/recent-tools";
 import { fileExtension, searchTools, toolsForExtension } from "@/lib/search";
-import { getTool, liveTools, plural, toolCount, toolHref } from "@/lib/tools";
+import { getTool, liveTools, plural, toolCount, toolHref, toolIcon } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 const MAX_RESULTS = 7;
@@ -359,7 +359,7 @@ function ToolOption({
       }}
       className={cn("flex min-h-16 items-center gap-4 rounded-control px-3 py-2 md:min-h-14", active && "bg-accent")}
     >
-      <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
+      <IconTile src={toolIcon(tool)} size="sm" />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1 md:gap-0">
         <span className="leading-5 font-medium">{tool.name}</span>
         <span className="w-full truncate text-sm text-muted-foreground max-md:hidden">{tool.description}</span>

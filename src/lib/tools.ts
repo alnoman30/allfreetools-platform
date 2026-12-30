@@ -33,6 +33,15 @@ export function categoryHref(slug: string) {
   return `/tools/${slug}/`;
 }
 
+/** Each icon is a file with the address of its page, so 800 of them cost nothing until they are seen. */
+export function toolIcon(tool: Pick<Tool, "category" | "slug">) {
+  return `/icons/${toolId(tool)}.svg`;
+}
+
+export function categoryIcon(slug: string) {
+  return `/icons/${slug}.svg`;
+}
+
 export function getTool(id: string) {
   return byId.get(id);
 }

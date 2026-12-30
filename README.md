@@ -71,6 +71,7 @@ src/
   lib/image/, lib/qr/     Image engine-এর সাথে যোগাযোগ
   config/site.ts          নাম, menu, file মোছার সময়
 engine/                   Rust code
+public/icons/             Tool আর category-র icon (SVG)
 public/models/            দুটো neural network
 ```
 
@@ -80,15 +81,15 @@ public/models/            দুটো neural network
 
 **Tool-এর তালিকা:** `src/data/tools.ts`। এখানে আছে team-এর tool sheet-এর ১০০টা tool, আর sheet-এর বাইরে বানানো হয়ে যাওয়া ১০টা (Image tool আর QR Code)। যেগুলো বানানো হয়নি সেগুলো `planned`, গায়ে "Soon" থাকে।
 
-**নতুন tool যোগ করা:** `src/data/tools.ts`-এ category-র নিচে একটা লাইন যোগ করুন। ছক ভরার tool হলে `form`, লেখা বসানোর হলে `text`, game বা চাপ দিয়ে চালানোর জিনিস (Stopwatch, wheel, test) হলে `workspace: "play"`।
+**নতুন tool যোগ করা:** `src/data/tools.ts`-এ category-র নিচে একটা লাইন যোগ করুন, আর `public/icons/<category>/<slug>.svg`-এ তার icon রাখুন। Icon না থাকলে build থেমে গিয়ে কোন file টা নেই সেটা বলে দেবে। ছক ভরার tool হলে `form`, লেখা বসানোর হলে `text`, game বা চাপ দিয়ে চালানোর জিনিস (Stopwatch, wheel, test) হলে `workspace: "play"`।
 
 ```ts
-["avif-to-png", "AVIF to PNG", "Change AVIF images into PNG files.", "file-image", "i:AVIF", "i:PNG", "avif", "convert, transparent"],
+["avif-to-png", "AVIF to PNG", "Change AVIF images into PNG files.", "i:AVIF", "i:PNG", "avif", "convert, transparent"],
 ```
 
 Search, filter, category page আর নিজের page, সব জায়গায় tool টা নিজে থেকেই চলে আসবে।
 
-**নতুন category:** `src/data/categories.ts`-এ একটা object (`tone` সহ), তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
+**নতুন category:** `src/data/categories.ts`-এ একটা object, `public/icons/<slug>.svg`-এ তার icon, তারপর `tools.ts`-এ তার tool গুলো। যে category-তে এখনো কোনো tool নেই, সেটা list-এর শেষে "Coming soon" হয়ে থাকে। প্রথম tool যোগ করলেই নিজের জায়গায় চলে আসে, আর তখনই search engine-এর sitemap-এ ঢোকে।
 
 **Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
 
@@ -108,7 +109,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Hero-র card আর video:** কোন tool থাকবে সেটা `src/components/sections/hero.tsx`-এর `demos`। প্রতিটা tool-এর জন্য `public/hero`-তে দুইটা file লাগে, নাম tool-এর slug: `crop-image.mp4` (শব্দ ছাড়া, 600 × 500, ৫-৬ সেকেন্ড, শেষ আর শুরু মিলে যায় এমন) আর `crop-image.webp` (video-র প্রথম frame)। Video page খোলার পরে load হয়, screen-এর বাইরে গেলে থেমে যায়। যাদের device-এ কম নড়াচড়া বা কম data চালু, তাদের কাছে নিজে থেকে চলে না। ছবিগুলোর উৎস `public/hero/credits.txt`-এ।
 
-**Icon-এর রং:** `src/components/tools/icon-tile.tsx`। Tool-এর রং আসে তার output থেকে (format chip-এর একই রং), category-র রং `categories.ts`-এর `tone`। কাজ না করা tool ধূসর।
+**Icon:** সব `public/icons`-এ, একেকটা আলাদা SVG file। ঠিকানা page-এর মতোই: category `public/icons/image.svg`, tool `public/icons/image/crop-image.svg`, homepage-এর চারটা ধাপ `public/icons/steps/`। মাপ 48 × 48, কোণা 8px। বদলাতে চাইলে একই নামে নতুন SVG বসালেই হয়, code-এ হাত দিতে হয় না। দেখানোর component `src/components/tools/icon-tile.tsx`। Browser একদিন পর্যন্ত পুরোনো icon মনে রাখতে পারে।
 
 ## Newsletter চালু করা
 

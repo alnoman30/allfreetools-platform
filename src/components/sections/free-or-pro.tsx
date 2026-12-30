@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { ToolLink } from "@/components/tools/tool-link";
 import { Button } from "@/components/ui/button";
 import { planPoints, planRows, proPrice } from "@/data/plans";
 import type { Plan } from "@/data/types";
-import { getToolsInPlan } from "@/lib/tools";
+import { getToolsInPlan, toolIcon } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 export function FreeOrPro() {
@@ -135,8 +135,8 @@ function Piece({
       <ul className="mt-3 flex flex-wrap gap-2">
         {tools.slice(0, shown).map((tool, index) => (
           <li key={tool.slug} className={index >= first ? "max-md:hidden" : undefined}>
-            <ToolLink tool={tool} className={cn(pill, pro ? "bg-brand-hover hover:bg-brand-deep" : "bg-card hover:text-brand-text")}>
-              <Icon name={tool.icon} className={cn("size-4.5", pro ? "text-on-brand-muted" : "text-brand-text")} />
+            <ToolLink tool={tool} className={cn(pill, "pl-2", pro ? "bg-brand-hover hover:bg-brand-deep" : "bg-card hover:text-brand-text")}>
+              <IconTile src={toolIcon(tool)} size="xs" />
               {tool.name}
             </ToolLink>
           </li>
@@ -164,7 +164,7 @@ function Piece({
 /** Small screens name fewer tools. */
 const ON_PHONES = 4;
 
-const pill = "flex h-10 items-center gap-2 rounded-control px-3 text-sm font-medium whitespace-nowrap transition-colors duration-120";
+const pill = "flex h-10 items-center gap-2.5 rounded-control px-3 text-sm font-medium whitespace-nowrap transition-colors duration-120";
 
 /** Line by line, for the pricing page. */
 export function PlanTable({ className }: { className?: string }) {

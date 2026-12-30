@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Minus, Plus } from "lucide-react";
@@ -12,7 +13,7 @@ import { ToolGrid } from "@/components/tools/tool-grid";
 import { Workspace } from "@/components/workspace/workspace";
 import { getToolContent } from "@/data/tool-content";
 import { tools } from "@/data/tools";
-import { categoryHref, getCategory, getRelatedTools, getTool, toolHref, toolId } from "@/lib/tools";
+import { categoryHref, getCategory, getRelatedTools, getTool, toolHref, toolIcon, toolId } from "@/lib/tools";
 
 interface Props {
   params: Promise<{ category: string; tool: string }>;
@@ -21,6 +22,9 @@ interface Props {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // A forgotten icon should stop the build, not show up as a broken picture.
+  const missing = tools.map((tool) => `public${toolIcon(tool)}`).filter((file) => !existsSync(file));
+  if (missing.length) throw new Error(`These tools have no icon yet: ${missing.join(", ")}`);
   return tools.map((tool) => ({ category: tool.category, tool: tool.slug }));
 }
 
@@ -63,7 +67,7 @@ export default async function ToolPage({ params }: Props) {
           />
           <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
             <div className="flex max-w-220 items-start gap-4 md:items-center md:gap-6">
-              <IconTile name={tool.icon} tone={tool.output.family} size="lg" quiet={tool.status !== "live"} />
+              <IconTile src={toolIcon(tool)} size="lg" />
               <div>
                 <h1 className="section-title">{tool.name}</h1>
                 <p className="mt-1.5 text-muted-foreground md:mt-2 md:text-lead">{content.lead}</p>

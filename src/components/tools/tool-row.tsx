@@ -5,7 +5,7 @@ import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { ToolLink } from "@/components/tools/tool-link";
 import type { Tool } from "@/data/types";
-import { getCategory } from "@/lib/tools";
+import { getCategory, toolIcon } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 /**
@@ -22,7 +22,7 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
         className,
       )}
     >
-      <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
+      <IconTile src={toolIcon(tool)} size="sm" />
       <span className="flex min-w-0 flex-1 flex-col items-start gap-1 @lg:gap-0">
         <span className="leading-5 font-medium group-hover:text-brand-text">{tool.name}</span>
         <span className="hidden w-full truncate text-sm text-muted-foreground @lg:block">{tool.description}</span>

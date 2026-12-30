@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { clearRecentTools, openedLabel, setRememberTools, useRecentTools } from "@/lib/recent-tools";
-import { getTool, toolHref } from "@/lib/tools";
+import { getTool, toolHref, toolIcon } from "@/lib/tools";
 
 const SHOWN = 4;
 
@@ -66,7 +66,7 @@ export function RecentlyUsed() {
                     tool={tool}
                     className="group flex h-19 items-center gap-4 rounded-panel border px-4 transition-colors duration-120 hover:border-brand-line hover:bg-accent"
                   >
-                    <IconTile name={tool.icon} tone={tool.output.family} size="sm" quiet={tool.status !== "live"} />
+                    <IconTile src={toolIcon(tool)} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium group-hover:text-brand-text">{tool.name}</span>
                       <span className="block text-sm text-tertiary">{openedLabel(openedAt)}</span>

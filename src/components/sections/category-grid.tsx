@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-import { Icon } from "@/components/tools/icon";
 import { IconTile } from "@/components/tools/icon-tile";
 import { Button } from "@/components/ui/button";
-import { categoriesWithCount, categoryHref, countLabel } from "@/lib/tools";
+import { categoriesWithCount, categoryHref, categoryIcon, countLabel } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 /** Phones start with this many, so the page does not get too long. */
@@ -24,7 +23,7 @@ export function CategoryGrid() {
         {filled.map((category, index) => (
           <li key={category.slug} className={cn(!all && index >= FIRST && "max-md:hidden")}>
             <Link href={categoryHref(category.slug)} className="group flex h-full items-center gap-4 rounded-panel p-2.5 transition-colors duration-120 hover:bg-brand-tint md:p-3">
-              <IconTile name={category.icon} tone={category.tone} className="md:size-14 md:[&_svg]:size-7.5" />
+              <IconTile src={categoryIcon(category.slug)} className="md:size-14" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
                   <span className="text-h4 font-semibold group-hover:text-brand-text">{category.name}</span>
@@ -55,8 +54,8 @@ export function CategoryGrid() {
           <ul className="flex flex-wrap gap-2">
             {empty.map((category) => (
               <li key={category.slug}>
-                <Link href={categoryHref(category.slug)} className="flex h-9 items-center gap-2 rounded-control bg-muted px-3 text-sm text-muted-foreground transition-colors duration-120 hover:bg-brand-soft hover:text-foreground">
-                  <Icon name={category.icon} className="size-4.5 text-tertiary" />
+                <Link href={categoryHref(category.slug)} className="flex h-10 items-center gap-2.5 rounded-control bg-muted pr-3.5 pl-2 text-sm text-muted-foreground transition-colors duration-120 hover:bg-brand-soft hover:text-foreground">
+                  <IconTile src={categoryIcon(category.slug)} size="xs" />
                   {category.name}
                 </Link>
               </li>

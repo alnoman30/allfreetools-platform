@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { SectionHeading } from "@/components/sections/section-heading";
-import { Icon } from "@/components/tools/icon";
+import { IconTile } from "@/components/tools/icon-tile";
 import { fileSteps } from "@/data/file-steps";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export function FileSteps() {
                   piece,
                 )}
               >
-                <Icon name={step.icon} className="size-9 shrink-0 xl:size-10" />
+                <IconTile src={step.icon} className="xl:size-14" />
                 <div className="xl:mt-auto">
                   <h3 className="text-h3 font-semibold">{step.title}</h3>
                   <p className={cn("mt-1.5 text-pretty", body)}>{step.body}</p>

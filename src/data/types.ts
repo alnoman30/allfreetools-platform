@@ -1,5 +1,3 @@
-import type { IconName } from "@/lib/icons";
-
 /** The five families that decide a format chip's color. */
 export type FormatFamily = "document" | "image" | "media" | "text" | "data";
 
@@ -23,9 +21,6 @@ export type Runtime = "browser" | "server";
 export interface Category {
   slug: string;
   name: string;
-  icon: IconName;
-  /** Color of its icon tile. */
-  tone: FormatFamily;
   description: string;
 }
 
@@ -34,7 +29,6 @@ export interface Tool {
   category: string;
   name: string;
   description: string;
-  icon: IconName;
   input: Format;
   output: Format;
   plan: Plan;

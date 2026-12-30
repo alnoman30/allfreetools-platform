@@ -3,12 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Icon } from "@/components/tools/icon";
 import { IconTile } from "@/components/tools/icon-tile";
 import { ToolGrid } from "@/components/tools/tool-grid";
 import { Button } from "@/components/ui/button";
 import { categories } from "@/data/categories";
-import { categoriesWithCount, categoryHref, countLabel, getCategory, getToolsInCategory, toolCount } from "@/lib/tools";
+import { categoriesWithCount, categoryHref, categoryIcon, countLabel, getCategory, getToolsInCategory, toolCount } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -52,7 +51,7 @@ export default async function CategoryPage({ params }: Props) {
           />
           <div className="mt-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             <div className="flex items-start gap-4 md:items-center md:gap-6">
-              <IconTile name={category.icon} tone={category.tone} size="lg" />
+              <IconTile src={categoryIcon(category.slug)} size="lg" />
               <div>
                 <h1 className="section-title">{category.name}</h1>
                 <p className="mt-1.5 text-muted-foreground md:mt-2 md:text-lead">{category.description}</p>
@@ -80,7 +79,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>
         ) : (
           <div className="mt-8 flex flex-col items-center rounded-panel bg-subtle px-6 py-12 text-center lg:mt-10">
-            <Icon name={category.icon} className="size-9 text-brand-text" />
+            <IconTile src={categoryIcon(category.slug)} />
             <p className="mt-4 text-h3 font-semibold">No tools here yet</p>
             <p className="mt-2 max-w-100 text-muted-foreground">They will be listed on this page once they are built.</p>
             <Button asChild variant="outline" className="mt-5">
@@ -102,7 +101,7 @@ export default async function CategoryPage({ params }: Props) {
                 // Eight are enough on phones: the footer right below has them all.
                 <li key={other.slug} className={cn("border-b", index >= 8 && "max-md:hidden")}>
                   <Link href={categoryHref(other.slug)} className="group flex h-15 items-center gap-4 px-1">
-                    <IconTile name={other.icon} tone={other.tone} size="sm" quiet={!other.count} />
+                    <IconTile src={categoryIcon(other.slug)} size="sm" />
                     <span className="flex-1 font-medium group-hover:text-brand-text group-hover:underline">{other.name}</span>
                     <span className="text-sm text-tertiary">{countLabel(other.count)}</span>
                   </Link>
