@@ -71,8 +71,8 @@ export const tools: readonly Tool[] = [
     ["time-card-calculator", "Time Card Calculator", "Add up a work week from clock-in and clock-out times.", "n:Clock-in times", "n:Weekly hours", "", "timesheet, payroll, work hours, overtime"],
   ]),
   ...define("unit-converters", { workspace: "form", runtime: "browser" }, [
-    ["kg-to-lbs", "KG to LBS", "Turn kilograms into pounds and ounces, or pounds into kilograms.", "n:Kilograms", "n:Pounds", "", "kilograms to pounds, kilogram, kilo, kilos, kgs, lb, lbs to kg, pounds to kilograms, pound, ounces, oz, stone, weight converter, mass, body weight, luggage", { status: "live" }],
-    ["lbs-to-kg", "LBS to KG", "Turn pounds into kilograms.", "n:Pounds", "n:Kilograms", "", "pounds to kilograms, lb to kg, pound, kilo, body weight"],
+    ["kg-to-lbs", "KG to LBS", "Turn kilograms into pounds and ounces, or pounds into kilograms.", "n:Kilograms", "n:Pounds", "", "kilograms to pounds, kilogram, kilo, kilos, kgs, lb, lbs, pounds, pound, ounces, oz, stone, weight converter, mass, body weight, luggage", { status: "live" }],
+    ["lbs-to-kg", "LBS to KG", "Turn pounds, ounces and stone into kilograms, one weight or a whole list.", "n:Pounds", "n:Kilograms", "", "pounds to kilograms, pound to kilo, lb to kg, lb, pound, kilo, kilos, kgs, ounces, oz, stone to kg, body weight, baby weight, birth weight, gym plates, weight list, luggage", { status: "live" }],
     ["mm-to-inches", "MM to Inches", "Turn millimeters into inches.", "n:Millimeters", "n:Inches", "", "millimeters to inches, millimetres, mm to in"],
     ["cm-to-inches", "CM to Inches", "Turn centimeters into inches.", "n:Centimeters", "n:Inches", "", "centimeters to inches, centimetres, cm to in, height"],
     ["inches-to-cm", "Inches to CM", "Turn inches into centimeters.", "n:Inches", "n:Centimeters", "", "inches to centimeters, inch, in to cm"],

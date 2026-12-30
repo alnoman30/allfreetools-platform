@@ -25,6 +25,7 @@ const apps: Record<string, React.ComponentType<ToolAppProps>> = {
   "generators/flip-a-coin": dynamic(() => import("@/components/coin/flip-a-coin").then((m) => m.FlipACoin)),
   "generators/qr-code-generator": dynamic(() => import("@/components/image/tools/qr-maker").then((m) => m.QrMaker)),
   "unit-converters/kg-to-lbs": dynamic(() => import("@/components/units/kg-to-lbs").then((m) => m.KgToLbs)),
+  "unit-converters/lbs-to-kg": dynamic(() => import("@/components/units/lbs-to-kg").then((m) => m.LbsToKg)),
   "image/image-upscaler": dynamic(() => import("@/components/image/tools/upscaler").then((m) => m.Upscaler)),
   "image/background-remover": dynamic(() => import("@/components/image/tools/background-remover").then((m) => m.BackgroundRemover)),
   "image/watermark-image": dynamic(() => import("@/components/image/tools/watermarker").then((m) => m.Watermarker)),

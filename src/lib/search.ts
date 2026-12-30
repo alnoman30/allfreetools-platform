@@ -40,8 +40,12 @@ const SYNONYMS: Record<string, string> = {
 interface Entry {
   tool: Tool;
   name: string[];
+  /** The first word of what goes in, such as "pounds". */
+  takes?: string;
   formats: string[];
   extra: string[];
+  /** Whole keywords, such as "stone to kg". */
+  phrases: Set<string>;
 }
 
 function words(value: string) {
@@ -58,7 +62,9 @@ const categoryName = new Map<string, string>(categories.map((c) => [c.slug, c.na
 const index: Entry[] = toolsByName.map((tool) => ({
   tool,
   name: words(tool.name),
+  takes: words(tool.input.label)[0],
   formats: [...words(tool.input.label), ...words(tool.output.label), ...tool.accepts],
+  phrases: new Set(tool.keywords.map((keyword) => words(keyword).join(" "))),
   extra: [...tool.keywords.flatMap(words), ...words(tool.description), ...words(categoryName.get(tool.category) ?? "")],
 }));
 
@@ -114,8 +120,9 @@ function scoreEntry(entry: Entry, terms: string[], fuzzy: boolean) {
     }
     if (best === 0) return 0;
     total += best;
-    // "kg to lbs" should beat "lbs to kg": reward terms in the order typed.
-    if (entry.name[0]?.startsWith(term) && position === 0) total += 4;
+    // "kg to lbs" should beat "lbs to kg": reward terms in the order typed. The same goes for
+    // what a tool takes, so "pounds to kilograms" finds LBS to KG.
+    if (position === 0 && (entry.name[0]?.startsWith(term) || entry.takes?.startsWith(term))) total += 4;
   }
   return total + (entry.tool.featured ? 0.5 : 0);
 }
@@ -132,10 +139,12 @@ export function searchTools(query: string, limit = Infinity): SearchResult {
   const terms = meaningful.length ? meaningful : all;
   if (!terms.length) return { tools: [], corrected: false };
 
+  const phrase = all.join(" ");
   const run = (fuzzy: boolean) =>
     index
-      .map((entry) => ({ tool: entry.tool, score: scoreEntry(entry, terms, fuzzy) }))
+      .map((entry) => ({ tool: entry.tool, score: scoreEntry(entry, terms, fuzzy), said: entry.phrases.has(phrase) }))
       .filter(({ score }) => score > 0)
+      .map(({ tool, score, said }) => ({ tool, score: score + (said && terms.length > 1 ? 5 : 0) }))
       .sort((a, b) => b.score - a.score || a.tool.name.localeCompare(b.tool.name, "en"))
       .slice(0, limit)
       .map(({ tool }) => tool);

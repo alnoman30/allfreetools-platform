@@ -93,7 +93,9 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Flip a Coin:** ফলাফল আসে `src/lib/random.ts` থেকে (browser-এর `crypto`), নিয়ম আর হিসাব `src/lib/coin/game.ts`-এ। শব্দ কোনো ফাইল নয়, `src/lib/coin/samples.ts` অঙ্ক কষে বানায়। Coin-এর ছবি `src/components/coin/heads.svg` আর `tails.svg`। নতুন কোনো random tool (Dice, Random Number) বানালে `random.ts`-ই ব্যবহার করুন, `Math.random` নয়।
 
-**KG to LBS:** লেখা সংখ্যা পড়া আর দেখানো `src/lib/units/number.ts`-এ, ওজনের হিসাব `src/lib/units/weight.ts`-এ। নতুন converter (যেমন CM to Inches) বানালে `number.ts`-টাই ব্যবহার করুন, তাহলে "1,234.5" আর "70,5" সব জায়গায় একইভাবে কাজ করবে। তালিকায় কোন কোন ওজন থাকবে সেটা `src/components/units/weight-table.tsx`-এর `lists`-এ।
+**KG to LBS:** লেখা সংখ্যা পড়া আর দেখানো `src/lib/units/number.ts`-এ, ওজনের হিসাব `src/lib/units/weight.ts`-এ। নতুন converter (যেমন CM to Inches) বানালে `number.ts`-টাই ব্যবহার করুন, তাহলে "1,234.5" আর "70,5" সব জায়গায় একইভাবে কাজ করবে। দুই পাতার একই রকম অংশ (box, copy button, হিসাব) `src/components/units/parts.tsx`-এ, আর তালিকায় কোন কোন ওজন থাকবে সেটা `kg-to-lbs.tsx` আর `lbs-to-kg.tsx`-এর `lists`-এ।
+
+**LBS to KG:** Pounds and ounces আর stone পড়া হয় `weight.ts`-এর `readPair`-এ। Gym-এর plate-এর হিসাব `src/lib/units/plates.ts`, baby chart `baby-chart.tsx`, আর spreadsheet থেকে অনেক ওজন একসাথে বদলানো `list-converter.tsx`। একসাথে কত লাইন নেবে সেটা ওখানকার `MAX_LINES`।
 
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 

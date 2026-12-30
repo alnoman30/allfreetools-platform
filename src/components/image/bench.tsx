@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CircleAlert, Download, LoaderCircle, Lock, Plus } from "lucide-react";
+import { CircleAlert, Download, LoaderCircle, Lock, Plus, X } from "lucide-react";
 
 import type { Intake } from "@/components/image/drop-area";
 import { Problem } from "@/components/image/drop-area";
 import { errorText, type PictureItem } from "@/components/image/picture-store";
 import { saveAll, type Pictures } from "@/components/image/use-pictures";
 import { Button } from "@/components/ui/button";
+import { formatBytes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 interface BenchProps {
@@ -39,6 +40,24 @@ export function Bench({ pictures, intake, stage, list, settings, summary, nameOf
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_23.75rem] xl:gap-6">
       <div>
         <div className={cn("overflow-hidden rounded-panel border border-input bg-card", intake.dragging && "border-brand-line outline-2 outline-brand-line")}>
+          {/* With a list, every picture has its name and its cross there. */}
+          {current && !list && (
+            <div className="flex h-13 items-center gap-3 pr-1.5 pl-4 md:pl-5">
+              <p title={current.file.name} className="min-w-0 truncate text-sm font-medium">
+                {current.file.name}
+              </p>
+              <p className="shrink-0 text-sm text-tertiary tabular-nums">{formatBytes(current.file.size)}</p>
+              <button
+                type="button"
+                aria-label={`Remove ${current.file.name}`}
+                title="Remove this picture"
+                onClick={() => remove(current.id)}
+                className="ml-auto grid size-10 shrink-0 place-items-center rounded-control text-muted-foreground transition-colors duration-120 hover:text-foreground"
+              >
+                <X aria-hidden className="size-5" strokeWidth={1.75} />
+              </button>
+            </div>
+          )}
           <div className="relative">
             {stage}
             {current?.state === "failed" && (
@@ -74,10 +93,12 @@ export function Bench({ pictures, intake, stage, list, settings, summary, nameOf
               {working || packing ? <LoaderCircle className="animate-spin" /> : <Download />}
               {working ? (items.length > 1 ? `${ready} of ${items.length} done` : "Working") : ready > 1 ? `Download all ${ready}` : "Download"}
             </Button>
-            <Button variant="outline" className="h-12 px-3.5" onClick={intake.browse}>
-              {multiple && <Plus />}
-              {multiple ? "Add more" : "Other picture"}
-            </Button>
+            {multiple && (
+              <Button variant="outline" className="h-12 px-3.5" onClick={intake.browse}>
+                <Plus />
+                Add more
+              </Button>
+            )}
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
