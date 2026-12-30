@@ -22,11 +22,11 @@ export function CategoryGrid() {
       <ul ref={list} className="-mx-2.5 grid gap-y-2 md:-mx-3 md:grid-cols-2 md:gap-y-3 xl:grid-cols-3 xl:gap-x-2">
         {filled.map((category, index) => (
           <li key={category.slug} className={cn(!all && index >= FIRST && "max-md:hidden")}>
-            <Link href={categoryHref(category.slug)} className="group flex h-full items-center gap-4 rounded-panel p-2.5 transition-colors duration-120 hover:bg-brand-tint md:p-3">
+            <Link href={categoryHref(category.slug)} className="lift-soft flex h-full items-center gap-4 rounded-panel bg-background p-2.5 md:p-3">
               <IconTile src={categoryIcon(category.slug)} className="md:size-14" />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="text-h4 font-semibold group-hover:text-brand-text">{category.name}</span>
+                  <span className="text-h4 font-semibold">{category.name}</span>
                   <span className="shrink-0 text-sm text-tertiary">{countLabel(category.count)}</span>
                 </span>
                 <span className="mt-0.5 block text-sm text-pretty text-muted-foreground">{category.description}</span>

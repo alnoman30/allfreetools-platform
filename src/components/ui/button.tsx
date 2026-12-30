@@ -5,14 +5,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-colors duration-120 disabled:pointer-events-none disabled:bg-muted disabled:text-tertiary aria-disabled:pointer-events-none aria-disabled:bg-muted aria-disabled:text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "relative isolate inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap overflow-hidden transition-[color,background-color,border-color,scale] duration-120 active:scale-98 disabled:pointer-events-none disabled:bg-muted disabled:text-tertiary aria-disabled:pointer-events-none aria-disabled:bg-muted aria-disabled:text-tertiary [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-brand-hover",
-        outline: "border border-input bg-background text-foreground hover:border-brand-line hover:bg-accent disabled:border-border",
+        default: "sweep bg-primary text-primary-foreground [--sweep:var(--bg-brand-deep)] hover:[&_.lucide-arrow-right]:text-amber",
+        outline: "sweep border border-input bg-background text-foreground [--sweep:var(--bg-brand-soft)] hover:border-brand-line disabled:border-border",
         ghost: "text-brand-text hover:bg-accent disabled:bg-transparent",
-        amber: "bg-amber text-on-amber hover:bg-amber/85",
+        amber: "sweep bg-amber text-on-amber [--sweep:#ffd98a]",
       },
       size: {
         default: "h-11 px-5 text-base leading-5 [&_svg]:size-4.5",

@@ -35,7 +35,7 @@ export function ToolRow({ tool, showCategory = true, className }: { tool: Tool; 
       <span className="flex w-11 shrink-0 justify-end">
         <PlanBadge tool={tool} />
       </span>
-      <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary group-hover:text-brand-text" strokeWidth={1.75} />
+      <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary transition-[color,translate] duration-350 ease-lift group-hover:translate-x-1 group-hover:text-brand-text" strokeWidth={1.75} />
     </ToolLink>
   );
 }

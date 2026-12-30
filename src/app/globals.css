@@ -94,6 +94,8 @@
   --radius-control: 0.5rem;
   --radius-panel: 0.75rem;
 
+  --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   --shadow-overlay: 0 24px 48px -12px rgb(0 43 42 / 0.2), 0 4px 12px -2px rgb(0 43 42 / 0.08);
 
   --text-display: 2.125rem;
@@ -458,18 +460,74 @@
   }
 }
 
-/* A card that answers the pointer. */
+/*
+ * Hover. A card rises softly, and a button fills with the point of the logo joint.
+ * `lift-soft` is for wide cards: the shadow of `lift` looks heavy under them.
+ */
 @utility lift {
   transition:
-    translate 160ms cubic-bezier(0.2, 0.7, 0.3, 1),
-    box-shadow 160ms,
-    border-color 120ms;
+    translate 350ms var(--ease-lift),
+    box-shadow 350ms var(--ease-lift),
+    border-color 200ms;
 
   @media (hover: hover) {
     &:hover {
-      translate: 0 -3px;
-      border-color: var(--border-brand);
-      box-shadow: 0 14px 28px -16px rgb(0 43 42 / 0.35);
+      translate: 0 -4px;
+      border-color: transparent;
+      box-shadow:
+        0 0 0 1px rgb(0 43 42 / 0.05),
+        0 2px 4px rgb(0 43 42 / 0.05),
+        0 12px 22px -8px rgb(0 43 42 / 0.13),
+        0 30px 44px -22px rgb(0 43 42 / 0.26);
+    }
+  }
+}
+
+@utility lift-soft {
+  transition:
+    translate 350ms var(--ease-lift),
+    box-shadow 350ms var(--ease-lift),
+    border-color 200ms;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -2px;
+      border-color: transparent;
+      box-shadow:
+        0 0 0 1px rgb(0 43 42 / 0.07),
+        0 4px 10px -4px rgb(0 43 42 / 0.09);
+    }
+  }
+}
+
+/* The color comes from `--sweep`. The parent needs `relative isolate overflow-hidden`. */
+@utility sweep {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: -1;
+    width: calc(100% + 1rem);
+    background: var(--sweep);
+    clip-path: polygon(0 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 0 100%);
+    translate: -101% 0;
+    transition: translate 420ms cubic-bezier(0.3, 0.7, 0.1, 1);
+  }
+
+  & .lucide-arrow-right {
+    transition:
+      translate 350ms var(--ease-lift),
+      color 250ms;
+  }
+
+  @media (hover: hover) {
+    &:hover::before {
+      translate: 0 0;
+    }
+
+    &:hover .lucide-arrow-right {
+      translate: 4px 0;
     }
   }
 }

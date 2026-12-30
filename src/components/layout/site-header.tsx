@@ -21,7 +21,7 @@ export function SiteHeader() {
           <Button asChild variant="ghost" className="max-md:hidden over-hero:text-primary-foreground over-hero:hover:bg-white/10">
             <Link href="/sign-in/">Sign in</Link>
           </Button>
-          <Button asChild className="max-md:hidden over-hero:bg-amber over-hero:text-on-amber over-hero:hover:bg-amber/85">
+          <Button asChild className="max-md:hidden over-hero:bg-amber over-hero:text-on-amber over-hero:[--sweep:#ffd98a]">
             <Link href="/tools/">Get started</Link>
           </Button>
           <OpenSearchButton className="lg:hidden" />

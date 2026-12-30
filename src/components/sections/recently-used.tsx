@@ -64,14 +64,14 @@ export function RecentlyUsed() {
                 <li key={toolHref(tool)}>
                   <ToolLink
                     tool={tool}
-                    className="group flex h-19 items-center gap-4 rounded-panel border px-4 transition-colors duration-120 hover:border-brand-line hover:bg-accent"
+                    className="lift-soft group flex h-19 items-center gap-4 rounded-panel border bg-background px-4"
                   >
                     <IconTile src={toolIcon(tool)} size="sm" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium group-hover:text-brand-text">{tool.name}</span>
+                      <span className="block truncate font-medium">{tool.name}</span>
                       <span className="block text-sm text-tertiary">{openedLabel(openedAt)}</span>
                     </span>
-                    <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary" strokeWidth={1.75} />
+                    <ChevronRight aria-hidden className="size-4.5 shrink-0 text-tertiary transition-[color,translate] duration-350 ease-lift group-hover:translate-x-1 group-hover:text-brand-text" strokeWidth={1.75} />
                   </ToolLink>
                 </li>
               ))}

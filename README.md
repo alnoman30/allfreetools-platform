@@ -111,6 +111,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Icon:** সব `public/icons`-এ, একেকটা আলাদা SVG file। ঠিকানা page-এর মতোই: category `public/icons/image.svg`, tool `public/icons/image/crop-image.svg`, homepage-এর চারটা ধাপ `public/icons/steps/`। মাপ 48 × 48, কোণা 8px। বদলাতে চাইলে একই নামে নতুন SVG বসালেই হয়, code-এ হাত দিতে হয় না। দেখানোর component `src/components/tools/icon-tile.tsx`। Browser একদিন পর্যন্ত পুরোনো icon মনে রাখতে পারে।
 
+**Hover:** তিনটা class, সব `src/app/globals.css`-এ। Tool card `lift`, চওড়া card (category, Recently used) `lift-soft`, button `sweep`। Button-এর উপর দিয়ে কোন রং বইবে সেটা `src/components/ui/button.tsx`-এর `--sweep`।
+
 ## Newsletter চালু করা
 
 Footer-এর form (`src/components/layout/newsletter-form.tsx`) এখন কোথাও email পাঠায় না। কেউ Subscribe চাপলে লেখা আসে যে newsletter এখনো চালু হয়নি, ঠিকানা রাখা হয়নি।

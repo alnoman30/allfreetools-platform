@@ -73,7 +73,7 @@ export function HeroDemos({ tools }: { tools: readonly Tool[] }) {
             <li key={tool.slug} className={cn("max-lg:col-span-2 max-[22rem]:col-span-3 max-[22rem]:last:col-span-6", index < 2 && "max-lg:col-span-3")}>
               <ToolLink
                 tool={tool}
-                className="group block overflow-hidden rounded-panel bg-background text-foreground transition-transform duration-160 hover:-translate-y-0.5 md:rounded-[0.875rem]"
+                className="group block overflow-hidden rounded-panel bg-background text-foreground transition-[translate] duration-350 ease-lift hover:-translate-y-1 md:rounded-[0.875rem]"
               >
                 <video
                   aria-hidden
