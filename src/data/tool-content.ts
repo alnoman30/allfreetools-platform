@@ -94,6 +94,7 @@ export function getToolContent(tool: Tool) {
   return {
     title: own.title ?? tool.name,
     lead: own.lead ?? tool.description,
+    explain: own.explain,
     steps: own.steps ?? defaultSteps[tool.workspace],
     faqs: own.faqs ?? defaultFaqs(tool),
     about: own.about ?? defaultAbout(tool),

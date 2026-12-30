@@ -47,12 +47,35 @@ export interface Tool {
   featured?: number;
 }
 
+/** A bar cut into equal parts, such as one inch in 64. */
+export interface Strip {
+  start: string;
+  end: string;
+  parts: number;
+  /** How many parts are colored. All of them when this is left out. */
+  filled?: number;
+  /** What the colored part stands for. */
+  label: string;
+}
+
+/** The sum behind a converter, shown with examples and drawings. */
+export interface Explainer {
+  title: string;
+  lead: string;
+  /** Both ways, the one of the page first. */
+  formulas: readonly { from: string; by: string; to: string }[];
+  examples: readonly { from: string; sum: string; to: string }[];
+  method: { title: string; lead: string; steps: readonly { title: string; body: string; sum: string }[]; strips: readonly Strip[] };
+  units: readonly { name: string; sign: string; body: string; facts: readonly (readonly [string, string])[]; picture: string }[];
+}
+
 /** Optional page copy for one tool, keyed by "category/slug". */
 export interface ToolContent {
   /** For the browser tab and search results, when the name alone says too little. */
   title?: string;
   /** Longer line under the title. Falls back to the tool description. */
   lead?: string;
+  explain?: Explainer;
   steps?: readonly { title: string; body: string }[];
   faqs?: readonly { question: string; answer: string }[];
   about?: readonly string[];

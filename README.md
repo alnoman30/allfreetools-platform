@@ -99,6 +99,10 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **LBS to KG:** Pounds and ounces আর stone পড়া হয় `weight.ts`-এর `readPair`-এ। Gym-এর plate-এর হিসাব `src/lib/units/plates.ts`, baby chart `baby-chart.tsx`, আর spreadsheet থেকে অনেক ওজন একসাথে বদলানো `list-converter.tsx`। একসাথে কত লাইন নেবে সেটা ওখানকার `MAX_LINES`।
 
+**MM, CM to Inches আর Celsius, Fahrenheit:** দৈর্ঘ্যের হিসাব `src/lib/units/length.ts`-এ (ভগ্নাংশ, ফুট-ইঞ্চি, "30 x 20 x 10"), তাপমাত্রার হিসাব `src/lib/units/temperature.ts`-এ (oven আর gas mark-সহ)। Page দুটো `src/components/units/length.tsx` আর `temperature.tsx`, প্রতিটা দুটো করে tool চালায়। টেনে মাপ বসানোর ruler আর thermometer একই component, `scale.tsx`। তালিকা `quick-table.tsx`, একসাথে অনেক মাপ `column-converter.tsx`। Inches to CM বানালে `length.tsx`-এর `SwapButton`-এর জায়গায় `SwapLink` দিন, তাহলে swap চাপলে ওই page-এ যাবে।
+
+**"How to convert" section:** Unit converter-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
+
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
 **Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।

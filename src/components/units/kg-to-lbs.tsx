@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Segmented, Setting } from "@/components/image/fields";
-import { CopyLink, decimalOptions, EverydayWeights, layout, Row, SwapLink, WeightBox, WorkingOut } from "@/components/units/parts";
+import { CopyLink, decimalOptions, Everyday, layout, Row, SwapLink, UnitBox, WorkingOut } from "@/components/units/parts";
 import { WeightTable, type WeightList } from "@/components/units/weight-table";
 import { writeEntry, writeResult, type Decimals } from "@/lib/units/number";
 import { KG_PER_LB, poundsAndOunces, readWeight, stoneAndPounds, toUnit, weightFromHash, weightToHash, type Entry, type WeightUnit } from "@/lib/units/weight";
@@ -25,7 +25,7 @@ const lists: readonly WeightList[] = [
     value: "all",
     label: "1 to 100 kg",
     caption: "Kilograms to pounds, 1 to 100 kg",
-    weights: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 23, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100],
+    values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 23, 25, 30, 40, 50, 60, 70, 75, 80, 90, 100],
     wide: [0, 24],
     phone: [0, 12],
     more: "Show up to 100 kg",
@@ -36,7 +36,7 @@ const lists: readonly WeightList[] = [
     value: "body",
     label: "Body weight",
     caption: "Body weight in kilograms and pounds, 40 to 120 kg",
-    weights: Array.from({ length: 81 }, (_, index) => index + 40),
+    values: Array.from({ length: 81 }, (_, index) => index + 40),
     wide: [10, 34],
     phone: [20, 32],
     more: "Show every kilogram from 40 to 120",
@@ -77,9 +77,9 @@ export function KgToLbs({ aside }: { aside: React.ReactNode }) {
     <div className={layout.page}>
       <div data-converter className={layout.card}>
         <div className={layout.boxes}>
-          <WeightBox name="Kilograms" dot="bg-amber" copyLabel="Copy kilograms" note={kg === undefined ? "For example 70 or 2.5" : `${writeResult(kg * 1000)} grams`} {...field("kg")} />
+          <UnitBox name="Kilograms" dot="bg-amber" copyLabel="Copy kilograms" note={kg === undefined ? "For example 70 or 2.5" : `${writeResult(kg * 1000)} grams`} {...field("kg")} />
           <SwapLink to="/tools/unit-converters/lbs-to-kg/" name="LBS to KG" hash={hash} />
-          <WeightBox
+          <UnitBox
             name="Pounds"
             dot="bg-primary"
             copyLabel="Copy pounds"
@@ -97,7 +97,7 @@ export function KgToLbs({ aside }: { aside: React.ReactNode }) {
             {...field("lb")}
           />
         </div>
-        <EverydayWeights items={everyday} chosen={(item) => kg === item.kg} onPick={(item) => pick(item.kg)} onReset={text || decimals !== "auto" ? reset : undefined} />
+        <Everyday title="Everyday weights" items={everyday} chosen={(item) => kg === item.kg} onPick={(item) => pick(item.kg)} onReset={text || decimals !== "auto" ? reset : undefined} />
       </div>
 
       <div className="lg:row-span-2">
@@ -116,7 +116,7 @@ export function KgToLbs({ aside }: { aside: React.ReactNode }) {
             <Segmented<Decimals> label="Decimals" value={decimals} onChange={setDecimals} options={decimalOptions} />
           </Setting>
           <Setting title="Send this weight">
-            <CopyLink hash={hash} />
+            <CopyLink thing="weight" hash={hash} />
           </Setting>
         </div>
         <div className="mt-5 max-lg:hidden">{aside}</div>

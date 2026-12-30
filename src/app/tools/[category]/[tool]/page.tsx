@@ -10,6 +10,7 @@ import { IconTile } from "@/components/tools/icon-tile";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { RecordVisit } from "@/components/tools/record-visit";
 import { ToolGrid } from "@/components/tools/tool-grid";
+import { Explain } from "@/components/units/explain";
 import { Workspace } from "@/components/workspace/workspace";
 import { getToolContent } from "@/data/tool-content";
 import { tools } from "@/data/tools";
@@ -83,6 +84,8 @@ export default async function ToolPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      {content.explain && <Explain explain={content.explain} />}
 
       <Block title="How to use it">
         <ol>
