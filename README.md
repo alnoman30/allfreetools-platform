@@ -104,7 +104,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Homepage-এর "Popular tools":** এটা হাতে সাজানো, ব্যবহারের হিসাব নয়। `status: "live"` দেওয়া tool গুলো নিজে থেকেই আসে, প্রথম ১২টা। কোনটা আগে থাকবে সেটা `tools.ts`-এর `featured` সংখ্যা দিয়ে ঠিক হয়। যেগুলো `live` নয় সেগুলোর গায়ে "Soon" থাকে, live করলেই চলে যায়।
 
-**Hero-র shortcut:** `src/components/sections/hero.tsx`-এর `shortcuts`।
+**Hero-র card আর video:** কোন tool থাকবে সেটা `src/components/sections/hero.tsx`-এর `demos`। প্রতিটা tool-এর জন্য `public/hero`-তে দুইটা file লাগে, নাম tool-এর slug: `crop-image.mp4` (শব্দ ছাড়া, 600 × 500, ৫-৬ সেকেন্ড, শেষ আর শুরু মিলে যায় এমন) আর `crop-image.webp` (video-র প্রথম frame)। Video page খোলার পরে load হয়, screen-এর বাইরে গেলে থেমে যায়। যাদের device-এ কম নড়াচড়া বা কম data চালু, তাদের কাছে নিজে থেকে চলে না। ছবিগুলোর উৎস `public/hero/credits.txt`-এ।
 
 **Icon-এর রং:** `src/components/tools/icon-tile.tsx`। Tool-এর রং আসে তার output থেকে (format chip-এর একই রং), category-র রং `categories.ts`-এর `tone`। কাজ না করা tool ধূসর।
 

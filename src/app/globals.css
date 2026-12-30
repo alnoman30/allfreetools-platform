@@ -20,12 +20,6 @@
   --bg-brand-soft: #dceeec;
   --bg-accent: #ffc247;
 
-  /* Hero stripes between the petrol and the amber */
-  --stripe-teal: #2b9a90;
-  --stripe-aqua: #7cc4ba;
-  --stripe-mint: #cfe8e4;
-  --stripe-cream: #fdf0cf;
-
   /* Text */
   --text-primary: #0a2e2d;
   --text-secondary: #38504e;
@@ -160,11 +154,6 @@
   --color-amber: var(--bg-accent);
   --color-on-amber: var(--text-on-accent);
 
-  --color-stripe-teal: var(--stripe-teal);
-  --color-stripe-aqua: var(--stripe-aqua);
-  --color-stripe-mint: var(--stripe-mint);
-  --color-stripe-cream: var(--stripe-cream);
-
   --color-family-document: var(--family-document);
   --color-family-document-soft: var(--family-document-soft);
   --color-family-image: var(--family-image);
@@ -267,11 +256,11 @@
 
   @media (width >= 48rem) {
     font-size: 4.125rem;
-    line-height: 0.99;
+    line-height: 1;
     letter-spacing: -0.045em;
   }
   @media (width >= 64rem) {
-    font-size: clamp(3.5rem, min(5.9vw, 9.4svh), 6.75rem);
+    font-size: clamp(3.25rem, min(5.5vw, 8.8svh), 6.25rem);
   }
 }
 

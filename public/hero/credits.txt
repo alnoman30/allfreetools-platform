@@ -1,0 +1,10 @@
+Pictures in the hero films of AllFreeTools
+
+background-remover   Pot of tulips: our own 3D render. Background: "San Giuseppe Bridge", Poly Haven, CC0
+qr-code-generator    Our own 3D render
+image-upscaler       "Chelsea" the cat, photo by Stefan van der Walt, CC0 (scikit-image)
+crop-image           Raccoon photo, public domain (scipy.datasets.face)
+image-resizer        Crop of "Spruit Sunrise", Poly Haven, CC0
+
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+The results shown for the Background Remover and the Image Upscaler were made with the tools of this site.

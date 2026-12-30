@@ -18,19 +18,10 @@ export function SiteHeader() {
         </div>
         <MainNav />
         <div className="flex items-center gap-1 md:gap-2 lg:flex-1 lg:justify-end">
-          {/* Over the hero these two lie on petrol on tablets and on the light stripes on wide screens.
-              On very wide screens the stripes there are darker, so "Sign in" gets a white background. */}
-          <Button
-            asChild
-            variant="ghost"
-            className="max-md:hidden lg:focus-visible:outline-ring over-hero:text-primary-foreground over-hero:hover:bg-white/10 lg:over-hero:text-foreground lg:over-hero:hover:bg-white/50 min-[1921px]:over-hero:bg-background"
-          >
+          <Button asChild variant="ghost" className="max-md:hidden over-hero:text-primary-foreground over-hero:hover:bg-white/10">
             <Link href="/sign-in/">Sign in</Link>
           </Button>
-          <Button
-            asChild
-            className="max-md:hidden lg:focus-visible:outline-ring max-lg:over-hero:bg-amber max-lg:over-hero:text-on-amber max-lg:over-hero:hover:bg-amber/85"
-          >
+          <Button asChild className="max-md:hidden over-hero:bg-amber over-hero:text-on-amber over-hero:hover:bg-amber/85">
             <Link href="/tools/">Get started</Link>
           </Button>
           <OpenSearchButton className="lg:hidden" />
