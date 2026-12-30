@@ -1,8 +1,8 @@
 Pictures in the hero films of AllFreeTools
 
-background-remover   Pot of tulips: our own 3D render. Background: "San Giuseppe Bridge", Poly Haven, CC0
+background-remover   Portrait supplied by the AllFreeTools team
 qr-code-generator    Our own 3D render
-image-upscaler       "Chelsea" the cat, photo by Stefan van der Walt, CC0 (scikit-image)
+image-upscaler       Portrait supplied by the AllFreeTools team
 crop-image           Raccoon photo, public domain (scipy.datasets.face)
 image-resizer        Crop of "Spruit Sunrise", Poly Haven, CC0
 

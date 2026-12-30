@@ -88,7 +88,7 @@ export function HeroDemos({ tools }: { tools: readonly Tool[] }) {
                   poster={`/hero/${tool.slug}.webp`}
                   src={`/hero/${tool.slug}.mp4`}
                   className={cn(
-                    "pointer-events-none aspect-square w-full bg-brand-soft object-cover md:max-lg:aspect-[4/3] lg:aspect-auto lg:h-[clamp(8rem,34svh-4rem,15rem)]",
+                    "pointer-events-none aspect-square w-[calc(100%+1px)] max-w-none bg-brand-soft object-cover md:max-lg:aspect-[4/3] lg:aspect-auto lg:h-[clamp(8rem,34svh-4rem,15rem)]",
                     index === tools.length - 1 && "max-[22rem]:aspect-[2/1]",
                   )}
                 />
