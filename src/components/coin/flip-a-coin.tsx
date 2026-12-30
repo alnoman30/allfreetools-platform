@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
-import { Check, RotateCcw, Share2, Trophy, Volume2, VolumeX } from "lucide-react";
+import { Check, RotateCcw, Share2, Trophy } from "lucide-react";
 
 import { Coin, Face, FLIGHT, type CoinHandle } from "@/components/coin/coin";
 import { DotField } from "@/components/coin/dot-field";
 import { WinningTail } from "@/components/coin/win";
 import { NumberField, Segmented, Setting } from "@/components/image/fields";
 import { Button } from "@/components/ui/button";
+import { SoundButton } from "@/components/ui/sound-button";
 import {
   addFlips,
   DEFAULT_NAMES,
@@ -29,7 +30,7 @@ import {
   type Setup,
   type Side,
 } from "@/lib/coin/game";
-import { play, setSound, useSound } from "@/lib/coin/sound";
+import { play } from "@/lib/coin/sound";
 import { randomBits } from "@/lib/random";
 import { useHash } from "@/lib/use-hash";
 import { cn } from "@/lib/utils";
@@ -205,7 +206,7 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
         {/* A match leaves room for the winner's tail below the row of flips. */}
         <div className={cn("relative bg-brand-tint px-4 pb-6 md:px-6 md:pb-8", mode === "best" ? "pt-20" : "pt-14")}>
           {mode === "best" && <Slots match={match} best={best} />}
-          <SoundButton />
+          <SoundButton sample={() => play("land")} className="absolute top-3 right-3 z-1" />
           {/* The whole table flips the coin. Keyboards and screen readers use the button below. */}
           <div onClick={flip} className={cn("relative mx-auto grid h-62 max-w-170 place-items-center", mode === "best" ? "md:h-64" : "md:h-68", !busy && !over && "cursor-pointer")}>
             {coins === 1 ? (
@@ -407,24 +408,6 @@ function Slots({ match, best }: { match: readonly Side[]; best: BestOf }) {
         index < match.length ? <Face key={index} side={match[index]} className="winner-cup size-6" /> : <span key={index} aria-hidden className="size-6 rounded-full border-2 border-dashed border-tertiary/50" />,
       )}
     </div>
-  );
-}
-
-function SoundButton() {
-  const on = useSound();
-  const Icon = on ? Volume2 : VolumeX;
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        setSound(!on);
-        if (!on) play("land");
-      }}
-      className="absolute top-3 right-3 z-1 flex h-10 items-center gap-2 rounded-control px-3 text-sm font-medium text-brand-text transition-colors duration-120 hover:bg-brand-soft"
-    >
-      <Icon aria-hidden className="size-5" strokeWidth={1.75} />
-      <span className="max-[23rem]:sr-only">{on ? "Sound on" : "Sound off"}</span>
-    </button>
   );
 }
 

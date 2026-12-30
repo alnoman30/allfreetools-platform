@@ -1,5 +1,6 @@
 import { getCategory, getRelatedTools } from "@/lib/tools";
 
+import { gameContent } from "./game-content";
 import { generatorContent } from "./generator-content";
 import { imageContent } from "./image-content";
 import { timeContent } from "./time-content";
@@ -12,6 +13,7 @@ const content: Record<string, ToolContent> = {
   ...generatorContent,
   ...unitContent,
   ...timeContent,
+  ...gameContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

@@ -490,6 +490,295 @@
 }
 
 /*
+ * The games. Tiles and marks pop in, a won board celebrates, and a lost one sags.
+ */
+@utility pop-in {
+  animation: pop-in 190ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+
+/* Two tiles became one. The delay lets them arrive first. */
+@utility pop-join {
+  animation: pop-join 240ms cubic-bezier(0.3, 1.4, 0.5, 1) 85ms backwards;
+}
+
+@keyframes pop-join {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+/* A tile that was joined is hidden once the new one covers it. */
+@utility vanish {
+  animation: vanish 1ms linear 150ms forwards;
+}
+
+@keyframes vanish {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* A number that changed. */
+@utility bump {
+  animation: bump 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes bump {
+  35% {
+    transform: scale(1.16);
+  }
+}
+
+@utility float-up {
+  animation: float-up 900ms cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes float-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-2.25rem);
+  }
+}
+
+/* The end of a lost game: every piece comes loose, one after the other. */
+@utility sag {
+  animation: sag 620ms cubic-bezier(0.34, 1.3, 0.5, 1) both;
+}
+
+@keyframes sag {
+  30% {
+    transform: rotate(calc(var(--tilt) * -0.5)) translateY(-3%);
+  }
+  to {
+    filter: saturate(0.15) opacity(0.7);
+    transform: rotate(var(--tilt)) translateY(6%);
+  }
+}
+
+/* The pieces that won jump one after the other. */
+@utility hop {
+  animation: hop 760ms cubic-bezier(0.3, 0.7, 0.4, 1) 2;
+}
+
+@keyframes hop {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-14%) rotate(-5deg) scale(1.06);
+  }
+  45% {
+    transform: translateY(0) scale(1.04, 0.94);
+  }
+}
+
+@utility jolt {
+  animation: jolt 420ms linear;
+}
+
+@keyframes jolt {
+  15% {
+    transform: translateX(-7px) rotate(-0.4deg);
+  }
+  35% {
+    transform: translateX(6px) rotate(0.35deg);
+  }
+  55% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* A line that draws itself. The path has a length of 1. */
+@utility draw-in {
+  stroke-dasharray: 1;
+  animation: draw-in 260ms cubic-bezier(0.5, 0, 0.3, 1) backwards;
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Where a click landed. */
+@utility ripple {
+  animation: ripple 520ms cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.85;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* The magic ball: it is shaken, and then it nods, shakes its head or cannot decide. */
+@utility ball-shake {
+  animation: ball-shake 1000ms cubic-bezier(0.4, 0, 0.4, 1);
+}
+
+@keyframes ball-shake {
+  10% {
+    transform: translate(-9%, 3%) rotate(-13deg);
+  }
+  24% {
+    transform: translate(9%, -5%) rotate(12deg);
+  }
+  38% {
+    transform: translate(-8%, -3%) rotate(-11deg);
+  }
+  52% {
+    transform: translate(7%, 4%) rotate(9deg);
+  }
+  66% {
+    transform: translate(-5%, 1%) rotate(-6deg);
+  }
+  82% {
+    transform: translate(2%, -1%) rotate(3deg);
+  }
+}
+
+@utility ball-yes {
+  animation: ball-yes 900ms cubic-bezier(0.4, 0, 0.4, 1);
+}
+
+@keyframes ball-yes {
+  20%,
+  60% {
+    transform: translateY(4.5%) scale(1, 0.985);
+  }
+  40%,
+  80% {
+    transform: translateY(-2.5%);
+  }
+}
+
+@utility ball-no {
+  animation: ball-no 900ms cubic-bezier(0.4, 0, 0.4, 1);
+}
+
+@keyframes ball-no {
+  18%,
+  58% {
+    transform: translateX(-4%) rotate(-3deg);
+  }
+  38%,
+  78% {
+    transform: translateX(4%) rotate(3deg);
+  }
+}
+
+@utility ball-maybe {
+  animation: ball-maybe 1300ms ease-in-out;
+}
+
+@keyframes ball-maybe {
+  30% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+
+/* The answer comes up from the deep. */
+@utility surface {
+  animation: surface 1000ms cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+
+@keyframes surface {
+  from {
+    filter: blur(9px);
+    opacity: 0;
+    transform: translateY(16%) scale(0.72) rotate(-7deg);
+  }
+}
+
+@utility bubble {
+  animation: bubble 3400ms ease-in infinite backwards;
+}
+
+@keyframes bubble {
+  from {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  25% {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--rise) * -1)) scale(1.15);
+  }
+}
+
+@utility grow-up {
+  animation: grow-up 420ms cubic-bezier(0.2, 0.8, 0.3, 1.1) backwards;
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Light behind the prize. */
+@utility rays {
+  animation: rays 14s linear infinite;
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes verdict {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.1) backwards;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+}
+
+/*
  * The countdown to Christmas. A flake sits at the top of a layer as tall as the scene,
  * so moving the layer by its own height lets it fall all the way down.
  */

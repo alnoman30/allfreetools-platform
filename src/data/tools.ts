@@ -56,11 +56,11 @@ const IMG = "jpg jpeg png webp heic heif avif";
 
 export const tools: readonly Tool[] = [
   ...define("fun-games", { workspace: "play", runtime: "browser" }, [
-    ["2048-game", "2048 Game", "Slide and join the tiles until you reach 2048.", "n:Moves", "n:Score", "", "2048, number puzzle, tiles, merge numbers"],
-    ["tic-tac-toe", "Tic Tac Toe", "Get three in a row before the other side does.", "n:Moves", "n:Winner", "", "noughts and crosses, xo, two players"],
-    ["snake-game", "Snake Game", "Steer the snake, eat and do not hit the wall.", "n:Arrow keys", "n:Score", "", "snake, retro, arcade"],
-    ["cps-test", "CPS Test", "See how many times you can click in a second.", "n:Clicks", "n:Clicks per second", "", "click speed test, clicks per second, clicker"],
-    ["magic-8-ball", "Magic 8 Ball", "Ask a yes or no question and shake the ball.", "t:Question", "t:Answer", "", "eight ball, 8ball, fortune, decide"],
+    ["2048-game", "2048 Game", "Slide and join the tiles until you reach 2048, with undo and three boards.", "n:Moves", "n:Score", "", "2048, number puzzle, tiles, merge numbers, sliding puzzle, puzzle game, brain game, 4x4, 5x5", { status: "live", remembers: true }],
+    ["tic-tac-toe", "Tic Tac Toe", "Get three in a row, against the computer or a friend.", "n:Moves", "n:Winner", "", "noughts and crosses, xo, ox, two players, three in a row, tictactoe, against computer, unbeatable", { status: "live" }],
+    ["snake-game", "Snake Game", "Steer the snake to the apples, and do not hit the wall or yourself.", "n:Arrow keys", "n:Score", "", "snake, retro, arcade, classic, nokia, apples, no walls", { status: "live", remembers: true }],
+    ["cps-test", "CPS Test", "See how many times you can click in a second, over 1 to 60 seconds.", "n:Clicks", "n:Clicks per second", "", "click speed test, clicks per second, clicker, click counter, click test, spacebar test, tap test, mouse test, 5 second, 10 second", { status: "live", remembers: true }],
+    ["magic-8-ball", "Magic 8 Ball", "Ask a yes or no question, shake the ball and read the answer.", "t:Question", "t:Answer", "", "eight ball, 8ball, fortune, decide, yes or no, answer, oracle, decision", { status: "live" }],
   ]),
   ...define("date-time", { workspace: "form", runtime: "browser" }, [
     ["age-calculator", "Age Calculator", "Get an exact age in years, months and days, today or on any date.", "n:Date of birth", "n:Age", "", "birthday, how old am i, date of birth, dob, born, next birthday, days old, age difference, age gap, leap day, chronological age", { status: "live" }],

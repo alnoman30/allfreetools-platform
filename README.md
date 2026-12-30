@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
 
-**২৫টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৩০টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৫টা Game, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৮০টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -41,6 +41,7 @@ npm run dev
 | Flip a Coin | `src/components/coin/`, `src/lib/coin/`, `src/lib/random.ts` |
 | Unit converter ছয়টা | `src/components/units/`, `src/lib/units/` |
 | Date & Time-এর সাতটা tool | `src/components/time/`, `src/lib/time/` |
+| পাঁচটা game | `src/components/games/`, `src/lib/games/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
 | Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
@@ -104,13 +105,15 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Date & Time-এর সাতটা tool:** সব হিসাব `src/lib/time/`-এ, আর React ছাড়াই চলে: ঘড়ির সময় `clock.ts`, তারিখ আর বয়স `calendar.ts`, বেতন আর overtime `time-card.ts`, stopwatch `stopwatch.ts`। প্রতিটা tool-এর page `src/components/time/`-এ, আর সবার common অংশ (সময় আর তারিখের input, উত্তরের box) `parts.tsx`-এ। এখনকার সময় লাগলে `src/lib/use-now.ts`-এর `useNow` বা `useToday` ব্যবহার করুন, সরাসরি `new Date()` নয়, না হলে server আর browser-এর লেখা মিলবে না। Time Card আর Stopwatch-এর তথ্য visitor-এর নিজের browser-এ থাকে (`src/lib/use-saved.ts`)। Page-এর লেখা `src/data/time-content.ts` আর `time-explainers.ts`-এ।
 
+**পাঁচটা game (2048, Snake, Tic Tac Toe, CPS Test, Magic 8 Ball):** নিয়ম `src/lib/games/`-এ, React ছাড়াই চলে। সবার common কাঠামো `src/components/games/frame.tsx`: চওড়া card, full screen, score আর শেষের বার্তা (`Verdict`)। Key আর swipe `controls.ts`-এ, confetti `confetti.tsx`-এ, শব্দ `src/lib/games/sounds.ts`-এ। জেতা আর হারার animation `globals.css`-এ (`hop`, `sag`, `jolt`, `pop-join`)। Snake canvas-এ আঁকা হয়, সেটা `snake-engine.ts`। নতুন game বানালে `GamePage` ব্যবহার করলেই চওড়া screen, sound button আর full screen পাবেন। শব্দ on/off সব tool-এ একটাই setting (`src/lib/sound.ts`)।
+
 **Input-এর focus border:** Click করলে শুধু ১px petrol border দেখায়। একা input, textarea বা select-এ এটা নিজে থেকেই হয় (`globals.css`)। Input-এর সাথে একই box-এ একক বা button থাকলে box-এ `field` class দিন।
 
 **"How to convert" section:** Unit converter-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
 
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
 
