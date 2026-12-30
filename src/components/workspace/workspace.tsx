@@ -44,6 +44,6 @@ export function Workspace({ tool, aside }: { tool: Tool; aside: React.ReactNode 
 
 function Placeholder({ tool }: { tool: Tool }) {
   if (tool.workspace === "text") return <TextWorkspace tool={tool} />;
-  if (tool.workspace === "form" || !tool.accepts.length) return <FormWorkspace tool={tool} />;
+  if (tool.workspace === "form" || tool.workspace === "play" || !tool.accepts.length) return <FormWorkspace tool={tool} />;
   return <FileWorkspace tool={tool} />;
 }

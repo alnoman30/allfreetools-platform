@@ -55,7 +55,7 @@ npm run dev
 ```text
 src/
   app/                    Page আর route
-    tools/                /tools/, /tools/pdf/, /tools/pdf/pdf-to-word/
+    tools/                /tools/, /tools/image/, /tools/image/crop-image/
     (info)/               Pricing, About, Contact, Privacy, Terms, Sign in
     globals.css           সব রং, মাপ আর font size (Figma variable-এর সাথে এক)
   components/
@@ -63,7 +63,7 @@ src/
     sections/             Homepage-এর একেকটা অংশ
     search/               Search bar, panel আর Ctrl K dialog
     tools/                Tool card, row, filter তালিকা, privacy note (`file-label.tsx`)
-    workspace/            Tool page-এর কাজের জায়গা (file, text, form)
+    workspace/            Tool page-এর কাজের জায়গা (file, text, form, play)
     image/                Image tool-এর interface
   data/                   Tool, category, plan আর লেখা
   lib/                    Search, filter, recent tools
@@ -78,7 +78,9 @@ public/models/            দুটো neural network
 
 **নাম বদলানো:** `src/config/site.ts`-এ `name`। Logo: `src/components/brand/logo-mark.png`। Favicon: `src/app/favicon.ico`, `icon.png` আর `apple-icon.png`।
 
-**নতুন tool যোগ করা:** `src/data/tools.ts`-এ category-র নিচে একটা লাইন যোগ করুন।
+**Tool-এর তালিকা:** `src/data/tools.ts`। এখানে আছে team-এর tool sheet-এর ১০০টা tool, আর sheet-এর বাইরে বানানো হয়ে যাওয়া ১০টা (Image tool আর QR Code)। যেগুলো বানানো হয়নি সেগুলো `planned`, গায়ে "Soon" থাকে।
+
+**নতুন tool যোগ করা:** `src/data/tools.ts`-এ category-র নিচে একটা লাইন যোগ করুন। ছক ভরার tool হলে `form`, লেখা বসানোর হলে `text`, game বা চাপ দিয়ে চালানোর জিনিস (Stopwatch, wheel, test) হলে `workspace: "play"`।
 
 ```ts
 ["avif-to-png", "AVIF to PNG", "Change AVIF images into PNG files.", "file-image", "i:AVIF", "i:PNG", "avif", "convert, transparent"],

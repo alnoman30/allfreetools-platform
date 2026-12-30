@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { countOptions, emptyFilters, filterTools, hasFilters, LETTERS, serializeFilters, type ExplorerFilters } from "@/lib/explorer";
+import { countOptions, emptyFilters, filterTools, firstLetter, hasFilters, LETTERS, serializeFilters, type ExplorerFilters } from "@/lib/explorer";
 import { fileExtension } from "@/lib/search";
 import { filledCategories, plural, toolCount, toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -186,7 +186,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
               <option value="">Any letter</option>
               {LETTERS.map((letter) => (
                 <option key={letter} value={letter} disabled={!counts.letters.has(letter)}>
-                  {letter}
+                  {letter === "#" ? "0–9" : letter}
                 </option>
               ))}
             </NativeSelect>
@@ -199,6 +199,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
             {LETTERS.map((letter) => (
               <LetterKey
                 key={letter}
+                aria-label={letter === "#" ? "Numbers" : undefined}
                 pressed={filters.letter === letter}
                 disabled={!counts.letters.has(letter) && filters.letter !== letter}
                 onClick={() => set({ letter: filters.letter === letter ? null : letter })}
@@ -221,8 +222,8 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
             <>
               <ul aria-labelledby={`${id}-title`} className="@container mt-4 border-t lg:mt-6">
                 {results.slice(0, shown).map((tool, index) => {
-                  const letter = tool.name[0].toUpperCase();
-                  const first = index === 0 || results[index - 1].name[0].toUpperCase() !== letter;
+                  const letter = firstLetter(tool);
+                  const first = index === 0 || firstLetter(results[index - 1]) !== letter;
                   return (
                     <li
                       key={toolId(tool)}
@@ -259,7 +260,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
                 {filters.query.trim() ? `No tool matches “${filters.query.trim()}”` : "No tool matches these filters"}
               </p>
               <p className="mx-auto mt-2 max-w-110 text-muted-foreground">
-                Check the spelling, or search by file type instead, such as “pdf” or “mp4”.
+                Check the spelling, or search by file type instead, such as “jpg” or “pdf”.
               </p>
               <Button variant="outline" className="mt-6" onClick={clear}>
                 Show all {toolCount} tools
@@ -273,7 +274,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
 }
 
 function describe(filters: ExplorerFilters, fileName: string | null, count: number) {
-  const works = count === 1 ? "1 tool works" : `${count} tools work`;
+  const works = count === 0 ? "No tool works yet" : count === 1 ? "1 tool works" : `${count} tools work`;
   if (filters.type !== null) {
     const subject = fileName && fileExtension(fileName) === filters.type ? `“${fileName}”` : filters.type ? `${filters.type.toUpperCase()} files` : "this file";
     return fileName ? `${works} with ${subject}. It has not been uploaded.` : `${works} with ${subject}.`;

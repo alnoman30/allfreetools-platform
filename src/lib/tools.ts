@@ -64,11 +64,14 @@ export function countLabel(count: number) {
 export function getRelatedTools(tool: Tool, limit = 4): Tool[] {
   const score = (other: Tool) => {
     let points = 0;
-    if (other.category === tool.category) points += 2;
+    if (other.category === tool.category) points += 4;
     if (other.accepts.some((ext) => tool.accepts.includes(ext))) points += 2;
     if (other.input.label === tool.output.label) points += 1;
-    // The way back is the most useful neighbor: PDF to Word next to Word to PDF.
+    // The way back is the most useful neighbor: LBS to KG next to KG to LBS.
     if (other.input.label === tool.output.label && other.output.label === tool.input.label) points += 5;
+    if (other.workspace === tool.workspace && other.output.family === tool.output.family) points += 1;
+    // Nothing in common: better no neighbor than a random one.
+    if (points === 0) return 0;
     if (other.featured) points += 1;
     // Someone who just finished a job can use this one right away.
     if (other.status === "live") points += 2;

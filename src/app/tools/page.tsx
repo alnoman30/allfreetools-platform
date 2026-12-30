@@ -7,7 +7,7 @@ import { ToolsExplorer, ToolsExplorerFallback } from "./tools-explorer";
 
 export const metadata: Metadata = {
   title: "All tools",
-  description: `Browse ${toolCount} online tools for PDFs, images, video, audio, text and numbers. Filter by task, category or file.`,
+  description: `Browse ${toolCount} online tools: unit converters, calculators, generators, image tools, games and more. Filter by task, category or file.`,
   alternates: { canonical: "/tools/" },
 };
 

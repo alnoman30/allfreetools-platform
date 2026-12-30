@@ -18,7 +18,7 @@ import { getTool, liveTools, plural, toolCount, toolHref } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
 const MAX_RESULTS = 7;
-const QUICK_WORDS = ["pdf", "image", "mp3", "json"];
+const QUICK_WORDS = ["calculator", "converter", "image", "game"];
 
 interface Group {
   label: string;
@@ -236,7 +236,8 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
                 <FileUp aria-hidden className="size-5.5 text-brand-text" strokeWidth={1.75} />
                 <p className="min-w-0 flex-1 text-sm">
                   <span className="block truncate text-base font-medium">{fileName}</span>
-                  {matches.length === 1 ? "1 tool works" : `${matches.length} tools work`} with this file. It has not been uploaded.
+                  {matches.length === 0 ? "No tool takes this file yet." : matches.length === 1 ? "1 tool works with this file." : `${matches.length} tools work with this file.`} It has not
+                  been uploaded.
                 </p>
                 <Button type="button" variant="ghost" size="sm" onClick={() => changeQuery("")}>
                   Remove file
@@ -285,7 +286,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
               <div className="px-3 py-5">
                 <p className="text-h4 font-semibold">No tool matches “{text}”</p>
                 <p className="mt-1 max-w-110 text-sm text-muted-foreground">
-                  Check the spelling, or search by file type instead, such as “pdf” or “mp4”.
+                  Check the spelling, or try one of these words.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {QUICK_WORDS.map((word) => (

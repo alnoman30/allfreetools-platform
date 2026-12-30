@@ -10,36 +10,6 @@ const content: Record<string, ToolContent> = {
   ...imageContent,
   ...generatorContent,
   ...unitContent,
-  "pdf/pdf-to-word": {
-    lead: "Turn a PDF into a Word file you can edit. Works best with text PDFs, not scans.",
-    steps: [
-      { title: "Choose your PDF", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
-      { title: "Pick the pages", body: "All pages are selected. Tap a page to leave it out." },
-      { title: "Convert and download", body: "The Word file appears in the same place, ready to save." },
-    ],
-    faqs: [
-      {
-        question: "Will the layout stay the same?",
-        answer: "Simple pages keep their layout. Pages with many columns or text boxes may need small fixes in Word.",
-      },
-      {
-        question: "Can I convert a scanned PDF?",
-        answer: "A scan is a picture of text, so there is nothing to edit yet. Run OCR PDF first, then convert the result.",
-      },
-      {
-        question: "Does it work on a phone?",
-        answer: "Yes. The page works in a phone browser, and there is no app to install.",
-      },
-      {
-        question: "What if my PDF has a password?",
-        answer: "Unlock it first with the password you know, then convert the unlocked file.",
-      },
-    ],
-    about: [
-      "A PDF locks its layout so it looks the same everywhere. That is good for sending and bad for editing. This tool rebuilds the text, headings, images and tables as a Word file, so you can change them.",
-      "Scanned pages are pictures of text. Run OCR PDF first, then convert the result.",
-    ],
-  },
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
@@ -63,6 +33,11 @@ const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
     { title: "See the result", body: "The result updates while you type." },
     { title: "Copy or save", body: "Take the result with you in one click." },
   ],
+  play: [
+    { title: "Open this page", body: "It runs right here. There is nothing to install." },
+    { title: "Start", body: "Use your mouse, your finger or your keys." },
+    { title: "See the result", body: "It shows on the same page, and you can go again." },
+  ],
   form: [
     { title: "Fill in the fields", body: "Each field says what it needs." },
     { title: "See the result", body: "The answer updates while you type." },
@@ -70,8 +45,8 @@ const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
   ],
 };
 
-/** "Page info" becomes "page info", and "PDF" stays "PDF". */
-const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
+/** "Page info" becomes "page info". "PDF" and "Celsius" stay as they are. */
+const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) && !/^(Celsius|Fahrenheit|Roman|Morse)/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
 
 const list = (words: readonly string[], last = "and") => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`);
 
@@ -82,7 +57,7 @@ const list = (words: readonly string[], last = "and") => (words.length < 2 ? wor
 function defaultFaqs(tool: Tool): NonNullable<ToolContent["faqs"]> {
   const faqs = [];
   if (tool.status === "planned") {
-    faqs.push({ question: "Can I use this tool already?", answer: "Not yet. This page shows how it will work. The tool itself still has to be connected." });
+    faqs.push({ question: "Can I use this tool already?", answer: "Not yet. This page shows how it will work. The tool itself still has to be built." });
   }
   if (tool.accepts.length) {
     const types = [...new Set(tool.accepts.map((type) => ({ jpeg: "JPG", htm: "HTML", heif: "HEIC" })[type] ?? type.toUpperCase()))];
@@ -91,7 +66,8 @@ function defaultFaqs(tool: Tool): NonNullable<ToolContent["faqs"]> {
       answer: `${tool.accepts[0] === "*" ? "Any kind of file." : `${list(types)} files.`} ${tool.multiple ? "You can add several at once." : "One file at a time."}`,
     });
   } else {
-    faqs.push({ question: "Do I need a file?", answer: `No. You only enter ${inSentence(tool.input.label)} on the page.` });
+    const answer = tool.workspace === "play" ? "No. Everything happens on this page." : `No. You type it in on the page: ${inSentence(tool.input.label)}.`;
+    faqs.push({ question: "Do I need a file?", answer });
   }
   faqs.push(
     tool.runtime === "browser"

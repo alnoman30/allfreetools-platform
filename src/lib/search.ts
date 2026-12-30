@@ -4,7 +4,7 @@ import { toolsByName } from "@/lib/tools";
 
 /**
  * Search over names, formats, tasks and everyday words. It forgives small
- * spelling slips ("pfd too wrod" finds PDF to Word). It runs on the device, so
+ * spelling slips ("clesius to farenheit" finds Celsius to Fahrenheit). It runs on the device, so
  * results appear while typing. When the catalog outgrows the browser, keep this
  * signature and call the API instead.
  */
@@ -114,7 +114,7 @@ function scoreEntry(entry: Entry, terms: string[], fuzzy: boolean) {
     }
     if (best === 0) return 0;
     total += best;
-    // "pdf to word" should beat "word to pdf": reward terms in the order typed.
+    // "kg to lbs" should beat "lbs to kg": reward terms in the order typed.
     if (entry.name[0]?.startsWith(term) && position === 0) total += 4;
   }
   return total + (entry.tool.featured ? 0.5 : 0);

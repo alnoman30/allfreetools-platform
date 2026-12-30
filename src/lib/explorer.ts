@@ -15,7 +15,13 @@ export interface ExplorerFilters {
 
 export const emptyFilters: ExplorerFilters = { query: "", plan: "all", categories: [], letter: null, type: null };
 
-export const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+/** "#" stands for names that start with a number, such as 2048 Game. */
+export const LETTERS = [..."#ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+
+export function firstLetter(tool: Tool) {
+  const letter = tool.name[0].toUpperCase();
+  return /\d/.test(letter) ? "#" : letter;
+}
 
 export function hasFilters(filters: ExplorerFilters) {
   return serializeFilters(filters) !== "";
@@ -27,7 +33,7 @@ export function filterTools(filters: ExplorerFilters, skip?: keyof ExplorerFilte
     (tool) =>
       (skip === "plan" || filters.plan === "all" || tool.plan === filters.plan) &&
       (skip === "categories" || !filters.categories.length || filters.categories.includes(tool.category)) &&
-      (skip === "letter" || !filters.letter || tool.name[0].toUpperCase() === filters.letter) &&
+      (skip === "letter" || !filters.letter || firstLetter(tool) === filters.letter) &&
       (skip === "type" || filters.type === null || acceptsExtension(tool, filters.type)),
   );
 }
@@ -45,7 +51,7 @@ export function countOptions(filters: ExplorerFilters) {
     category: new Map<string, number>(
       categories.map(({ slug }) => [slug, forCategory.filter((tool) => tool.category === slug).length]),
     ),
-    letters: new Set(filterTools(filters, "letter").map((tool) => tool.name[0].toUpperCase())),
+    letters: new Set(filterTools(filters, "letter").map(firstLetter)),
   };
 }
 

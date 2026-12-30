@@ -15,8 +15,8 @@ const forever = { key: "Cache-Control", value: "public, max-age=31536000, immuta
 // Pages that were listed in the sitemap under an older address.
 const moved = [
   ["/tools/image/qr-code-generator/", "/tools/generators/qr-code-generator/"],
-  ["/tools/video/:tool*/", "/tools/video-audio/:tool*/"],
-  ["/tools/audio/:tool*/", "/tools/video-audio/:tool*/"],
+  ["/tools/video/", "/tools/video-audio/"],
+  ["/tools/audio/", "/tools/video-audio/"],
   ["/tools/developer/", "/tools/development/"],
   ["/tools/document/", "/tools/pdf/"],
   ["/tools/calculators/", "/tools/math/"],

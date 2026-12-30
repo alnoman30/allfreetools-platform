@@ -19,14 +19,17 @@ export function FileLabel({ tool, className }: { tool: Tool; className?: string 
 }
 
 function note({ runtime, workspace }: Tool) {
-  const typed = workspace === "text" || workspace === "form";
+  const typed = workspace === "text" || workspace === "form" || workspace === "play";
   if (runtime === "browser") {
     return {
       Icon: ShieldCheck,
       title: "Stays on your device",
-      body: typed
-        ? "This page does the work itself. What you enter is not sent to us, so there is nothing to delete."
-        : "This page does the work itself. Your file is not uploaded, so there is nothing to delete.",
+      body:
+        workspace === "play"
+          ? "This runs on the page itself. Nothing you do here is sent to us."
+          : typed
+            ? "This page does the work itself. What you enter is not sent to us, so there is nothing to delete."
+            : "This page does the work itself. Your file is not uploaded, so there is nothing to delete.",
     };
   }
   const { deletedAfter, kept } = fileHandling;
