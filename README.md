@@ -76,6 +76,7 @@ src/
   lib/image/, lib/qr/     Image engine-এর সাথে যোগাযোগ
   config/site.ts          নাম, menu, file মোছার সময়
 engine/                   Rust code
+public/assets/home/       Homepage-এর চলন্ত ছবি (SVG)
 public/icons/             Tool আর category-র icon (SVG)
 public/models/            দুটো neural network
 ```
@@ -132,7 +133,13 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **File box:** `src/components/workspace/drop-zone.tsx`। রং নিজে থেকেই category অনুযায়ী বদলায়। পাশের তীর চিহ্নের menu-তে নতুন উপায় যোগ করতে `others` দিন।
 
-**Hero-র video আর icon:** video-র নাম `src/components/sections/hero.tsx`-এর `films`। প্রতিটার জন্য `public/hero`-তে দুইটা file লাগে: `crop-image.mp4` (শব্দ ছাড়া, 600 × 500, ৫-৬ সেকেন্ড, শেষ আর শুরু মিলে যায় এমন) আর `crop-image.webp` (video-র প্রথম frame)। চারপাশে কোন icon-গুলো ঘুরে ঘুরে আসবে সেটা `hero-demos.tsx`-এর `tiles`। Video page খোলার পরে load হয়, screen-এর বাইরে গেলে থেমে যায়। যাদের device-এ কম নড়াচড়া বা কম data চালু, তাদের কাছে সব স্থির থাকে। ছবিগুলোর উৎস `public/hero/credits.txt`-এ।
+**Homepage-এর চলন্ত ছবি:** সব `public/assets/home/`-এ, আলাদা SVG file হিসেবে। Animation file-এর ভেতরেই CSS দিয়ে লেখা, তাই page-এর code-এ কোনো drawing নেই। `hero.svg` হিরোর window, আর `photo.svg`, `units.svg` "Small jobs" section-এর প্রথম দুটো ছবি (এগুলো scroll করে কাছে গেলে তবেই load হয়)। ওই section-এর finance আর games-এর ছবি দুটো সাধারণ HTML, `spotlights.tsx`-এ। Hero-র ছবি পাঁচটা কাজ করে দেখায়, প্রতিটা ৪ সেকেন্ড। Search box-এর লেখাগুলো (`typing-hint.tsx`-এর `examples`) একই ক্রমে একই সময়ে চলে, তাই একটা বদলালে অন্যটাও মিলিয়ে নেবেন। যাদের device-এ কম নড়াচড়া চালু, তাদের কাছে সব স্থির থাকে।
+
+**Blog:** প্রতিটা লেখা `src/content/blog/`-এ একটা file। নতুন লেখা দিতে একটা file বানিয়ে `src/content/blog/index.ts`-এর `posts`-এ তার নাম যোগ করুন, সবচেয়ে নতুনটা আগে। List, নিজের page (`/blog/<slug>/`) আর sitemap নিজে থেকেই হয়ে যায়।
+
+**Help আর Contact:** Help-এর প্রশ্নগুলো `src/app/(info)/help/page.tsx`-এর `groups`-এ। Contact page-এ email দেখাতে `NEXT_PUBLIC_CONTACT_EMAIL` বসান। না থাকলে page নিজেই বলে দেয় যে ঠিকানা এখনো দেওয়া হয়নি।
+
+**ভাষা:** Footer আর mobile menu-র "English" button-এর list `src/data/languages.ts`-এ। এখন শুধু English চালু, বাকিগুলো দেখা যায় কিন্তু বাছা যায় না। কোনো ভাষার page তৈরি হলে তার পাশে `ready: true` দিন, আর `language-picker.tsx`-এ সেই ভাষার ঠিকানায় যাওয়ার অংশটা যোগ করুন।
 
 **Icon:** সব `public/icons`-এ, একেকটা আলাদা SVG file। ঠিকানা page-এর মতোই: category `public/icons/image.svg`, tool `public/icons/image/crop-image.svg`, homepage-এর চারটা ধাপ `public/icons/steps/`। মাপ 48 × 48, কোণা 8px। বদলাতে চাইলে একই নামে নতুন SVG বসালেই হয়, code-এ হাত দিতে হয় না। দেখানোর component `src/components/tools/icon-tile.tsx`। Browser একদিন পর্যন্ত পুরোনো icon মনে রাখতে পারে।
 

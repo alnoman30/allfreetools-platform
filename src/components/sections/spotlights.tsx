@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowLeftRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { SectionHeading } from "@/components/sections/section-heading";
 import { IconTile } from "@/components/tools/icon-tile";
@@ -8,15 +8,15 @@ import { Button } from "@/components/ui/button";
 import { categoryHref, getTool, toneOf, toolId, toolIcon } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
-/** Four groups up close. The pictures are drawn here and show what the tools really answer. */
+/** Four groups up close, with one picture each. */
 const spots = [
   {
     category: "image",
     title: "Get a picture ready",
     body: "Cut out the background, crop it, make it smaller or change its format. You see the result before you save it.",
     link: "Open the image tools",
-    tools: ["image/background-remover", "image/image-compressor", "image/heic-to-jpg", "image/image-upscaler"],
-    Picture: PhotoPicture,
+    tools: ["image/background-remover", "image/crop-image", "image/heic-to-jpg", "image/image-resizer"],
+    picture: <MovingPicture src="/assets/home/photo.svg" />,
   },
   {
     category: "unit-converters",
@@ -24,7 +24,7 @@ const spots = [
     body: "Pounds and ounces, inches as a fraction, an oven that only knows Fahrenheit. Type in either box and the other one follows.",
     link: "Open the unit converters",
     tools: ["unit-converters/kg-to-lbs", "unit-converters/cm-to-inches", "unit-converters/fahrenheit-to-celsius", "unit-converters/mm-to-inches"],
-    Picture: UnitPicture,
+    picture: <MovingPicture src="/assets/home/units.svg" />,
   },
   {
     category: "business-finance",
@@ -32,7 +32,7 @@ const spots = [
     body: "Put in a loan, a savings plan or a price tag, and see the whole sum. Charts show how it changes from year to year.",
     link: "Open the finance tools",
     tools: ["business-finance/loan-calculator", "business-finance/401k-calculator", "business-finance/budget-calculator", "business-finance/tip-calculator"],
-    Picture: LoanPicture,
+    picture: <LoanPicture />,
   },
   {
     category: "fun-games",
@@ -40,7 +40,7 @@ const spots = [
     body: "Join tiles, steer the snake or beat the computer at Tic Tac Toe. The games open right on the page, full screen if you like.",
     link: "Open the games",
     tools: ["fun-games/2048-game", "fun-games/snake-game", "fun-games/tic-tac-toe", "fun-games/cps-test"],
-    Picture: TilesPicture,
+    picture: <TilesPicture />,
   },
 ] as const;
 
@@ -54,7 +54,7 @@ export function Spotlights() {
           description="Each tool does one thing and has a page of its own, so there is nothing to look for once you are there."
         />
         <div className="grid gap-14 lg:gap-24">
-          {spots.map(({ category, title, body, link, tools, Picture }, index) => (
+          {spots.map(({ category, title, body, link, tools, picture }, index) => (
             <div key={category} style={toneOf(category)} className="tone grid items-center gap-x-10 gap-y-7 lg:grid-cols-2 xl:gap-x-20">
               <div
                 className={cn(
@@ -62,7 +62,7 @@ export function Spotlights() {
                   index % 2 === 1 && "lg:order-last",
                 )}
               >
-                <Picture />
+                {picture}
               </div>
               <div className="lg:max-w-135">
                 <h3 className="text-[1.625rem] leading-8 font-bold tracking-[-0.02em] text-balance lg:text-[2.125rem] lg:leading-10">{title}</h3>
@@ -97,63 +97,11 @@ export function Spotlights() {
   );
 }
 
-const paper = "rounded-panel border bg-card";
-
-function PhotoPicture() {
-  const formats = ["heic-to-jpg", "png-to-jpg", "webp-to-png"];
+/** An animated SVG file. It fills the whole ground and is only there to look at. */
+function MovingPicture({ src }: { src: string }) {
   return (
-    <div aria-hidden className="relative aspect-[6/5] h-[min(100%,22rem)] min-h-0 max-w-[82%]">
-      <div className={cn(paper, "size-full overflow-hidden p-2 md:p-2.5")}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- the same small still as in the hero */}
-        <img src="/hero/background-remover.webp" alt="" width={600} height={500} loading="lazy" decoding="async" className="size-full rounded-control object-cover" />
-      </div>
-      {formats.map((slug, index) => (
-        <IconTile
-          key={slug}
-          src={`/icons/image/${slug}.svg`}
-          className={cn("absolute size-[19%]", ["top-[8%] -left-[11%]", "top-[42%] -right-[11%]", "bottom-[8%] -left-[11%]"][index])}
-        />
-      ))}
-    </div>
-  );
-}
-
-function UnitPicture() {
-  const rows = [
-    ["5 kg", "11 lb 0.4 oz"],
-    ["10 kg", "22 lb 0.7 oz"],
-    ["50 kg", "110 lb 3.7 oz"],
-  ];
-  return (
-    <div aria-hidden className={cn(paper, "w-full max-w-120 p-4 tabular-nums md:p-6")}>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-2 md:gap-3">
-        <div>
-          <p className="mb-1.5 text-sm font-medium">Kilograms</p>
-          <p className="flex h-14 items-center justify-between rounded-control border border-input px-3 md:h-17 md:px-4">
-            <span className="text-2xl font-bold md:text-[2rem]">70</span>
-            <span className="text-tertiary">kg</span>
-          </p>
-        </div>
-        <span className="mb-2.5 grid size-9 place-items-center rounded-full border border-input text-brand-text md:mb-3.5 md:size-10">
-          <ArrowLeftRight className="size-4.5" />
-        </span>
-        <div>
-          <p className="mb-1.5 text-sm font-medium">Pounds</p>
-          <p className="flex h-14 items-center justify-between rounded-control border border-brand-line bg-brand-tint px-3 md:h-17 md:px-4">
-            <span className="text-2xl font-bold md:text-[2rem]">154.32</span>
-            <span className="text-tertiary">lb</span>
-          </p>
-        </div>
-      </div>
-      <dl className="mt-3 max-sm:hidden md:mt-4">
-        {rows.map(([from, to]) => (
-          <div key={from} className="flex h-10 items-center justify-between border-t">
-            <dt className="text-muted-foreground">{from}</dt>
-            <dd className="font-semibold">{to}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+    // eslint-disable-next-line @next/next/no-img-element -- an animated SVG
+    <img src={src} alt="" width={640} height={400} loading="lazy" decoding="async" className="pointer-events-none h-auto w-[113.6%] max-w-none select-none" />
   );
 }
 
@@ -166,7 +114,7 @@ const owed = Array.from({ length: 15 }, (_, index) => {
 
 function LoanPicture() {
   return (
-    <div aria-hidden className={cn(paper, "flex w-full max-w-120 flex-col p-4 md:p-6")}>
+    <div aria-hidden className={"flex w-full max-w-120 flex-col rounded-panel border bg-card p-4 md:p-6"}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted-foreground">Monthly payment</p>

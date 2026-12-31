@@ -5,12 +5,13 @@ import { useState } from "react";
 import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
 
 import { Logo } from "@/components/brand/logo";
+import { LanguagePicker } from "@/components/layout/language-picker";
 import { MenuTool } from "@/components/layout/menu-tool";
 import { useSearch } from "@/components/search/search-provider";
 import { IconTile } from "@/components/tools/icon-tile";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { site } from "@/config/site";
+import { companyNav, site } from "@/config/site";
 import { menuCategories, menuTools } from "@/lib/menu";
 import { categoryHref, categoryIcon, toneOf, toolCount, toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -93,16 +94,13 @@ export function MobileMenu() {
             </ul>
             <p className="mt-4 text-sm text-tertiary">Names in gray are still being built.</p>
             <div className="mt-3 flex flex-wrap gap-x-6 font-medium">
-              {[
-                { href: "/pricing/", label: "Pricing" },
-                { href: "/about/", label: "About" },
-                { href: "/contact/", label: "Contact" },
-              ].map((item) => (
+              {companyNav.map((item) => (
                 <Link key={item.href} href={item.href} onClick={close} className="flex min-h-11 items-center hover:text-brand-text">
                   {item.label}
                 </Link>
               ))}
             </div>
+            <LanguagePicker className="mt-1 -ml-3" />
           </div>
         </nav>
 

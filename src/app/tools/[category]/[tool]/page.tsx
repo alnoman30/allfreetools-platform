@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ChevronDown, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { HowTo } from "@/components/tools/how-to";
@@ -11,6 +11,7 @@ import { RecordVisit } from "@/components/tools/record-visit";
 import { ToolGrid } from "@/components/tools/tool-grid";
 import { Explain } from "@/components/units/explain";
 import { Workspace } from "@/components/workspace/workspace";
+import { QuestionList } from "@/components/ui/question-list";
 import { getToolContent, getToolPoints } from "@/data/tool-content";
 import { tools } from "@/data/tools";
 import { categoryHref, getCategory, getRelatedTools, getTool, toneOf, toolHref, toolIcon, toolId } from "@/lib/tools";
@@ -95,17 +96,7 @@ export default async function ToolPage({ params }: Props) {
       <HowTo tool={tool} steps={content.steps} />
 
       <Block title="Questions">
-        <div className="border-t">
-          {content.faqs.map((faq, index) => (
-            <details key={faq.question} open={index === 0} className="group border-b">
-              <summary className="flex list-none items-center justify-between gap-4 rounded-chip py-5 text-h4 leading-6 font-bold hover:text-brand-text [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <ChevronDown aria-hidden className="size-5 shrink-0 transition-[rotate] duration-200 group-open:rotate-180" />
-              </summary>
-              <p className="-mt-1.5 pr-9 pb-5 text-pretty text-muted-foreground">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <QuestionList questions={content.faqs} firstOpen />
       </Block>
 
       <Block title="About this tool">

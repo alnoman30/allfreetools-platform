@@ -2,15 +2,30 @@
 
 import { useEffect, useRef } from "react";
 
+import { HERO_PICTURE } from "@/components/sections/hero-picture";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
-/** What people can ask for. Each of these finds a tool that works today. */
-const examples = ["Resize a photo", "Turn kg into lbs", "Make a QR code", "Work out a tip", "Remove a background", "How old am I", "Flip a coin"];
+/**
+ * What people can ask for. Each of these finds a tool that works today. On the homepage the
+ * picture next to the field does the same thing at the same time, in the same order.
+ */
+const examples = ["Resize a photo", "Turn kg into lbs", "Add up my work hours", "See my savings grow", "Play tic tac toe"];
 
-const TYPE = 65;
-const ERASE = 28;
-const READ = 1700;
+/** All in milliseconds. One round is as long as one step of the picture. */
+const ROUND = 4000;
+const START = 150;
+const TYPE = 50;
+const ERASE = 320;
+
+/** The words that stand in the field at a moment. */
+function textAt(time: number) {
+  const word = examples[Math.floor(time / ROUND) % examples.length];
+  const now = time % ROUND;
+  const typed = Math.floor((now - START) / TYPE);
+  const left = Math.ceil(((ROUND - now) / ERASE) * word.length);
+  return word.slice(0, Math.max(0, Math.min(typed, left, word.length)));
+}
 
 /**
  * Stands where the placeholder of a search field would be, and types one example after the
@@ -24,25 +39,17 @@ export function TypingHint({ className }: { className?: string }) {
   useEffect(() => {
     const element = text.current;
     if (!element || still) return;
-    let word = 0;
-    let length = examples[0].length;
-    let erasing = true;
-    let timer: ReturnType<typeof setTimeout>;
+    const began = performance.now();
+    const picture = document.getElementById(HERO_PICTURE) as HTMLObjectElement | null;
+    let clock: Animation | undefined;
     // Written past React, because it changes many times a second.
-    const step = () => {
-      if (erasing && length === 0) {
-        erasing = false;
-        word = (word + 1) % examples.length;
-      }
-      length += erasing ? -1 : 1;
-      element.textContent = examples[word].slice(0, Math.max(0, length));
-      const done = !erasing && length === examples[word].length;
-      if (done) erasing = true;
-      timer = setTimeout(step, done ? READ : erasing ? ERASE : TYPE);
-    };
-    timer = setTimeout(step, READ);
+    const timer = setInterval(() => {
+      clock ??= picture?.contentDocument?.getAnimations()[0];
+      const next = textAt(Math.max(0, Number(clock?.currentTime) || performance.now() - began));
+      if (element.textContent !== next) element.textContent = next;
+    }, TYPE / 2);
     return () => {
-      clearTimeout(timer);
+      clearInterval(timer);
       element.textContent = examples[0];
     };
   }, [still]);

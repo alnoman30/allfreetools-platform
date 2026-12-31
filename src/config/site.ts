@@ -24,9 +24,14 @@ export const fileHandling: { deletedAfter: string | null; kept: string | null } 
  */
 export const newsletterUrl = process.env.NEXT_PUBLIC_NEWSLETTER_URL || null;
 
+/** Where people can write to. Empty until there is an address, and then the contact page says so. */
+export const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || null;
+
 export const companyNav = [
   { label: "Pricing", href: "/pricing/" },
   { label: "About", href: "/about/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Help", href: "/help/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
 

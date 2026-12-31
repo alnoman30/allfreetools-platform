@@ -3,13 +3,10 @@ import { ArrowRight } from "lucide-react";
 
 import { PhoneSearchButton } from "@/components/search/phone-search-button";
 import { ToolSearch } from "@/components/search/tool-search";
-import { HeroDemos } from "@/components/sections/hero-demos";
+import { HeroPicture } from "@/components/sections/hero-picture";
 import { Button } from "@/components/ui/button";
 import { site } from "@/config/site";
 import { toolCount } from "@/lib/tools";
-
-/** Each of these is a film and a still in public/hero. */
-const films = ["background-remover", "crop-image", "image-upscaler", "qr-code-generator", "image-resizer"];
 
 export function Hero() {
   return (
@@ -32,7 +29,7 @@ export function Hero() {
             </Button>
           </div>
         </div>
-        <HeroDemos films={films} />
+        <HeroPicture className="mx-auto max-w-183.5" />
       </div>
     </section>
   );

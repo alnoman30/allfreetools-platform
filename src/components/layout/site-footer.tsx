@@ -1,12 +1,14 @@
 import Link from "next/link";
 
 import { Logo } from "@/components/brand/logo";
+import { LanguagePicker } from "@/components/layout/language-picker";
 import { MenuTool } from "@/components/layout/menu-tool";
 import { NewsletterForm } from "@/components/layout/newsletter-form";
 import { companyNav, legalNav, site } from "@/config/site";
 import { quickLinks } from "@/data/menu";
 import { readyGroups } from "@/lib/menu";
-import { categoryHref, filledCategories, toneOf, toolCount, toolId } from "@/lib/tools";
+import { categoryHref, filledCategories, toneOf, toolId } from "@/lib/tools";
+import { cn } from "@/lib/utils";
 
 interface FooterLink {
   label: string;
@@ -14,7 +16,10 @@ interface FooterLink {
 }
 
 const inBar = quickLinks.map(({ category }) => category as string);
-const mainCategories = filledCategories.filter(({ slug }) => inBar.includes(slug)).map(({ slug, name }) => ({ label: name, href: categoryHref(slug) }));
+/** In the order of the top bar: image and PDF first. */
+const mainCategories = inBar
+  .flatMap((slug) => filledCategories.find((category) => category.slug === slug) ?? [])
+  .map(({ slug, name }) => ({ label: name, href: categoryHref(slug) }));
 const otherCategories = filledCategories.filter(({ slug }) => !inBar.includes(slug)).map(({ slug, name }) => ({ label: name, href: categoryHref(slug) }));
 
 export function SiteFooter() {
@@ -38,19 +43,16 @@ export function SiteFooter() {
       </nav>
 
       <div className="border-t max-md:border-t-0">
-        <div className="shell grid gap-x-10 gap-y-10 py-10 md:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))_minmax(0,1.6fr)] lg:py-12">
+        <div className="shell grid gap-x-10 gap-y-10 py-10 md:grid-cols-2 lg:py-12 min-[84rem]:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,17.5rem)] min-[84rem]:gap-x-14 2xl:gap-x-20">
           <div>
             <Logo />
             <p className="mt-4 max-w-75 text-sm leading-5.5 text-muted-foreground">Online tools for files, text and numbers. Pick one, use it, get on with your day.</p>
-            <Link href="/tools/" className="mt-3 inline-flex min-h-9 items-center rounded-chip text-sm font-semibold text-brand-text hover:underline">
-              See all {toolCount} tools
-            </Link>
           </div>
-          <NewsletterForm className="max-w-100 lg:order-last" />
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:col-span-2 md:grid-cols-3 lg:col-span-3">
-            <FooterGroup title="Main tools" links={mainCategories} />
-            <FooterGroup title="More tools" links={otherCategories} />
-            <div className="grid content-start gap-9 max-md:col-span-2 max-md:grid-cols-2 max-md:gap-6">
+          <NewsletterForm className="max-w-100 min-[84rem]:order-last" />
+          <div className="flex justify-between gap-x-6 gap-y-9 max-md:flex-col md:col-span-2 min-[84rem]:col-span-1">
+            <FooterGroup title="Main tools" links={mainCategories} columns="phone" />
+            <FooterGroup title="More tools" links={otherCategories} columns="always" />
+            <div className="grid content-start gap-9 max-md:grid-cols-2 max-md:gap-6">
               <FooterGroup title="Company" links={companyNav} />
               <FooterGroup title="Legal" links={legalNav} />
             </div>
@@ -59,19 +61,26 @@ export function SiteFooter() {
       </div>
 
       <div className="bg-subtle">
-        <p className="shell py-5 text-sm text-muted-foreground">
-          © {new Date().getFullYear()} {site.name}
-        </p>
+        <div className="shell flex items-center justify-between gap-4 py-3">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} {site.name}
+          </p>
+          <LanguagePicker className="-mr-3" />
+        </div>
       </div>
     </footer>
   );
 }
 
-function FooterGroup({ title, links }: { title: string; links: readonly FooterLink[] }) {
+/** `columns` puts the links in two columns, on every screen or only on a phone. They run from top to bottom. */
+function FooterGroup({ title, links, columns }: { title: string; links: readonly FooterLink[]; columns?: "always" | "phone" }) {
   return (
     <nav aria-label={title}>
       <h2 className="text-sm leading-5 font-semibold">{title}</h2>
-      <ul className="mt-2">
+      <ul
+        className={cn("mt-2 grid-flow-col auto-cols-fr gap-x-6", columns === "always" && "grid md:auto-cols-auto xl:gap-x-8", columns === "phone" && "max-md:grid")}
+        style={columns && { gridTemplateRows: `repeat(${Math.ceil(links.length / 2)}, auto)` }}
+      >
         {links.map((link) => (
           <li key={link.href}>
             <Link href={link.href} className="inline-flex min-h-8 items-center rounded-chip py-1 text-sm leading-5 text-muted-foreground hover:text-brand-text hover:underline">

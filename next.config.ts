@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
     { source: "/ort/:path*", headers: [isolated[1], forever] },
     { source: "/models/:path*", headers: [forever] },
     // Icons keep their name, so a new drawing has to reach people within a day.
-    { source: "/icons/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
+    { source: "/:folder(icons|assets)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
   ],
   turbopack: {
     rules: {
