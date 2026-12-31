@@ -52,20 +52,24 @@ export function SiteFooter() {
           <div className="flex justify-between gap-x-6 gap-y-9 max-md:flex-col md:col-span-2 min-[84rem]:col-span-1">
             <FooterGroup title="Main tools" links={mainCategories} columns="phone" />
             <FooterGroup title="More tools" links={otherCategories} columns="always" />
-            <div className="grid content-start gap-9 max-md:grid-cols-2 max-md:gap-6">
-              <FooterGroup title="Company" links={companyNav} />
-              <FooterGroup title="Legal" links={legalNav} />
-            </div>
+            <FooterGroup title="Company" links={companyNav} columns="phone" />
           </div>
         </div>
       </div>
 
       <div className="bg-subtle">
-        <div className="shell flex items-center justify-between gap-4 py-3">
-          <p className="text-sm text-muted-foreground">
+        <div className="shell flex flex-wrap items-center gap-x-6 gap-y-1 py-3 max-sm:gap-x-3">
+          <p className="mr-auto text-sm text-muted-foreground max-sm:w-full max-sm:pt-2">
             © {new Date().getFullYear()} {site.name}
           </p>
-          <LanguagePicker className="-mr-3" />
+          <nav aria-label="Legal" className="flex gap-x-6 max-sm:mr-auto max-sm:gap-x-4">
+            {legalNav.map((link) => (
+              <Link key={link.href} href={link.href} className="inline-flex min-h-11 items-center rounded-chip text-sm text-muted-foreground hover:text-brand-text hover:underline">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <LanguagePicker className="-mr-3 max-[22rem]:-ml-3" />
         </div>
       </div>
     </footer>

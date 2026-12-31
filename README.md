@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
 
-**৩৭টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, QR Code Generator আর Flip a Coin।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৭৩টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৪৪টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game আর ৯টা Generator।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৬৬টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -44,6 +44,9 @@ npm run dev
 | Business & Finance-এর সাতটা calculator | `src/components/money/`, `src/lib/money/`, `src/data/finance-content.ts` |
 | পাঁচটা game | `src/components/games/`, `src/lib/games/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
+| Yes or No Wheel, Random Number Wheel | `src/components/generators/`, চাকাটা `wheel.tsx`, হিসাব `src/lib/generators/wheel.ts` |
+| Icebreaker, Would You Rather, Random Object | `src/components/generators/`, প্রশ্ন আর জিনিসের তালিকা `src/data/icebreakers.ts`, `would-you-rather.ts`, `things.ts` |
+| Fantasy Name, Nickname | `src/components/generators/`, নাম বানানোর নিয়ম `src/lib/generators/fantasy.ts`, `nicknames.ts` |
 | Image Upscaler | `src/components/image/tools/upscaler.tsx`, `src/lib/image/upscale/` |
 | Background Remover | `src/components/image/tools/background-remover.tsx`, `src/lib/image/cutout/` |
 
@@ -119,6 +122,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
+**Generator-এ নতুন প্রশ্ন বা জিনিস যোগ করা:** `src/data/icebreakers.ts`, `src/data/would-you-rather.ts` বা `src/data/things.ts`-এ একটা লাইন যোগ করলেই হয়। জিনিসের ছবি আসে `lucide-react` থেকে। Page-এর লেখায় মোট সংখ্যা (১৫০, ১২০, ২২৩) বলা আছে, সেটা `src/data/generator-content.ts`-এ বদলাবেন।
+
 **কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
 
 **Smooth scroll (Lenis):** `src/components/layout/smooth-scroll.tsx`। আরও ধীর বা দ্রুত করতে `new Lenis({ ... })`-এ `lerp` দিন: default `0.1`, ছোট সংখ্যা মানে আরও নরম। নতুন কোনো popup বা panel-এর নিজের scroll থাকলে তাতে `data-lenis-prevent` দিন।
@@ -128,6 +133,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 **Homepage-এর "Popular tools":** এটা হাতে সাজানো, ব্যবহারের হিসাব নয়। `status: "live"` দেওয়া tool গুলো নিজে থেকেই আসে, প্রথম ১২টা। কোনটা আগে থাকবে সেটা `tools.ts`-এর `featured` সংখ্যা দিয়ে ঠিক হয়। যেগুলো `live` নয় সেগুলোর গায়ে "Soon" থাকে, live করলেই চলে যায়।
 
 **Category-র রং:** `src/data/categories.ts`-এর `color`। ওই একটা রং থেকেই category-র file box, button, menu আর tint তৈরি হয় (`globals.css`-এর `tone`)। রঙের উপরে সাদা লেখা বসে, তাই সাদার সাথে contrast অন্তত ৪.৫ রাখুন। নতুন কোনো অংশে category-র রং লাগলে `style={toneOf(slug)}` আর `className="tone"` দিন, তারপর `bg-brand`, `text-brand-text` লিখলেই সেই রং আসবে। রং বদলালে category-র icon-গুলোর রংও বদলাতে হবে।
+
+**Pro ব্যাজ:** মুকুটটা `public/assets/crown.svg`, রং আর লেখা `src/components/ui/badge.tsx` আর `src/components/tools/plan-badge.tsx`-এ।
 
 **Menu:** উপরের bar-এ কোন category থাকবে সেটা `src/data/menu.ts`-এর `quickLinks`। "All tools" panel-এ সব tool নিজে থেকেই আসে। বড় category ছোট list-এ ভাগ করতে `menuLists`, আর list-এর ক্রম `menuOrder`। Desktop menu `src/components/layout/main-nav.tsx`, phone-এর menu `mobile-menu.tsx`। Footer-এ শুধু চালু (`live`) tool আসে।
 

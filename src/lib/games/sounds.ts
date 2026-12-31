@@ -21,6 +21,8 @@ function bar(data: Float32Array, rate: number, at: number, pitch: number, gain: 
 const notes: Record<string, { length: number; bars: readonly (readonly [at: number, pitch: number, gain: number, decay: number])[] }> = {
   /** Something is put down, or slides. */
   tap: { length: 0.2, bars: [[0, 330, 0.16, 0.024]] },
+  /** The pointer of a wheel passes a pin. */
+  tick: { length: 0.09, bars: [[0, 880, 0.12, 0.007], [0, 1760, 0.05, 0.004]] },
   /** The computer puts something down. */
   answer: { length: 0.2, bars: [[0, 247, 0.16, 0.026]] },
   /** Two tiles join. The game plays it higher for larger numbers. */
@@ -33,7 +35,7 @@ const notes: Record<string, { length: number; bars: readonly (readonly [at: numb
   shake: { length: 0.9, bars: [[0, 131, 0.2, 0.03], [0.13, 156, 0.2, 0.03], [0.27, 123, 0.2, 0.03], [0.41, 147, 0.17, 0.03], [0.55, 117, 0.14, 0.04]] },
 };
 
-export type GameSound = "tap" | "answer" | "join" | "eat" | "win" | "draw" | "lose" | "shake";
+export type GameSound = "tap" | "tick" | "answer" | "join" | "eat" | "win" | "draw" | "lose" | "shake";
 
 export function play(name: GameSound, options?: PlayOptions) {
   const { length, bars } = notes[name];

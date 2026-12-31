@@ -9,7 +9,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         free: "border border-input text-muted-foreground",
-        pro: "bg-amber text-on-amber",
+        pro: "bg-[#fff1cc] px-1.75 text-[#4a3200]",
         soon: "bg-muted text-tertiary",
         success: "bg-success-soft text-success",
         error: "bg-error-soft text-error",

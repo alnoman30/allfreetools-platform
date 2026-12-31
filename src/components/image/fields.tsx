@@ -80,7 +80,7 @@ export function Segmented<T extends string>({
           key={option.value}
           value={option.value}
           aria-label={option.name}
-          className="flex h-9 items-center justify-center rounded-[0.375rem] px-2 text-sm font-medium text-muted-foreground transition-colors duration-120 hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgb(16_24_40/0.16)] [&_svg]:size-4.5"
+          className="flex h-9 items-center justify-center rounded-[0.375rem] px-2 text-sm font-medium whitespace-nowrap text-muted-foreground max-[23rem]:px-0.5 transition-colors duration-120 hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgb(16_24_40/0.16)] [&_svg]:size-4.5"
         >
           {option.label}
         </ToggleGroup.Item>

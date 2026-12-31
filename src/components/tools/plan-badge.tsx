@@ -8,6 +8,10 @@ export function PlanBadge({ tool, className }: { tool: Tool; className?: string 
   const kind = tool.status === "live" ? tool.plan : "soon";
   return (
     <Badge variant={kind} className={className}>
+      {kind === "pro" && (
+        // eslint-disable-next-line @next/next/no-img-element -- a small SVG has nothing to optimize
+        <img src="/assets/crown.svg" alt="" width={24} height={20} loading="lazy" decoding="async" draggable={false} className="mr-1 h-2.75 w-auto select-none" />
+      )}
       {labels[kind]}
     </Badge>
   );
