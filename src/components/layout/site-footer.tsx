@@ -26,9 +26,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t">
       <nav aria-label="Tools that are ready" className="shell pt-10 pb-6 max-md:hidden lg:pt-12">
-        <div className="grid grid-cols-3 gap-x-4 lg:grid-cols-4 xl:grid-cols-6">
+        {/* The lists fill the columns from top to bottom, so a short one leaves no hole. */}
+        <div className="columns-3 gap-x-4 lg:columns-4 xl:columns-6">
           {readyGroups.map((group) => (
-            <div key={group.category} style={toneOf(group.category)} className="tone pb-6">
+            <div key={group.category} style={toneOf(group.category)} className="tone break-inside-avoid pb-6">
               <h2 className="px-2 pb-1 text-[0.8125rem] leading-6 font-semibold text-tertiary">{group.name}</h2>
               <ul>
                 {group.tools.map((tool) => (

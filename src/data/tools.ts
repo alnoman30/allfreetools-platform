@@ -180,10 +180,10 @@ export const tools: readonly Tool[] = [
     ["merge-pdf", "Merge PDF", "Join several PDFs into one, in your order.", "d:PDFs", "d:One PDF", "pdf", "combine, join, append, bind", { multiple: true }],
   ]),
   ...define("home-auto-diy", { workspace: "form", runtime: "browser" }, [
-    ["square-footage-calculator", "Square Footage Calculator", "Find the square feet of a room, a wall or a yard.", "n:Length, width", "n:Square feet", "", "sq ft, room size, flooring, area"],
-    ["gravel-calculator", "Gravel Calculator", "Find how much gravel a driveway or a path needs.", "n:Area, depth", "n:Gravel", "", "cubic yards, tons, stone, driveway, landscaping"],
-    ["roofing-calculator", "Roofing Calculator", "Estimate the roof area, squares and bundles you need.", "n:House size", "n:Roofing", "", "roof pitch, shingles, squares, bundles"],
-    ["board-foot-calculator", "Board Foot Calculator", "Find the board feet in a stack of lumber.", "n:Board size", "n:Board feet", "", "lumber, wood, bf, timber"],
+    ["square-footage-calculator", "Square Footage Calculator", "Find the square feet of a room, a wall or a yard.", "n:Length, width", "n:Square feet", "", "sq ft, square feet, room size, flooring, area, l shaped room, tile, carpet, paint, square yards, acres, square meters", { status: "live" }],
+    ["gravel-calculator", "Gravel Calculator", "Find how much gravel a driveway, a path or a bed needs.", "n:Area, depth", "n:Gravel", "", "cubic yards, tons, stone, driveway, landscaping, crushed stone, pea gravel, river rock, sand, how many bags, yards of gravel", { status: "live" }],
+    ["roofing-calculator", "Roofing Calculator", "Work out the roof area, the squares and the bundles of shingles.", "n:House size", "n:Roofing", "", "roof pitch, shingles, squares, bundles, roof area, gable, hip roof, slope, underlayment, shingle calculator", { status: "live" }],
+    ["board-foot-calculator", "Board Foot Calculator", "Find the board feet, the price and the weight of a pile of lumber.", "n:Board size", "n:Board feet", "", "lumber, wood, bf, bd ft, timber, board footage, hardwood, 4/4, 5/4, 8/4, lumber cost", { status: "live" }],
   ]),
   ...define("development", { workspace: "text", runtime: "browser" }, [
     ["xml-formatter", "XML Formatter", "Indent messy XML so it is easy to read.", "t:XML", "t:Tidy XML", "xml", "beautify, pretty print, validate"],
