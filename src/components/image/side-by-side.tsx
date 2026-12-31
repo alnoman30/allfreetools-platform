@@ -107,7 +107,7 @@ export function SideBySide({ before, after, beforeLabel, afterLabel, width, heig
           { value: "1", label: "100%" },
           { value: "2", label: "200%" },
         ]}
-        className="absolute right-3 bottom-3 w-44 shadow-[0_1px_6px_rgb(0_43_42/0.2)]"
+        className="absolute right-3 bottom-3 w-44 shadow-[0_1px_6px_rgb(16_24_40/0.2)]"
       />
     </div>
   );

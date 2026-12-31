@@ -18,7 +18,7 @@ import { fileExtension } from "@/lib/search";
 
 const nameOf = (item: PictureItem) => resultName(item, "-large");
 
-export function Upscaler({ aside }: { aside: React.ReactNode }) {
+export function Upscaler() {
   const [scale, setScale] = useState<"2" | "4">("2");
   const [detail, setDetail] = useState(80);
   const [format, setFormat] = useState<PictureJob["format"]>("same");
@@ -60,7 +60,7 @@ export function Upscaler({ aside }: { aside: React.ReactNode }) {
   useEffect(prepareUpscale, []);
 
   if (!current) {
-    return <Start intake={intake} aside={aside} title="Drop your pictures here" button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. Works best on small or blurry pictures." />;
+    return <Start intake={intake} button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. Works best on small or blurry pictures." />;
   }
 
   const { result, progress } = current;

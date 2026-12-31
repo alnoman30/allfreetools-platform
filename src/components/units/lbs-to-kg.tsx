@@ -98,7 +98,7 @@ function fromHash(hash: string): State | undefined {
 }
 
 /** Pounds, pounds and ounces, or stone to kilograms. It also works the other way round. */
-export function LbsToKg({ aside }: { aside: React.ReactNode }) {
+export function LbsToKg() {
   const shared = fromHash(useHash());
   const [own, setOwn] = useState<State>();
   const [decimals, setDecimals] = useState<Decimals>("auto");
@@ -189,7 +189,6 @@ export function LbsToKg({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="weight" hash={kg !== undefined && side === "lb" && kind !== "lb" ? pairToHash(kg, kind) : plain} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
@@ -203,7 +202,6 @@ export function LbsToKg({ aside }: { aside: React.ReactNode }) {
         />
         <ListConverter decimals={decimals} />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

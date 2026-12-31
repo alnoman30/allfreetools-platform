@@ -61,7 +61,7 @@ const box = "h-12 rounded-control border border-input bg-background transition-c
 const columns = "md:grid-cols-[4.25rem_minmax(0,1fr)_minmax(0,1fr)_5.5rem_5.25rem] lg:max-xl:grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1fr)_4.75rem_5rem]";
 
 /** A week of clock-in and clock-out times, with breaks, overtime and pay. */
-export function TimeCard({ aside }: { aside: React.ReactNode }) {
+export function TimeCard() {
   const [saved, save] = useSaved("allfreetools.time-card");
   const card = useMemo(() => readCard(saved), [saved]);
   const [copied, setCopied] = useState<string>();
@@ -296,7 +296,6 @@ export function TimeCard({ aside }: { aside: React.ReactNode }) {
             <p className="mt-3 text-sm text-tertiary">The card stays in this browser until you clear it.</p>
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <Chart
@@ -306,7 +305,6 @@ export function TimeCard({ aside }: { aside: React.ReactNode }) {
         heads={["Minutes", "Decimal hours"]}
         rows={Array.from({ length: 60 }, (_, index) => [`${index + 1} min`, ((index + 1) / 60).toFixed(2)] as const)}
       />
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

@@ -1,39 +1,36 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* The site header while it lies on the homepage hero. Without :has() it stays a white bar above it. */
-@custom-variant over-hero (body:has([data-hero]) &:is(.site-header, .site-header *));
-
 /*
- * Design tokens. Names and values match the Figma variables one to one.
- * Change a value here and it changes everywhere.
+ * Design tokens. Change a value here and it changes everywhere.
+ * The pages of a category take its own color instead of the blue, see `tone`.
  */
 :root {
   /* Surfaces */
   --bg-page: #ffffff;
-  --bg-subtle: #f4f8f7;
-  --bg-muted: #e9efee;
-  --bg-brand: #004b49;
-  --bg-brand-hover: #003b39;
-  --bg-brand-deep: #002b2a;
-  --bg-brand-tint: #eef6f5;
-  --bg-brand-soft: #dceeec;
+  --bg-subtle: #f7f8fa;
+  --bg-muted: #eceff4;
+  --bg-brand: #1257f0;
+  --bg-brand-hover: #0d49cf;
+  --bg-brand-deep: #0b3fb4;
+  --bg-brand-tint: #f2f6ff;
+  --bg-brand-soft: #e0eaff;
   --bg-accent: #ffc247;
 
   /* Text */
-  --text-primary: #0a2e2d;
-  --text-secondary: #38504e;
-  --text-tertiary: #586b69;
-  --text-brand: #00605c;
+  --text-primary: #16181d;
+  --text-secondary: #454b57;
+  --text-tertiary: #626977;
+  --text-brand: #0f4bd1;
   --text-on-brand: #ffffff;
-  --text-on-brand-muted: #b5d8d4;
-  --text-on-accent: #0a2e2d;
+  --text-on-brand-muted: #dbe6ff;
+  --text-on-accent: #16181d;
 
   /* Borders */
-  --border-default: #d5dfdd;
-  --border-strong: #b4c3c1;
-  --border-brand: #007a74;
-  --border-focus: #007a74;
+  --border-default: #e2e5eb;
+  --border-strong: #c4c9d3;
+  --border-brand: #1257f0;
+  --border-focus: #1257f0;
   --border-focus-on-brand: #ffc247;
 
   /* File families, used by format chips and icon tiles */
@@ -65,29 +62,31 @@
   --layout-margin: 1.25rem;
   --layout-section: 3.5rem;
   --layout-gutter: 0.75rem;
+  --header: 3.75rem;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --layout-margin: 2rem;
+    --layout-margin: 1.5rem;
     --layout-section: 4.5rem;
     --layout-gutter: 1rem;
+    --header: 4rem;
   }
 }
 
 @media (min-width: 64rem) {
   :root {
-    --layout-margin: 3rem;
-    --layout-section: 4.75rem;
-    --layout-gutter: 1.25rem;
+    --layout-margin: 2rem;
+    --layout-section: 5rem;
+    --layout-gutter: 1rem;
   }
 }
 
 @media (min-width: 90rem) {
   :root {
-    --layout-margin: 5rem;
-    --layout-section: 5.5rem;
-    --layout-gutter: 1.5rem;
+    --layout-margin: 2rem;
+    --layout-section: 6rem;
+    --layout-gutter: 1.25rem;
   }
 }
 
@@ -96,12 +95,12 @@
   --breakpoint-2xl: 90rem;
 
   --radius-chip: 0.25rem;
-  --radius-control: 0.5rem;
-  --radius-panel: 0.75rem;
+  --radius-control: 0.375rem;
+  --radius-panel: 0.5rem;
 
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --shadow-overlay: 0 24px 48px -12px rgb(0 43 42 / 0.2), 0 4px 12px -2px rgb(0 43 42 / 0.08);
+  --shadow-overlay: 0 10px 28px -14px rgb(16 24 40 / 0.18);
 
   --text-display: 2.125rem;
   --text-display--line-height: 2.375rem;
@@ -190,7 +189,7 @@
   }
 
   html {
-    scroll-padding-top: 1.5rem;
+    scroll-padding-top: calc(var(--header) + 1.5rem);
     -webkit-text-size-adjust: 100%;
   }
 
@@ -211,18 +210,13 @@
     appearance: none;
   }
 
-  /* One focus style for the whole site: a white gap, then a petrol ring. */
+  /* One focus style for the whole site: a white gap, then a ring in the color of the page. */
   :focus-visible {
     outline: 2px solid var(--border-focus);
     outline-offset: 2px;
   }
 
   .on-brand :focus-visible {
-    outline-color: var(--border-focus-on-brand);
-  }
-
-  /* On its own, because a browser without :has() drops the whole rule. */
-  body:has([data-hero]) .site-header :focus-visible {
     outline-color: var(--border-focus-on-brand);
   }
 
@@ -245,7 +239,7 @@
     border-color: #ffb4a8 !important;
   }
 
-  /* Controls on a light panel inside a petrol area go back to the petrol ring. */
+  /* Controls on a light panel inside a colored area go back to the usual ring. */
   .on-brand .on-light :focus-visible {
     outline-color: var(--border-focus);
   }
@@ -271,10 +265,26 @@
   }
 }
 
-/* Page column: the 1440 design width with its margin. */
+/*
+ * Everything inside takes the color of its category. `--tone` is set next to it, from
+ * `color` in src/data/categories.ts, and the other shades are mixed from it here.
+ */
+@utility tone {
+  --bg-brand: var(--tone);
+  --bg-brand-hover: color-mix(in oklab, var(--tone) 90%, black);
+  --bg-brand-deep: color-mix(in oklab, var(--tone) 80%, black);
+  --bg-brand-tint: color-mix(in oklab, var(--tone) 6%, white);
+  --bg-brand-soft: color-mix(in oklab, var(--tone) 14%, white);
+  --text-brand: color-mix(in oklab, var(--tone) 84%, black);
+  --text-on-brand-muted: #fff;
+  --border-brand: var(--tone);
+  --border-focus: var(--tone);
+}
+
+/* Page column, 1500 pixels at most. */
 @utility shell {
   width: 100%;
-  max-width: 90rem;
+  max-width: 93.75rem;
   margin-inline: auto;
   padding-inline: var(--layout-margin);
 }
@@ -287,32 +297,31 @@
   gap: var(--layout-gutter);
 }
 
-/* Hero headline: grows with the screen, and stays small enough on low ones. */
+/* Hero headline: grows with the screen. */
 @utility hero-title {
-  font-weight: 600;
-  font-size: clamp(1.75rem, 9.5vw, 2.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 8.8vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 
   @media (width >= 48rem) {
-    font-size: 4.125rem;
-    line-height: 1;
-    letter-spacing: -0.045em;
+    font-size: 3.5rem;
   }
   @media (width >= 64rem) {
-    font-size: clamp(3.25rem, min(5.5vw, 8.8svh), 6.25rem);
+    font-size: clamp(2.75rem, 4.4vw, 4.25rem);
   }
 }
 
 @utility section-title {
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 2.375rem;
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
   letter-spacing: -0.02em;
   text-wrap: balance;
 
   @media (width >= 64rem) {
-    font-size: 2.75rem;
+    font-size: 2.5rem;
     line-height: 3rem;
     letter-spacing: -0.025em;
   }
@@ -368,7 +377,7 @@
 
 /* Stands for "nothing here" behind see-through pictures. */
 @utility checkers {
-  background: repeating-conic-gradient(#e3eae9 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+  background: repeating-conic-gradient(#e6e9ef 0 25%, #fff 0 50%) 0 0 / 16px 16px;
 }
 
 /* Slider: a filled track and a round handle, the same in every browser. */
@@ -830,42 +839,16 @@
   }
 }
 
-/*
- * Hover. A card rises softly, and a button fills with the point of the logo joint.
- * `lift-soft` is for wide cards: the shadow of `lift` looks heavy under them.
- */
+/* Hover. A card takes the color of its category. No shadows. */
 @utility lift {
   transition:
-    translate 350ms var(--ease-lift),
-    box-shadow 350ms var(--ease-lift),
-    border-color 200ms;
+    background-color 160ms,
+    border-color 160ms;
 
   @media (hover: hover) {
     &:hover {
-      translate: 0 -4px;
-      border-color: transparent;
-      box-shadow:
-        0 0 0 1px rgb(0 43 42 / 0.05),
-        0 2px 4px rgb(0 43 42 / 0.05),
-        0 12px 22px -8px rgb(0 43 42 / 0.13),
-        0 30px 44px -22px rgb(0 43 42 / 0.26);
-    }
-  }
-}
-
-@utility lift-soft {
-  transition:
-    translate 350ms var(--ease-lift),
-    box-shadow 350ms var(--ease-lift),
-    border-color 200ms;
-
-  @media (hover: hover) {
-    &:hover {
-      translate: 0 -2px;
-      border-color: transparent;
-      box-shadow:
-        0 0 0 1px rgb(0 43 42 / 0.07),
-        0 4px 10px -4px rgb(0 43 42 / 0.09);
+      border-color: var(--border-brand);
+      background-color: var(--bg-brand-tint);
     }
   }
 }
@@ -947,5 +930,49 @@
 @keyframes logo-open {
   from {
     transform: rotate(var(--fold));
+  }
+}
+
+/* The menu below the top bar. */
+.menu-panel {
+  animation: menu-in 160ms ease-out;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* The squares around the film on the homepage: one icon pushes the other one out. */
+@utility tile-in {
+  animation: tile-in 620ms cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+@utility tile-out {
+  animation: tile-out 620ms cubic-bezier(0.65, 0, 0.2, 1) forwards;
+}
+
+@keyframes tile-in {
+  from {
+    translate: var(--in);
+  }
+}
+
+@keyframes tile-out {
+  to {
+    translate: var(--out);
+  }
+}
+
+/* The end of the text that types itself in a search field. */
+.typing-caret {
+  animation: typing-caret 1s steps(1) infinite;
+}
+
+@keyframes typing-caret {
+  50% {
+    opacity: 0;
   }
 }

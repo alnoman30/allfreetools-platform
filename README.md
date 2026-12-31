@@ -62,12 +62,12 @@ src/
   app/                    Page আর route
     tools/                /tools/, /tools/image/, /tools/image/crop-image/
     (info)/               Pricing, About, Contact, Privacy, Terms, Sign in
-    globals.css           সব রং, মাপ আর font size (Figma variable-এর সাথে এক)
+    globals.css           সব রং, মাপ আর font size
   components/
     ui/                   shadcn/ui ধাঁচের button, dialog, switch...
     sections/             Homepage-এর একেকটা অংশ
-    search/               Search bar, panel আর Ctrl K dialog
-    tools/                Tool card, row, filter তালিকা, privacy note (`file-label.tsx`)
+    search/               Search bar, নিজে নিজে লেখা হওয়া উদাহরণ (`typing-hint.tsx`), panel আর Ctrl K dialog
+    tools/                Tool card, filter তালিকা, How to অংশ (`how-to.tsx`)
     workspace/            Tool page-এর কাজের জায়গা (file, text, form, play)
     image/                Image tool-এর interface
   data/                   Tool, category, plan আর লেখা
@@ -110,7 +110,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **পাঁচটা game (2048, Snake, Tic Tac Toe, CPS Test, Magic 8 Ball):** নিয়ম `src/lib/games/`-এ, React ছাড়াই চলে। সবার common কাঠামো `src/components/games/frame.tsx`: চওড়া card, full screen, score আর শেষের বার্তা (`Verdict`)। Key আর swipe `controls.ts`-এ, confetti `confetti.tsx`-এ, শব্দ `src/lib/games/sounds.ts`-এ। জেতা আর হারার animation `globals.css`-এ (`hop`, `sag`, `jolt`, `pop-join`)। Snake canvas-এ আঁকা হয়, সেটা `snake-engine.ts`। নতুন game বানালে `GamePage` ব্যবহার করলেই চওড়া screen, sound button আর full screen পাবেন। শব্দ on/off সব tool-এ একটাই setting (`src/lib/sound.ts`)।
 
-**Input-এর focus border:** Click করলে শুধু ১px petrol border দেখায়। একা input, textarea বা select-এ এটা নিজে থেকেই হয় (`globals.css`)। Input-এর সাথে একই box-এ একক বা button থাকলে box-এ `field` class দিন।
+**Input-এর focus border:** Click করলে শুধু category-র রঙের ১px border দেখায়। একা input, textarea বা select-এ এটা নিজে থেকেই হয় (`globals.css`)। Input-এর সাথে একই box-এ একক বা button থাকলে box-এ `field` class দিন।
 
 **"How to convert" section:** Unit converter-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
 
@@ -126,11 +126,17 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Homepage-এর "Popular tools":** এটা হাতে সাজানো, ব্যবহারের হিসাব নয়। `status: "live"` দেওয়া tool গুলো নিজে থেকেই আসে, প্রথম ১২টা। কোনটা আগে থাকবে সেটা `tools.ts`-এর `featured` সংখ্যা দিয়ে ঠিক হয়। যেগুলো `live` নয় সেগুলোর গায়ে "Soon" থাকে, live করলেই চলে যায়।
 
-**Hero-র card আর video:** কোন tool থাকবে সেটা `src/components/sections/hero.tsx`-এর `demos`। প্রতিটা tool-এর জন্য `public/hero`-তে দুইটা file লাগে, নাম tool-এর slug: `crop-image.mp4` (শব্দ ছাড়া, 600 × 500, ৫-৬ সেকেন্ড, শেষ আর শুরু মিলে যায় এমন) আর `crop-image.webp` (video-র প্রথম frame)। Video page খোলার পরে load হয়, screen-এর বাইরে গেলে থেমে যায়। যাদের device-এ কম নড়াচড়া বা কম data চালু, তাদের কাছে নিজে থেকে চলে না। ছবিগুলোর উৎস `public/hero/credits.txt`-এ।
+**Category-র রং:** `src/data/categories.ts`-এর `color`। ওই একটা রং থেকেই category-র file box, button, menu আর tint তৈরি হয় (`globals.css`-এর `tone`)। রঙের উপরে সাদা লেখা বসে, তাই সাদার সাথে contrast অন্তত ৪.৫ রাখুন। নতুন কোনো অংশে category-র রং লাগলে `style={toneOf(slug)}` আর `className="tone"` দিন, তারপর `bg-brand`, `text-brand-text` লিখলেই সেই রং আসবে। রং বদলালে category-র icon-গুলোর রংও বদলাতে হবে।
+
+**Menu:** উপরের bar-এ কোন category থাকবে সেটা `src/data/menu.ts`-এর `quickLinks`। "All tools" panel-এ সব tool নিজে থেকেই আসে। বড় category ছোট list-এ ভাগ করতে `menuLists`, আর list-এর ক্রম `menuOrder`। Desktop menu `src/components/layout/main-nav.tsx`, phone-এর menu `mobile-menu.tsx`। Footer-এ শুধু চালু (`live`) tool আসে।
+
+**File box:** `src/components/workspace/drop-zone.tsx`। রং নিজে থেকেই category অনুযায়ী বদলায়। পাশের তীর চিহ্নের menu-তে নতুন উপায় যোগ করতে `others` দিন।
+
+**Hero-র video আর icon:** video-র নাম `src/components/sections/hero.tsx`-এর `films`। প্রতিটার জন্য `public/hero`-তে দুইটা file লাগে: `crop-image.mp4` (শব্দ ছাড়া, 600 × 500, ৫-৬ সেকেন্ড, শেষ আর শুরু মিলে যায় এমন) আর `crop-image.webp` (video-র প্রথম frame)। চারপাশে কোন icon-গুলো ঘুরে ঘুরে আসবে সেটা `hero-demos.tsx`-এর `tiles`। Video page খোলার পরে load হয়, screen-এর বাইরে গেলে থেমে যায়। যাদের device-এ কম নড়াচড়া বা কম data চালু, তাদের কাছে সব স্থির থাকে। ছবিগুলোর উৎস `public/hero/credits.txt`-এ।
 
 **Icon:** সব `public/icons`-এ, একেকটা আলাদা SVG file। ঠিকানা page-এর মতোই: category `public/icons/image.svg`, tool `public/icons/image/crop-image.svg`, homepage-এর চারটা ধাপ `public/icons/steps/`। মাপ 48 × 48, কোণা 8px। বদলাতে চাইলে একই নামে নতুন SVG বসালেই হয়, code-এ হাত দিতে হয় না। দেখানোর component `src/components/tools/icon-tile.tsx`। Browser একদিন পর্যন্ত পুরোনো icon মনে রাখতে পারে।
 
-**Hover:** তিনটা class, সব `src/app/globals.css`-এ। Tool card `lift`, চওড়া card (category, Recently used) `lift-soft`, button `sweep`। Button-এর উপর দিয়ে কোন রং বইবে সেটা `src/components/ui/button.tsx`-এর `--sweep`।
+**Hover:** দুইটা class, দুটোই `src/app/globals.css`-এ। Card `lift` (category-র রঙে হালকা বদলায়, shadow নেই), button `sweep`। Button-এর উপর দিয়ে কোন রং বইবে সেটা `src/components/ui/button.tsx`-এর `--sweep`। CTA button-এ `variant="amber"` দিন, tool-এর ভেতরের button-এ কিছু দিতে হয় না।
 
 ## Newsletter চালু করা
 

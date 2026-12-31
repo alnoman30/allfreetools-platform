@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 /** A titled part of the settings panel. */
 export function Setting({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <fieldset className="border-t py-5 first:border-t-0 first:pt-0 last:pb-0">
+    <fieldset className="min-w-0 border-t py-5 first:border-t-0 first:pt-0 last:pb-0">
       <legend className="float-left mb-3 w-full text-sm leading-4.5 font-medium">{title}</legend>
       <div className="clear-both">{children}</div>
       {hint && <p className="mt-2 text-sm text-tertiary">{hint}</p>}
@@ -80,7 +80,7 @@ export function Segmented<T extends string>({
           key={option.value}
           value={option.value}
           aria-label={option.name}
-          className="flex h-9 items-center justify-center rounded-[0.375rem] px-2 text-sm font-medium text-muted-foreground transition-colors duration-120 hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgb(0_43_42/0.16)] [&_svg]:size-4.5"
+          className="flex h-9 items-center justify-center rounded-[0.375rem] px-2 text-sm font-medium text-muted-foreground transition-colors duration-120 hover:text-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgb(16_24_40/0.16)] [&_svg]:size-4.5"
         >
           {option.label}
         </ToggleGroup.Item>

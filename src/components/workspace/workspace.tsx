@@ -7,14 +7,8 @@ import { FileWorkspace } from "./file-workspace";
 import { FormWorkspace } from "./form-workspace";
 import { TextWorkspace } from "./text-workspace";
 
-/** What every finished tool receives. */
-export interface ToolAppProps {
-  /** The privacy note. Tools show it next to the drop area, until the work starts. */
-  aside: React.ReactNode;
-}
-
 /** Finished tools. Each is a download of its own, so a page only loads its tool. */
-const apps: Record<string, React.ComponentType<ToolAppProps>> = {
+const apps: Record<string, React.ComponentType> = {
   "image/image-compressor": dynamic(() => import("@/components/image/tools/compressor").then((m) => m.Compressor)),
   "image/image-resizer": dynamic(() => import("@/components/image/tools/resizer").then((m) => m.Resizer)),
   "image/png-to-jpg": dynamic(() => import("@/components/image/tools/converter").then((m) => m.PngToJpg)),
@@ -55,15 +49,9 @@ const apps: Record<string, React.ComponentType<ToolAppProps>> = {
 };
 
 /** Picks the workspace a tool needs. Add a finished tool to `apps` above. */
-export function Workspace({ tool, aside }: { tool: Tool; aside: React.ReactNode }) {
+export function Workspace({ tool }: { tool: Tool }) {
   const App = apps[toolId(tool)];
-  if (App) return <App aside={aside} />;
-  return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_23.75rem] xl:gap-12 2xl:gap-16">
-      <Placeholder tool={tool} />
-      {aside}
-    </div>
-  );
+  return App ? <App /> : <Placeholder tool={tool} />;
 }
 
 function Placeholder({ tool }: { tool: Tool }) {

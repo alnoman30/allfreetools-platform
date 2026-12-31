@@ -21,6 +21,8 @@ export type Runtime = "browser" | "server";
 export interface Category {
   slug: string;
   name: string;
+  /** Six digits, such as "#dc3128". */
+  color: string;
   description: string;
 }
 

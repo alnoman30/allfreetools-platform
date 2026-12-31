@@ -33,7 +33,7 @@ const readySizes = [
   { name: "US passport photo", width: 600, height: 600 },
 ] as const;
 
-export function Resizer({ aside }: { aside: React.ReactNode }) {
+export function Resizer() {
   const [mode, setMode] = useState<Mode>("pixels");
   // Empty until something is typed. Then the fields show the original size.
   const [width, setWidth] = useState<number>();
@@ -63,7 +63,7 @@ export function Resizer({ aside }: { aside: React.ReactNode }) {
   const intake = useIntake({ onFiles: add });
 
   if (!current) {
-    return <Start intake={intake} aside={aside} title="Drop your pictures here" button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. Resize one or many at once." />;
+    return <Start intake={intake} button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. Resize one or many at once." />;
   }
 
   const { result } = current;

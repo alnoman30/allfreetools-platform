@@ -26,7 +26,7 @@ interface Spot {
 }
 
 /** Counts clicks for a few seconds: mouse, finger or space bar. */
-export function CpsTest({ aside }: { aside: React.ReactNode }) {
+export function CpsTest() {
   const [bests, keepBest] = useBests("allfreetools.cps.best");
   const [duration, setDuration] = useState<Duration>(5);
   const [clicks, setClicks] = useState(0);
@@ -98,7 +98,7 @@ export function CpsTest({ aside }: { aside: React.ReactNode }) {
 
   return (
     <GamePage
-      aside={aside}
+     
       burst={burst}
       sample={() => play("tap")}
       options={
@@ -124,7 +124,7 @@ export function CpsTest({ aside }: { aside: React.ReactNode }) {
         </>
       }
       stage={
-        <div data-board className="relative h-88 rounded-panel bg-[#e39a12] shadow-[0_10px_22px_-10px_rgb(122_82_0/0.55)] select-none group-data-full/game:h-(--side) md:h-[min(30rem,var(--side))]">
+        <div data-board className="relative h-88 rounded-panel bg-[#e39a12] select-none group-data-full/game:h-(--side) md:h-[min(30rem,var(--side))]">
           <button
             ref={pad}
             type="button"

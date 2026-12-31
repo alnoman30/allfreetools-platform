@@ -59,7 +59,7 @@ interface Result {
   side?: Side;
 }
 
-export function FlipACoin({ aside }: { aside: React.ReactNode }) {
+export function FlipACoin() {
   const shared = useSharedSetup();
   const [own, setOwn] = useState<Setup>();
   const setup = own ?? shared;
@@ -334,7 +334,6 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
             <ShareButton setup={setup} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <Stats
@@ -345,7 +344,6 @@ export function FlipACoin({ aside }: { aside: React.ReactNode }) {
           setScore(emptyScore);
         }}
       />
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

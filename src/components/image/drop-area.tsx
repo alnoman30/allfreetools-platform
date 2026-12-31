@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, ImagePlus } from "lucide-react";
+import { ArrowRight, ClipboardPaste, FolderOpen } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { DropZone } from "@/components/workspace/drop-zone";
 import { fileExtension } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
@@ -29,6 +29,10 @@ interface IntakeOptions {
   refuse?: (files: readonly File[], kind?: string) => Refusal;
   onFiles: (files: File[]) => void;
 }
+
+const noop = () => () => {};
+/** Not every browser lets a page read a picture from the clipboard. */
+const readsClipboard = () => typeof navigator.clipboard?.read === "function";
 
 const named = (files: readonly File[]) => (files.length === 1 ? `“${files[0].name}”` : `${files.length} files`);
 const refuseOthers = (files: readonly File[]): Refusal => ({ text: `${named(files)} cannot be used here. Choose JPG, PNG, WebP, HEIC or AVIF pictures.` });
@@ -108,55 +112,50 @@ export function useIntake({ types = PICTURE_TYPES, multiple = true, refuse = ref
       }}
     />
   );
-  return { field, dragging, problem, types, browse: () => input.current?.click(), dismiss: () => setProblem(undefined) };
+  /** For the menu of the drop area. Ctrl V works on the whole page as well. */
+  async function paste() {
+    try {
+      for (const item of await navigator.clipboard.read()) {
+        const type = item.types.find((name) => name.startsWith("image/"));
+        if (!type) continue;
+        // A picture that is copied from a page or the screen is always a PNG.
+        latest.current([new File([await item.getType(type)], `pasted-picture.${kinds[type] ?? "png"}`, { type })]);
+        return;
+      }
+      setProblem({ text: "There is no picture on your clipboard. Copy one first, then try again." });
+    } catch {
+      setProblem({ text: "Your browser did not let this page read the clipboard. Press Ctrl V (Cmd V on a Mac) instead." });
+    }
+  }
+
+  return { field, dragging, problem, types, browse: () => input.current?.click(), paste, dismiss: () => setProblem(undefined) };
 }
 
 export type Intake = ReturnType<typeof useIntake>;
 
-/** The first screen of an image tool: the drop area and the privacy note. */
-export function Start({ aside, ...props }: React.ComponentProps<typeof DropArea> & { aside: React.ReactNode }) {
-  return (
-    <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem] xl:grid-cols-[1fr_23.75rem] xl:gap-12 2xl:gap-16">
-      <DropArea {...props} />
-      {aside}
-    </div>
-  );
-}
+const names: Record<string, string> = { jpg: "JPG", jpeg: "JPG", png: "PNG", webp: "WEBP", heic: "HEIC", heif: "HEIC", avif: "AVIF" };
 
-function DropArea({ intake, title, button, hint }: { intake: Intake; title: string; button: string; hint: string }) {
+/** The first screen of an image tool: the place where pictures come in. */
+export function Start({ intake, button, hint }: { intake: Intake; button: string; hint: string }) {
+  const canPaste = useSyncExternalStore(noop, readsClipboard, () => false) && intake.types.includes("png");
   return (
     <div>
-      <div
-        // The whole area opens the dialog, and the button inside serves keyboards.
-        onClick={intake.browse}
-        className={cn(
-          "group flex min-h-88 cursor-pointer flex-col items-center justify-center rounded-panel border-2 border-dashed border-brand-line/50 bg-card px-6 py-10 text-center transition-colors duration-120 hover:border-brand-line hover:bg-brand-tint",
-          intake.dragging && "border-solid border-brand-line bg-brand-soft",
-        )}
-      >
-        <span
-          className={cn(
-            "grid size-16 place-items-center rounded-panel bg-brand text-primary-foreground transition-transform duration-200 group-hover:-translate-y-1",
-            intake.dragging && "-translate-y-1 bg-amber text-on-amber",
-          )}
-        >
-          <ImagePlus aria-hidden className="size-8" strokeWidth={1.5} />
-        </span>
-        <p className="mt-5 text-h3 font-semibold">{intake.dragging ? "Let go to add" : title}</p>
-        {/* A picture that is copied from a page or the screen is always a PNG. */}
-        {intake.types.includes("png") && <p className="mt-1 text-muted-foreground max-md:hidden">Or press Ctrl V to paste a picture.</p>}
-        <Button
-          type="button"
-          className="mt-5"
-          onClick={(event) => {
-            event.stopPropagation();
-            intake.browse();
-          }}
-        >
-          {button}
-        </Button>
-        <p className="mt-5 text-sm text-muted-foreground">{hint}</p>
-      </div>
+      <DropZone
+        label={names[intake.types[0]] ?? "FILE"}
+        drawing="picture"
+        button={button}
+        hint={hint}
+        dragging={intake.dragging}
+        onBrowse={intake.browse}
+        others={
+          canPaste
+            ? [
+                { label: "From this device", Icon: FolderOpen, onSelect: intake.browse },
+                { label: "Paste a copied picture", Icon: ClipboardPaste, onSelect: intake.paste },
+              ]
+            : undefined
+        }
+      />
       <Problem intake={intake} className="mt-3" />
       {intake.field}
     </div>

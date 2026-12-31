@@ -24,7 +24,7 @@ const RATE: Limit = { max: 15, hint: "Type 0 to 15." };
 const MATCH: Limit = { max: 300, hint: "Type 0 to 300." };
 
 /** What a 401(k) could hold on the first day of retirement. */
-export function Plan401k({ aside }: { aside: React.ReactNode }) {
+export function Plan401k() {
   const { form, set, reset, untouched, link } = useForm<Form>(blank, allowed);
   const age = check(form.age, AGE);
   const later = check(form.retireAt, { min: (age.value ?? 16) + 1, max: 85, whole: true, hint: `Type an age from ${(age.value ?? 16) + 1} to 85.` });
@@ -222,7 +222,6 @@ export function Plan401k({ aside }: { aside: React.ReactNode }) {
             </div>
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid min-w-0 gap-5 lg:col-span-2 xl:gap-6">
@@ -260,7 +259,6 @@ export function Plan401k({ aside }: { aside: React.ReactNode }) {
             </Panel>
           </>
         )}
-        <div className="lg:hidden">{aside}</div>
       </div>
     </div>
   );

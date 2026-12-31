@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CircleAlert, Download, LoaderCircle, Lock, Plus, X } from "lucide-react";
+import { CircleAlert, Download, LoaderCircle, Plus, X } from "lucide-react";
 
 import type { Intake } from "@/components/image/drop-area";
 import { Problem } from "@/components/image/drop-area";
@@ -62,7 +62,7 @@ export function Bench({ pictures, intake, stage, list, settings, summary, nameOf
             {stage}
             {current?.state === "failed" && (
               <div className="absolute inset-0 z-10 grid place-items-center bg-background/60 p-6">
-                <div role="alert" className="max-w-84 rounded-panel bg-card p-6 text-center shadow-[0_4px_24px_rgb(0_43_42/0.22)]">
+                <div role="alert" className="max-w-84 rounded-panel bg-card p-6 text-center shadow-[0_4px_24px_rgb(16_24_40/0.22)]">
                   <CircleAlert aria-hidden className="mx-auto size-7 text-error" strokeWidth={1.75} />
                   <p className="mt-3 font-medium">{errorText[current.error ?? "crashed"]}</p>
                   <Button variant="outline" className="mt-4" onClick={() => remove(current.id)}>
@@ -77,7 +77,7 @@ export function Bench({ pictures, intake, stage, list, settings, summary, nameOf
         <Problem intake={intake} className="mt-3" />
       </div>
 
-      <div className="lg:sticky lg:top-6">
+      <div className="lg:sticky lg:top-[calc(var(--header)+1rem)]">
         <div className="rounded-panel border border-input bg-card p-5">
           <div>{settings}</div>
           {summary && <div className="mt-5 border-t pt-5">{summary}</div>}
@@ -101,11 +101,7 @@ export function Bench({ pictures, intake, stage, list, settings, summary, nameOf
             )}
           </div>
         </div>
-        <div className="mt-3 flex items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p className="flex items-center gap-2">
-            <Lock aria-hidden className="size-4 shrink-0 text-brand-text" strokeWidth={1.75} />
-            Your {multiple ? "pictures stay" : "picture stays"} on this device.
-          </p>
+        <div className="mt-2 flex justify-end text-sm">
           <button type="button" onClick={clear} className="min-h-9 shrink-0 rounded-chip font-medium text-brand-text hover:underline">
             Start over
           </button>

@@ -12,17 +12,20 @@ const DialogClose = DialogPrimitive.Close;
 function DialogContent({
   className,
   overlayClassName,
+  style,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & { overlayClassName?: string }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-brand-deep/50", overlayClassName)} />
+      <DialogPrimitive.Overlay className={cn("fixed inset-0 z-50 bg-[#101828]/50", overlayClassName)} />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-120 -translate-x-1/2 -translate-y-1/2 rounded-panel bg-background p-6 shadow-overlay outline-none",
+          "tone fixed top-1/2 left-1/2 z-50 w-[calc(100%-2.5rem)] max-w-120 -translate-x-1/2 -translate-y-1/2 rounded-panel bg-background p-6 shadow-overlay outline-none",
           className,
         )}
+        // On the page of a tool, a dialog has the color of its category.
+        style={{ "--tone": "var(--page-tone, #1257f0)", ...style } as React.CSSProperties}
         {...props}
       />
     </DialogPrimitive.Portal>

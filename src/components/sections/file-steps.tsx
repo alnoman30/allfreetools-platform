@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils";
 const colors = [
   { piece: "bg-brand-tint", body: "text-muted-foreground" },
   { piece: "bg-brand-soft", body: "text-muted-foreground" },
-  { piece: "bg-[#c5e3de]", body: "text-foreground" },
+  { piece: "bg-[#cbdcff]", body: "text-foreground" },
   { piece: "bg-[#ffe2a0]", body: "text-foreground" },
 ];
 
-/** Pieces of the logo joint: each step points into the next. */
+/** Each step points into the next. */
 export function FileSteps() {
   return (
     <section aria-labelledby="file-steps-title" className="section-y">

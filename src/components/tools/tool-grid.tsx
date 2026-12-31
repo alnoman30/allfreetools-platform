@@ -1,27 +1,17 @@
 import { ToolCard } from "@/components/tools/tool-card";
-import { ToolRow } from "@/components/tools/tool-row";
 import type { Tool } from "@/data/types";
 import { toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
-/** Cards on wide screens, one compact list on phones. */
-export function ToolGrid({ tools, columns }: { tools: readonly Tool[]; columns: 4 | 5 }) {
+/** Tools as cards: one below the other on phones, up to `columns` next to each other. */
+export function ToolGrid({ tools, columns = 4, className }: { tools: readonly Tool[]; columns?: 3 | 4; className?: string }) {
   return (
-    <>
-      <ul className={cn("gutter hidden md:grid md:grid-cols-2 lg:grid-cols-3", columns === 5 ? "xl:grid-cols-5" : "xl:grid-cols-4")}>
-        {tools.map((tool) => (
-          <li key={toolId(tool)}>
-            <ToolCard tool={tool} />
-          </li>
-        ))}
-      </ul>
-      <ul className="@container rounded-panel border bg-card px-3 py-1 md:hidden">
-        {tools.map((tool) => (
-          <li key={toolId(tool)} className="group/item">
-            <ToolRow tool={tool} className="group-last/item:border-b-0" />
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className={cn("gutter grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 lg:grid-cols-3", columns === 4 && "xl:grid-cols-4", className)}>
+      {tools.map((tool) => (
+        <li key={toolId(tool)}>
+          <ToolCard tool={tool} />
+        </li>
+      ))}
+    </ul>
   );
 }

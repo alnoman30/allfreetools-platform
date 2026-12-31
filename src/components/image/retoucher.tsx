@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Brush, Eraser, Hand, LoaderCircle, Lock, Redo2, RotateCcw, Undo2, ZoomIn, ZoomOut } from "lucide-react";
+import { Brush, Eraser, Hand, LoaderCircle, Redo2, RotateCcw, Undo2, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Range, Segmented, Setting, ToggleRow } from "@/components/image/fields";
 import { Button } from "@/components/ui/button";
@@ -295,7 +295,7 @@ export function Retoucher({ raw, strokes, paper, onDone, onCancel }: RetoucherPr
             style={{ "--ring": `${size}px` } as React.CSSProperties}
           />
         </div>
-        <div role="group" aria-label="Zoom" className="absolute right-3 bottom-3 flex items-center rounded-control bg-card p-0.5 shadow-[0_1px_6px_rgb(0_43_42/0.2)]">
+        <div role="group" aria-label="Zoom" className="absolute right-3 bottom-3 flex items-center rounded-control bg-card p-0.5 shadow-[0_1px_6px_rgb(16_24_40/0.2)]">
           <button type="button" aria-label="Zoom out" title="Zoom out" disabled={!work || !zoomed} onClick={() => zoom(1 / 1.5)} className={zoomButton}>
             <ZoomOut className="size-5" strokeWidth={1.75} />
           </button>
@@ -308,7 +308,7 @@ export function Retoucher({ raw, strokes, paper, onDone, onCancel }: RetoucherPr
         </div>
       </div>
 
-      <div className="lg:sticky lg:top-6">
+      <div className="lg:sticky lg:top-[calc(var(--header)+1rem)]">
         <div ref={panel} tabIndex={-1} role="group" aria-label="Fix by hand" className="rounded-panel border border-input bg-card p-5 focus-visible:outline-none">
           <div>
             <Setting title="Brush">
@@ -358,10 +358,6 @@ export function Retoucher({ raw, strokes, paper, onDone, onCancel }: RetoucherPr
             </Button>
           </div>
         </div>
-        <p className="mt-3 flex min-h-9 items-center gap-2 text-sm text-muted-foreground">
-          <Lock aria-hidden className="size-4 shrink-0 text-brand-text" strokeWidth={1.75} />
-          Your picture stays on this device.
-        </p>
       </div>
     </div>
   );

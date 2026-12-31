@@ -47,7 +47,7 @@ const signs = [
 ] as const;
 
 /** Adds and subtracts lengths of time, on their own or from a time of day. */
-export function TimeCalculator({ aside }: { aside: React.ReactNode }) {
+export function TimeCalculator() {
   const [mode, setMode] = useState<"sum" | "clock">("sum");
   const [style, setStyle] = useState<ClockStyle>("12");
   const [start, setStart] = useState<TypedTime>({ text: "", half: "am" });
@@ -225,7 +225,6 @@ export function TimeCalculator({ aside }: { aside: React.ReactNode }) {
             </Setting>
           )}
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <ColumnConverter
@@ -245,7 +244,6 @@ export function TimeCalculator({ aside }: { aside: React.ReactNode }) {
           return `${rows.length.toLocaleString("en-US")} ${rows.length === 1 ? "time" : "times"}, ${writeDuration(sum)} together.`;
         }}
       />
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

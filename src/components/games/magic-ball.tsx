@@ -34,7 +34,7 @@ interface Reply {
 }
 
 /** Ask a yes or no question, shake the ball, and read what comes up. */
-export function MagicBall({ aside }: { aside: React.ReactNode }) {
+export function MagicBall() {
   const id = useId();
   const [question, setQuestion] = useState("");
   const [replies, setReplies] = useState<readonly Reply[]>([]);
@@ -85,7 +85,7 @@ export function MagicBall({ aside }: { aside: React.ReactNode }) {
 
   return (
     <GamePage
-      aside={aside}
+     
       burst={burst}
       sample={() => play("shake")}
       options={

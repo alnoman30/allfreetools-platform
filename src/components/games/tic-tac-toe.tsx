@@ -28,7 +28,7 @@ const none = { x: 0, o: 0, draw: 0 };
 const THINK = 480;
 
 /** Three in a row, against the computer or a friend. */
-export function TicTacToe({ aside }: { aside: React.ReactNode }) {
+export function TicTacToe() {
   const [mode, setMode] = useState<Mode>("medium");
   const [you, setYou] = useState<Mark>("x");
   const [board, setBoard] = useState<Board>(emptyBoard);
@@ -105,7 +105,7 @@ export function TicTacToe({ aside }: { aside: React.ReactNode }) {
 
   return (
     <GamePage
-      aside={aside}
+     
       burst={burst}
       sample={() => play("tap")}
       options={
@@ -179,7 +179,7 @@ export function TicTacToe({ aside }: { aside: React.ReactNode }) {
             </>
           }
         >
-          <div ref={area} data-board className={cn("relative aspect-square rounded-panel bg-[#c3dcd8] p-[2.4%]", lost && "jolt [animation-delay:380ms]")}>
+          <div ref={area} data-board className={cn("relative aspect-square rounded-panel bg-[color-mix(in_oklab,var(--bg-brand)_26%,white)] p-[2.4%]", lost && "jolt [animation-delay:380ms]")}>
             <div role="group" aria-label="Board" className="grid size-full grid-cols-3 gap-[2.4%]">
               {board.map((square, at) => {
                 const inLine = end?.winner ? end.line.indexOf(at) : -1;
@@ -192,7 +192,7 @@ export function TicTacToe({ aside }: { aside: React.ReactNode }) {
                     aria-disabled={Boolean(square) || Boolean(end) || waiting}
                     onClick={() => !waiting && put(at, turn)}
                     className={cn(
-                      "group grid aspect-square place-items-center rounded-control bg-card shadow-[inset_0_-4px_0_rgb(0_43_42/0.07),0_1px_4px_rgb(0_43_42/0.1)] transition-colors duration-200 focus-visible:-outline-offset-4",
+                      "group grid aspect-square place-items-center rounded-control bg-card shadow-[inset_0_-4px_0_rgb(16_24_40/0.07),0_1px_4px_rgb(16_24_40/0.1)] transition-colors duration-200 focus-visible:-outline-offset-4",
                       !square && !end && !waiting ? "cursor-pointer hover:bg-brand-tint" : "cursor-default",
                       inLine >= 0 && (end!.winner === "x" ? "bg-[#fff1cc]" : "bg-[#d7eeeb]"),
                     )}
@@ -288,7 +288,7 @@ function Tips() {
       <ol className="mt-4 grid gap-6 sm:grid-cols-3">
         {tips.map((tip, index) => (
           <li key={tip.title} className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-4 sm:block">
-            <div aria-hidden className="grid max-w-36 grid-cols-3 gap-1 rounded-control bg-[#c3dcd8] p-1.5">
+            <div aria-hidden className="grid max-w-36 grid-cols-3 gap-1 rounded-control bg-[color-mix(in_oklab,var(--bg-brand)_26%,white)] p-1.5">
               {[...tip.cells].map((cell, at) => (
                 <span key={at} className={cn("grid aspect-square place-items-center rounded-chip", at === tip.star ? "bg-[#fff1cc]" : "bg-card")}>
                   {cell !== "." && <Shape mark={cell as Mark} still className="size-[64%]" />}

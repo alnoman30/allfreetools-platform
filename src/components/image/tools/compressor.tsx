@@ -21,7 +21,7 @@ const sides = [3840, 2560, 1920, 1280, 800];
 
 const nameOf = (item: PictureItem) => resultName(item, "-small");
 
-export function Compressor({ aside }: { aside: React.ReactNode }) {
+export function Compressor() {
   const [level, setLevel] = useState<Level>("balanced");
   const [kilobytes, setKilobytes] = useState(200);
   const [format, setFormat] = useState<PictureJob["format"]>("same");
@@ -42,7 +42,7 @@ export function Compressor({ aside }: { aside: React.ReactNode }) {
   const intake = useIntake({ onFiles: add });
 
   if (!current) {
-    return <Start intake={intake} aside={aside} title="Drop your pictures here" button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. As many as you like." />;
+    return <Start intake={intake} button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. As many as you like." />;
   }
 
   const { result } = current;

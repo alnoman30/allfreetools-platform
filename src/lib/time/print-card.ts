@@ -16,18 +16,18 @@ const safe = (text: string) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charC
 /** A plain page with only the card on it. */
 export const cardPage = ({ title, facts, heads, rows, sums, sign, numbers }: PrintCard) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${safe(title)}</title><style>
 @page{margin:18mm}
-body{font:14px/1.5 Archivo,Arial,sans-serif;color:#0a2e2d;margin:0}
+body{font:14px/1.5 Archivo,Arial,sans-serif;color:#16181d;margin:0}
 h1{font-size:24px;margin:0 0 12px}
 .facts{display:flex;flex-wrap:wrap;gap:4px 32px;margin:0 0 20px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:9px 8px;border-bottom:1px solid #b4c3c1;text-align:left}
-th{font-size:12px;border-bottom:2px solid #0a2e2d}
+th,td{padding:9px 8px;border-bottom:1px solid #c4c9d3;text-align:left}
+th{font-size:12px;border-bottom:2px solid #16181d}
 th:last-child,td:last-child{text-align:right}
 ${numbers ? "table:not(.sums) :is(th,td):nth-child(n+3){text-align:right}td,th{padding:5px 8px}tr{break-inside:avoid}" : ""}
 .sums{width:50%;margin:20px 0 0 auto}
 .sums tr:first-child td{font-weight:700}
 .sign{display:flex;gap:40px;margin-top:64px}
-.sign p{flex:1;border-top:1px solid #0a2e2d;padding-top:6px;margin:0;font-size:12px}
+.sign p{flex:1;border-top:1px solid #16181d;padding-top:6px;margin:0;font-size:12px}
 </style></head><body><h1>${safe(title)}</h1>
 <div class="facts">${facts.filter(([, value]) => value).map(([name, value]) => `<span>${safe(name)}: <b>${safe(value)}</b></span>`).join("")}</div>
 <table><thead><tr>${heads.map((head) => `<th>${safe(head)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((text) => `<td>${safe(text)}</td>`).join("")}</tr>`).join("")}</tbody></table>

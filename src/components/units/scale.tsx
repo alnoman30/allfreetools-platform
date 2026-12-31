@@ -171,7 +171,7 @@ export function Scale({
         {place !== undefined && (
           <div className="absolute inset-y-0" style={{ left: `${place * 100}%` }}>
             <span className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-brand" />
-            <span className="absolute top-1/2 grid size-8 -translate-1/2 place-items-center rounded-full border-2 border-card bg-brand text-primary-foreground shadow-[0_1px_4px_rgb(0_43_42/0.35)]">
+            <span className="absolute top-1/2 grid size-8 -translate-1/2 place-items-center rounded-full border-2 border-card bg-brand text-primary-foreground shadow-[0_1px_4px_rgb(16_24_40/0.35)]">
               <MoveHorizontal className="size-4" strokeWidth={2} />
             </span>
           </div>

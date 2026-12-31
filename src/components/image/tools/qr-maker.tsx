@@ -51,7 +51,7 @@ const forms: Record<ContentKind, readonly FieldInfo[]> = {
 };
 
 const inks = [
-  { value: "#0a2e2d", name: "Ink" },
+  { value: "#16181d", name: "Ink" },
   { value: "#000000", name: "Black" },
   { value: "#004b49", name: "Petrol" },
   { value: "#1d57b0", name: "Blue" },
@@ -69,7 +69,7 @@ const papers = [
 
 const example = "https://example.com";
 
-export function QrMaker({ aside }: { aside: React.ReactNode }) {
+export function QrMaker() {
   const [kind, setKind] = useState<ContentKind>("link");
   const [fields, setFields] = useState<Fields>({});
   const [dots, setDots] = useState<QrLook["dots"]>("square");
@@ -196,7 +196,7 @@ export function QrMaker({ aside }: { aside: React.ReactNode }) {
         </div>
       </div>
 
-      <div className="lg:sticky lg:top-6">
+      <div className="lg:sticky lg:top-[calc(var(--header)+1rem)]">
         <div className="rounded-panel border border-input bg-card p-5">
           <div className={cn("grid aspect-square place-items-center overflow-hidden rounded-control border", background === "transparent" ? "checkers" : "bg-background")}>
             {code?.svg ? (
@@ -256,7 +256,6 @@ export function QrMaker({ aside }: { aside: React.ReactNode }) {
           </div>
           <p className="mt-3 text-sm text-tertiary">Choose SVG for print: it stays sharp at any size.</p>
         </div>
-        <div className="mt-5">{aside}</div>
       </div>
     </div>
   );

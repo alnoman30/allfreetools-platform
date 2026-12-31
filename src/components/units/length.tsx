@@ -180,7 +180,7 @@ function rulerFor(mm: number | undefined, metric: Metric): ScaleRange {
 }
 
 /** Millimeters or centimeters and inches, both ways. The box that was typed in leads, the other one follows. */
-function LengthConverter({ aside, metric }: { aside: React.ReactNode; metric: Metric }) {
+function LengthConverter({ metric }: { metric: Metric }) {
   const page = pages[metric];
   const START: LengthEntry = { box: metric, text: "" };
   const shared = lengthFromHash(useHash(), metric);
@@ -297,7 +297,6 @@ function LengthConverter({ aside, metric }: { aside: React.ReactNode; metric: Me
             <CopyLink thing="length" hash={hash} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
@@ -315,7 +314,6 @@ function LengthConverter({ aside, metric }: { aside: React.ReactNode; metric: Me
           sumUp={(lines) => `${lines.length.toLocaleString("en-US")} ${lines.length === 1 ? "line" : "lines"} converted.`}
         />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }
@@ -351,5 +349,5 @@ function WorkingOut({ mm, metric, from, decimals }: { mm?: number; metric: Metri
   );
 }
 
-export const MmToInches = ({ aside }: { aside: React.ReactNode }) => <LengthConverter aside={aside} metric="mm" />;
-export const CmToInches = ({ aside }: { aside: React.ReactNode }) => <LengthConverter aside={aside} metric="cm" />;
+export const MmToInches = () => <LengthConverter metric="mm" />;
+export const CmToInches = () => <LengthConverter metric="cm" />;

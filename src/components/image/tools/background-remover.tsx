@@ -35,7 +35,7 @@ const preparation: Preparation = {
     ),
 };
 
-export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
+export function BackgroundRemover() {
   const [paper, setPaper] = useState("transparent");
   const [format, setFormat] = useState<OutputFormat>("png");
   const [trim, setTrim] = useState(false);
@@ -74,8 +74,6 @@ export function BackgroundRemover({ aside }: { aside: React.ReactNode }) {
     return (
       <Start
         intake={intake}
-        aside={aside}
-        title="Drop your photos here"
         button="Choose photos"
         hint="People, animals, products and cars work well. The first time, this tool downloads about 50 MB."
       />

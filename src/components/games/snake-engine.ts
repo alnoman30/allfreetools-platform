@@ -393,7 +393,7 @@ export class SnakeEngine {
         pen.ellipse(unit * 0.16, y, unit * 0.15, unit * (shut ? 0.03 : 0.15), 0, 0, 7);
         pen.fill();
         if (over) {
-          pen.strokeStyle = "#0a2e2d";
+          pen.strokeStyle = "#16181d";
           pen.lineWidth = unit * 0.055;
           const size = unit * 0.075;
           pen.beginPath();
@@ -403,7 +403,7 @@ export class SnakeEngine {
           pen.lineTo(unit * 0.16 - size, y + size);
           pen.stroke();
         } else if (!shut) {
-          pen.fillStyle = "#0a2e2d";
+          pen.fillStyle = "#16181d";
           dot(pen, unit * 0.215, y, unit * 0.075);
         }
       }

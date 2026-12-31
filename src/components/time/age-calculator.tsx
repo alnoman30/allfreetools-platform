@@ -25,7 +25,7 @@ const milestones = [
 ];
 
 /** Exact age, the next birthday, and the difference between two people. */
-export function AgeCalculator({ aside }: { aside: React.ReactNode }) {
+export function AgeCalculator() {
   const today = useToday();
   const [birthText, setBirth] = useState<TypedDate>(noDate);
   /** Stays empty while the age is for today, so the date moves on by itself. */
@@ -70,14 +70,12 @@ export function AgeCalculator({ aside }: { aside: React.ReactNode }) {
 
       <div className="lg:row-span-2">
         <Details known={known} isToday={isToday} />
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
         <Difference />
         {today && <Years year={today.year} chosen={birth?.year} onPick={(year) => setBirth({ ...birthText, year: String(year) })} />}
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

@@ -36,7 +36,7 @@ const places = ["Top left", "Top", "Top right", "Left", "Middle", "Right", "Bott
 
 const nameOf = (item: PictureItem) => resultName(item, "-watermarked");
 
-export function Watermarker({ aside }: { aside: React.ReactNode }) {
+export function Watermarker() {
   const [kind, setKind] = useState<Mark["kind"]>("text");
   const [text, setText] = useState("© Your name");
   const [font, setFont] = useState(0);
@@ -79,7 +79,7 @@ export function Watermarker({ aside }: { aside: React.ReactNode }) {
   const intake = useIntake({ onFiles: add });
 
   if (!current) {
-    return <Start intake={intake} aside={aside} title="Drop your pictures here" button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. One mark for all of them." />;
+    return <Start intake={intake} button="Choose pictures" hint="JPG, PNG, WebP, HEIC and AVIF. One mark for all of them." />;
   }
 
   return (

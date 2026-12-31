@@ -1,13 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { FileUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DropZone } from "@/components/workspace/drop-zone";
 import { FileRow } from "@/components/workspace/file-row";
 import { NotConnectedNote } from "@/components/workspace/not-connected-note";
 import type { Tool } from "@/data/types";
-import { acceptAttribute, acceptedFormats, withArticle } from "@/lib/format";
+import { acceptAttribute, acceptedFormats } from "@/lib/format";
 import { acceptsExtension, fileExtension } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +22,8 @@ export function FileWorkspace({ tool }: { tool: Tool }) {
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const live = tool.status === "live";
-  const what = tool.multiple ? "your files" : withArticle(tool.input.label);
+  const formats = tool.accepts.includes("*") ? [] : [...new Set(tool.accepts.map((ext) => (ext === "jpeg" ? "JPG" : ext.toUpperCase())))];
+  const kind = formats.length === 1 ? `${formats[0]} ` : "";
 
   function addFiles(list: FileList | null) {
     if (!list?.length) return;
@@ -56,10 +57,6 @@ export function FileWorkspace({ tool }: { tool: Tool }) {
           setDragging(false);
           addFiles(event.dataTransfer.files);
         }}
-        className={cn(
-          "rounded-panel border-2 border-dashed border-brand-line/60 bg-brand-tint transition-colors duration-120",
-          dragging && "border-solid border-brand-line bg-brand-soft",
-        )}
       >
         <input
           ref={input}
@@ -75,16 +72,16 @@ export function FileWorkspace({ tool }: { tool: Tool }) {
           }}
         />
         {files.length === 0 ? (
-          <div className="flex min-h-75 flex-col items-center justify-center px-6 py-8 text-center">
-            <FileUp aria-hidden className="size-9 text-brand-text" strokeWidth={1.5} />
-            <p className="mt-4 text-h3 font-semibold">{dragging ? `Drop to add ${tool.multiple ? "them" : `your ${withArticle(tool.input.label).replace(/^an? /, "")}`}` : `Drop ${what} here`}</p>
-            <Button type="button" className="mt-4" onClick={() => input.current?.click()}>
-              Browse files
-            </Button>
-            <p className="mt-4 text-sm text-muted-foreground">Accepts {acceptedFormats(tool)}.</p>
-          </div>
+          <DropZone
+            label={formats[0] ?? "FILE"}
+            drawing={tool.workspace === "image" ? "picture" : "lines"}
+            button={tool.multiple ? `Choose ${kind}files` : `Choose ${kind ? `a ${kind}` : "a "}file`}
+            hint={`Accepts ${acceptedFormats(tool)}.`}
+            dragging={dragging}
+            onBrowse={() => input.current?.click()}
+          />
         ) : (
-          <div className="flex min-h-75 flex-col p-5 md:p-6">
+          <div className={cn("flex min-h-75 flex-col rounded-panel border border-brand-line bg-brand-tint p-5 transition-colors duration-120 md:p-6", dragging && "bg-brand-soft")}>
             <ul className="rounded-control bg-background px-4 [&>li:last-child]:border-b-0">
               {files.map((file, index) => (
                 <FileRow

@@ -8,7 +8,7 @@ export const site = {
 } as const;
 
 /**
- * What the privacy note says about tools that run on our servers, such as "2 hours".
+ * What the questions on a tool page say about tools that run on our servers, such as "2 hours".
  * `null` means "not decided yet" and is shown as such. Only put a value here
  * once the server really enforces it.
  */
@@ -23,13 +23,6 @@ export const fileHandling: { deletedAfter: string | null; kept: string | null } 
  * service is connected, and then the form says that the newsletter is not open yet.
  */
 export const newsletterUrl = process.env.NEXT_PUBLIC_NEWSLETTER_URL || null;
-
-export const mainNav = [
-  { label: "Tools", href: "/tools/" },
-  { label: "Categories", href: "/#categories" },
-  { label: "Pricing", href: "/pricing/" },
-  { label: "About", href: "/about/" },
-] as const;
 
 export const companyNav = [
   { label: "Pricing", href: "/pricing/" },

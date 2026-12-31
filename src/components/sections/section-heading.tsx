@@ -1,27 +1,13 @@
 import { cn } from "@/lib/utils";
 
-export function SectionHeading({
-  id,
-  title,
-  description,
-  action,
-  className,
-}: {
-  id: string;
-  title: string;
-  description?: string;
-  action?: React.ReactNode;
-  className?: string;
-}) {
+/** The title of a homepage section, in the middle of the page. */
+export function SectionHeading({ id, title, description, className }: { id: string; title: string; description?: string; className?: string }) {
   return (
-    <div className={cn("mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-5 lg:mb-12", className)}>
-      <div>
-        <h2 id={id} className="section-title">
-          {title}
-        </h2>
-        {description && <p className="mt-2 max-w-150 text-muted-foreground md:mt-3 md:text-lead">{description}</p>}
-      </div>
-      {action}
+    <div className={cn("mx-auto mb-8 max-w-190 text-center lg:mb-11", className)}>
+      <h2 id={id} className="section-title">
+        {title}
+      </h2>
+      {description && <p className="mt-3 text-pretty text-muted-foreground md:text-lead">{description}</p>}
     </div>
   );
 }

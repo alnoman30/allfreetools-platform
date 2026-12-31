@@ -17,7 +17,6 @@ export function GamePage({
   stage,
   burst,
   side,
-  aside,
   children,
 }: {
   /** What people choose before they play. It stands above the game, next to the sound and the full screen. */
@@ -27,7 +26,6 @@ export function GamePage({
   stage: React.ReactNode;
   burst?: Burst;
   side?: React.ReactNode;
-  aside: React.ReactNode;
   children?: React.ReactNode;
 }) {
   const card = useRef<HTMLDivElement>(null);
@@ -54,7 +52,6 @@ export function GamePage({
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:gap-6">{children}</div>
         <div className="grid gap-5">
           {side && <div className="rounded-panel border border-input bg-card p-5">{side}</div>}
-          {aside}
         </div>
       </div>
     </div>
@@ -120,7 +117,7 @@ function Added({ added, className }: { added?: { id: number; amount: number }; c
 export function Verdict({ title, children, tone, delay = 0, className }: { title: string; children: React.ReactNode; tone: "won" | "lost" | "calm"; delay?: number; className?: string }) {
   return (
     <div className={cn("absolute inset-0 z-20 grid place-items-center rounded-[inherit] bg-card/60 p-4 text-center backdrop-blur-[2px]", className)} style={{ animation: `verdict 300ms ease-out ${delay}ms backwards` }}>
-      <div role="status" className="rise-in relative w-full max-w-80 rounded-panel bg-card px-5 pt-6 pb-5 shadow-[0_18px_44px_-12px_rgb(0_43_42/0.38),0_0_0_1px_rgb(0_43_42/0.06)]" style={{ animationDelay: `${delay + 60}ms` }}>
+      <div role="status" className="rise-in relative w-full max-w-80 rounded-panel bg-card px-5 pt-6 pb-5 shadow-[0_18px_44px_-12px_rgb(16_24_40/0.38),0_0_0_1px_rgb(16_24_40/0.06)]" style={{ animationDelay: `${delay + 60}ms` }}>
         {tone === "won" && (
           <span aria-hidden className="absolute inset-x-0 -top-1 mx-auto h-1.5 w-20 rounded-full bg-amber" />
         )}

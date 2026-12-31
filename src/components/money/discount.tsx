@@ -17,7 +17,7 @@ const TAX: Limit = { max: 30, hint: "Type 0 to 30, such as 8.25." };
 const percents = [10, 15, 20, 25, 30, 40, 50, 60, 70] as const;
 
 /** Sale price, percent off or the price before the sale. */
-export function DiscountCalculator({ aside }: { aside: React.ReactNode }) {
+export function DiscountCalculator() {
   const { form, set, reset, untouched, link } = useForm<Form>(blank, allowed);
   const price = check(form.price, MONEY);
   const sale = check(form.sale, MONEY_OR_ZERO);
@@ -147,7 +147,6 @@ export function DiscountCalculator({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="price" hash={result || off !== undefined || before !== undefined ? link : undefined} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid min-w-0 gap-5 lg:col-span-2 xl:gap-6">
@@ -159,7 +158,6 @@ export function DiscountCalculator({ aside }: { aside: React.ReactNode }) {
           rows={Array.from({ length: 18 }, (_, index) => (index + 1) * 5).map((value) => [`${value}%`, usd(salePrice({ price: table, percents: [value] }).sale)] as const)}
           columns="sm:columns-3"
         />
-        <div className="lg:hidden">{aside}</div>
       </div>
     </div>
   );

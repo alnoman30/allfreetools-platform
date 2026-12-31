@@ -17,7 +17,7 @@ export default function Page() {
         and get on with your day.
       </p>
       <p>
-        Every tool page has a label that says where the work happens, whether your file is uploaded and when it is deleted.
+        The tools that are open today do their work inside your browser, so your files and numbers are not sent to us.
       </p>
       <p>
         The site is still being built. The pages are here, and the tools are being connected one by one. <Link href="/tools/">See all tools</Link>

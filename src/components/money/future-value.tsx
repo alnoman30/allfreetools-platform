@@ -28,7 +28,7 @@ const examples = [
 ];
 
 /** What savings grow to, or what has to be saved to reach a goal. */
-export function FutureValue({ aside }: { aside: React.ReactNode }) {
+export function FutureValue() {
   const { form, set, reset, untouched, link } = useForm<Form>(blank, allowed);
   const planning = form.find === "deposit";
   const every = form.every as "month" | "year";
@@ -207,7 +207,6 @@ export function FutureValue({ aside }: { aside: React.ReactNode }) {
             </div>
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid min-w-0 gap-5 lg:col-span-2 xl:gap-6">
@@ -227,7 +226,6 @@ export function FutureValue({ aside }: { aside: React.ReactNode }) {
             </Panel>
           </>
         )}
-        <div className="lg:hidden">{aside}</div>
       </div>
     </div>
   );

@@ -32,7 +32,7 @@ const paces: readonly { value: Pace; label: string }[] = [
 const spending = ["needs", "wants", "savings"] as const;
 
 /** A budget that stays in the browser: income, needs, wants and savings. */
-export function BudgetCalculator({ aside }: { aside: React.ReactNode }) {
+export function BudgetCalculator() {
   const [saved, keep] = useSaved("allfreetools.budget");
   const budget = useMemo(() => readBudget(saved), [saved]);
   const { lines, per, rule } = budget;
@@ -163,7 +163,7 @@ export function BudgetCalculator({ aside }: { aside: React.ReactNode }) {
         </div>
       </div>
 
-      <div className="lg:sticky lg:top-5">
+      <div className="lg:sticky lg:top-[calc(var(--header)+1rem)]">
         <div className="rounded-panel border border-input bg-card p-5">
           <Segmented
             label="Show amounts for"
@@ -279,7 +279,6 @@ export function BudgetCalculator({ aside }: { aside: React.ReactNode }) {
             </Setting>
           </div>
         </div>
-        <div className="mt-5">{aside}</div>
       </div>
     </div>
   );

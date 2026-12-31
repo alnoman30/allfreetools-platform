@@ -3,13 +3,13 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { FileUp, Search, X } from "lucide-react";
 
-import { ToolRow } from "@/components/tools/tool-row";
+import { ToolCard } from "@/components/tools/tool-card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { NativeSelect } from "@/components/ui/native-select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { countOptions, emptyFilters, filterTools, firstLetter, hasFilters, LETTERS, serializeFilters, type ExplorerFilters } from "@/lib/explorer";
+import { countOptions, emptyFilters, filterTools, hasFilters, LETTERS, serializeFilters, type ExplorerFilters } from "@/lib/explorer";
 import { fileExtension } from "@/lib/search";
 import { filledCategories, plural, toolCount, toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
@@ -20,14 +20,17 @@ const plans = [
   { value: "pro", label: "Pro" },
 ] as const;
 
+/** How many cards phones show at a time. Wider screens show twice as many. */
+const FEW = 12;
+
 interface ToolExplorerProps {
   filters: ExplorerFilters;
   onFiltersChange: (filters: ExplorerFilters) => void;
-  /** The list has the page title on /tools/ and a section title on the homepage. */
-  heading: "h1" | "h2";
-}
+  /** Use "h2" when the list is only a part of a page. */
+  heading?: "h1" | "h2";
+  }
 
-export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: ToolExplorerProps) {
+export function ToolExplorer({ filters, onFiltersChange, heading: Heading = "h1" }: ToolExplorerProps) {
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -36,9 +39,9 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
   const results = useMemo(() => filterTools(filters), [filters]);
   const counts = useMemo(() => countOptions(filters), [filters]);
 
-  // A few rows at a time: 8 on phones, 12 elsewhere. New filters start from the top.
+  // A few rows at a time. New filters start from the top.
   const isPhone = useMediaQuery("(width < 48rem)");
-  const step = isPhone ? 8 : 12;
+  const step = isPhone ? FEW : 2 * FEW;
   const filterKey = serializeFilters(filters);
   const [paging, setPaging] = useState({ key: filterKey, pages: 1 });
   const pages = paging.key === filterKey ? paging.pages : 1;
@@ -46,7 +49,6 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
 
   const set = (change: Partial<ExplorerFilters>) => onFiltersChange({ ...filters, ...change });
   const filtered = hasFilters(filters);
-  const sortedByName = !filters.query.trim();
 
   function clear() {
     onFiltersChange(emptyFilters);
@@ -56,7 +58,7 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
 
   return (
     <>
-      <div className="mb-6 flex items-end justify-between gap-4 lg:mb-12">
+      <div className="mb-6 flex items-end justify-between gap-4 lg:mb-9">
         <Heading id={`${id}-title`} className="section-title">
           All tools
         </Heading>
@@ -220,25 +222,13 @@ export function ToolExplorer({ filters, onFiltersChange, heading: Heading }: Too
 
           {results.length > 0 ? (
             <>
-              <ul aria-labelledby={`${id}-title`} className="@container mt-4 border-t lg:mt-6">
-                {results.slice(0, shown).map((tool, index) => {
-                  const letter = firstLetter(tool);
-                  const first = index === 0 || firstLetter(results[index - 1]) !== letter;
-                  return (
-                    <li
-                      key={toolId(tool)}
-                      // The server sends 12 rows. Phones hide the last four until the script takes over.
-                      className={cn("flex", index >= 8 && pages === 1 && !isPhone && "max-md:hidden")}
-                    >
-                      {sortedByName && (
-                        <span aria-hidden className="w-6 shrink-0 pt-4 text-h4 font-semibold text-brand-text md:w-10 md:pt-4.5">
-                          {first && letter}
-                        </span>
-                      )}
-                      <ToolRow tool={tool} className="min-w-0 flex-1" />
-                    </li>
-                  );
-                })}
+              <ul aria-labelledby={`${id}-title`} className="gutter mt-5 grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 lg:mt-6 xl:grid-cols-3">
+                {results.slice(0, shown).map((tool, index) => (
+                  // The server sends 24 cards. Phones hide the second half until the script takes over.
+                  <li key={toolId(tool)} className={cn(index >= FEW && pages === 1 && !isPhone && "max-md:hidden")}>
+                    <ToolCard tool={tool} />
+                  </li>
+                ))}
               </ul>
               <div className="mt-6 flex flex-col items-center pt-4">
                 <p aria-live="polite" className="text-sm text-muted-foreground">

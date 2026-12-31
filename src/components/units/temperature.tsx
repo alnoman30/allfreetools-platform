@@ -206,7 +206,7 @@ function picture(celsius: number) {
 }
 
 /** Celsius and Fahrenheit, both ways. The box that was typed in leads, the other one follows. */
-function TemperatureConverter({ aside, from }: { aside: React.ReactNode; from: Degrees }) {
+function TemperatureConverter({ from }: { from: Degrees }) {
   const page = pages[from];
   const to = from === "c" ? "f" : "c";
   const START: TemperatureEntry = { box: from, text: "" };
@@ -303,7 +303,6 @@ function TemperatureConverter({ aside, from }: { aside: React.ReactNode; from: D
             <CopyLink thing="temperature" hash={hash} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
@@ -324,7 +323,6 @@ function TemperatureConverter({ aside, from }: { aside: React.ReactNode; from: D
           }}
         />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }
@@ -369,5 +367,5 @@ function WorkingOut({ celsius, from, decimals }: { celsius?: number; from: Degre
   );
 }
 
-export const CelsiusToFahrenheit = ({ aside }: { aside: React.ReactNode }) => <TemperatureConverter aside={aside} from="c" />;
-export const FahrenheitToCelsius = ({ aside }: { aside: React.ReactNode }) => <TemperatureConverter aside={aside} from="f" />;
+export const CelsiusToFahrenheit = () => <TemperatureConverter from="c" />;
+export const FahrenheitToCelsius = () => <TemperatureConverter from="f" />;

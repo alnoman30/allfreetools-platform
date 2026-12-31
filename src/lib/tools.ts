@@ -50,6 +50,11 @@ export function getCategory(slug: string) {
   return categoryBySlug.get(slug);
 }
 
+/** For the `tone` class: everything inside takes the color of this category. */
+export function toneOf(category: string) {
+  return { "--tone": getCategory(category)?.color } as React.CSSProperties;
+}
+
 export function getToolsInCategory(slug: string) {
   return toolsByName.filter((tool) => tool.category === slug);
 }

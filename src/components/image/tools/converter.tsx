@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { Download, LoaderCircle, Lock, Plus, X } from "lucide-react";
+import { Download, LoaderCircle, Plus, X } from "lucide-react";
 
 import { ConverterRow, LookField, SizeField, TextButton } from "@/components/image/converter-row";
 import { Problem, Start, useIntake } from "@/components/image/drop-area";
@@ -17,7 +17,6 @@ import { formatBytes } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 interface ConverterProps {
-  aside: React.ReactNode;
   /** The type in the tool's name, and the only one it takes. */
   from: "PNG" | "JPG" | "WebP" | "HEIC";
   to: "jpeg" | "png";
@@ -41,7 +40,7 @@ const choicesOf = (item: PictureItem) => ({ ...usual, ...item.choices });
  * PNG to JPG, JPG to PNG, WebP to PNG and HEIC to JPG are the same tool with other words.
  * All pictures stay in one list. Each has its own settings, and the row on top changes all.
  */
-export function Converter({ aside, from, to }: ConverterProps) {
+export function Converter({ from, to }: ConverterProps) {
   const [keepExif, setKeepExif] = useState(false);
   /** Last choices for all pictures. Pictures that are added later start with them. */
   const [common, setCommon] = useState<Choices>({});
@@ -98,8 +97,6 @@ export function Converter({ aside, from, to }: ConverterProps) {
     return (
       <Start
         intake={intake}
-        aside={aside}
-        title={`Drop your ${from} files here`}
         button={`Choose ${from} files`}
         hint={`They become ${target} right away. As many as you like.`}
       />
@@ -162,7 +159,7 @@ export function Converter({ aside, from, to }: ConverterProps) {
     <div>
       {/* Clipped instead of hidden, so the row with the buttons can stay in sight. */}
       <div className={cn("overflow-clip rounded-panel border border-input bg-card", intake.dragging && "border-brand-line outline-2 outline-brand-line")}>
-        <div className="z-10 border-b bg-card px-4 py-3.5 md:sticky md:top-0 md:px-7">
+        <div className="z-10 border-b bg-card px-4 py-3.5 md:sticky md:top-(--header) md:px-7">
           <div className={cn(column, "flex flex-wrap items-center gap-x-6 gap-y-3")}>
             <div className="max-md:flex max-md:w-full max-md:items-baseline max-md:justify-between max-md:gap-3">
               <p className="leading-5.5 font-semibold whitespace-nowrap">{alone ? "1 picture" : `${items.length} pictures`}</p>
@@ -211,10 +208,6 @@ export function Converter({ aside, from, to }: ConverterProps) {
       <Problem intake={intake} className="mt-3" />
 
       <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground max-md:mb-4">
-        <p className="flex items-center gap-2">
-          <Lock aria-hidden className="size-4 shrink-0 text-brand-text" strokeWidth={1.75} />
-          Your {alone ? "picture stays" : "pictures stay"} on this device.
-        </p>
         <div className="flex min-h-9 items-center gap-2.5 max-md:order-last max-md:w-full max-md:flex-row-reverse max-md:justify-between md:ml-auto">
           <Switch id={exifId} checked={keepExif} onCheckedChange={setKeepExif} />
           <label htmlFor={exifId} className="cursor-pointer">
@@ -260,7 +253,7 @@ export function Converter({ aside, from, to }: ConverterProps) {
   );
 }
 
-export const PngToJpg = ({ aside }: { aside: React.ReactNode }) => <Converter aside={aside} from="PNG" to="jpeg" />;
-export const JpgToPng = ({ aside }: { aside: React.ReactNode }) => <Converter aside={aside} from="JPG" to="png" />;
-export const WebpToPng = ({ aside }: { aside: React.ReactNode }) => <Converter aside={aside} from="WebP" to="png" />;
-export const HeicToJpg = ({ aside }: { aside: React.ReactNode }) => <Converter aside={aside} from="HEIC" to="jpeg" />;
+export const PngToJpg = () => <Converter from="PNG" to="jpeg" />;
+export const JpgToPng = () => <Converter from="JPG" to="png" />;
+export const WebpToPng = () => <Converter from="WebP" to="png" />;
+export const HeicToJpg = () => <Converter from="HEIC" to="jpeg" />;

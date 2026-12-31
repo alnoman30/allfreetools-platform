@@ -54,7 +54,7 @@ function readShift(line: string) {
 }
 
 /** Hours between two times, with a break and over several days. */
-export function HoursCalculator({ aside }: { aside: React.ReactNode }) {
+export function HoursCalculator() {
   const [style, setStyle] = useState<ClockStyle>("12");
   const shared = fromHash(useHash(), style);
   const [own, setOwn] = useState<State>();
@@ -170,7 +170,6 @@ export function HoursCalculator({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="result" hash={hash} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
@@ -200,7 +199,6 @@ export function HoursCalculator({ aside }: { aside: React.ReactNode }) {
           rows={Array.from({ length: 60 }, (_, index) => [`${index + 1} min`, ((index + 1) / 60).toFixed(2)] as const)}
         />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

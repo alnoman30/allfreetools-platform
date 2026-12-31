@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 
 /** A stopwatch that goes by the clock of the device, so it stays right in a hidden tab and after a reload. */
-export function Stopwatch({ aside }: { aside: React.ReactNode }) {
+export function Stopwatch() {
   const [saved, save] = useSaved("allfreetools.stopwatch");
   const watch = useMemo(() => readWatch(saved), [saved]);
   const [awake, setAwake] = useState(true);
@@ -51,10 +51,8 @@ export function Stopwatch({ aside }: { aside: React.ReactNode }) {
       <Face watch={watch} running={running} used={used} onToggle={toggle} onLap={mark} onReset={reset} />
       <div className="lg:row-span-2">
         <Details laps={laps} watch={watch} awake={awake} onAwake={setAwake} />
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
       <Laps laps={laps} />
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

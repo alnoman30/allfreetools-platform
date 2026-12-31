@@ -29,7 +29,7 @@ const pad = [
 const isRecord = (score: number, best: number) => score > best && (best > 0 || score >= 10);
 
 /** Steer, eat, and do not bite yourself. */
-export function SnakeGame({ aside }: { aside: React.ReactNode }) {
+export function SnakeGame() {
   const [engine] = useState(() => new SnakeEngine());
   const view = useSyncExternalStore(engine.subscribe, engine.get, SnakeEngine.first);
   const [bests, keepBest] = useBests("allfreetools.snake.best");
@@ -105,7 +105,7 @@ export function SnakeGame({ aside }: { aside: React.ReactNode }) {
 
   return (
     <GamePage
-      aside={aside}
+     
       burst={burst}
       sample={() => play("eat")}
       options={
@@ -148,7 +148,7 @@ export function SnakeGame({ aside }: { aside: React.ReactNode }) {
           <div ref={board} data-board className="relative mx-auto aspect-[15/17] max-h-[max(20rem,calc(100svh-9rem))] w-full touch-none overflow-hidden rounded-panel bg-[#e6f4e4] shadow-[0_0_0_5px_#a9d3a8] select-none group-data-full/game:aspect-auto group-data-full/game:h-[calc(100svh-7.5rem)] group-data-full/game:max-h-none sm:aspect-[21/13] lg:aspect-[27/13]">
             <canvas ref={canvas} role="img" aria-label={`A snake in a meadow. ${score} ${score === 1 ? "apple" : "apples"} eaten.`} className="absolute inset-0 size-full" />
             {phase === "ready" && (
-              <p className="rise-in absolute inset-x-4 bottom-[9%] mx-auto w-fit rounded-control bg-card px-4 py-2.5 text-center font-medium shadow-[0_6px_18px_-4px_rgb(0_43_42/0.28)]">
+              <p className="rise-in absolute inset-x-4 bottom-[9%] mx-auto w-fit rounded-control bg-card px-4 py-2.5 text-center font-medium shadow-[0_6px_18px_-4px_rgb(16_24_40/0.28)]">
                 <span className="pointer-coarse:hidden">Press an arrow key to start</span>
                 <span className="hidden pointer-coarse:inline">Swipe on the board to start</span>
               </p>
@@ -179,7 +179,7 @@ export function SnakeGame({ aside }: { aside: React.ReactNode }) {
           </div>
           <div className="mx-auto mt-5 hidden w-fit grid-cols-3 gap-2 pointer-coarse:grid">
             {pad.map(({ direction, name, Icon, place }) => (
-              <button key={direction} type="button" aria-label={name} onPointerDown={() => steer(direction)} onClick={(event) => !event.detail && steer(direction)} className={`grid h-14 w-18 touch-none place-items-center rounded-control border border-input bg-card text-brand-text shadow-[inset_0_-3px_0_rgb(0_43_42/0.07)] active:bg-brand-soft ${place}`}>
+              <button key={direction} type="button" aria-label={name} onPointerDown={() => steer(direction)} onClick={(event) => !event.detail && steer(direction)} className={`grid h-14 w-18 touch-none place-items-center rounded-control border border-input bg-card text-brand-text shadow-[inset_0_-3px_0_rgb(16_24_40/0.07)] active:bg-brand-soft ${place}`}>
                 <Icon className="size-7" />
               </button>
             ))}

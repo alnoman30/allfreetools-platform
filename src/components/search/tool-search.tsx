@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { CornerDownLeft, FileUp, Search } from "lucide-react";
 
 import { HERO_SEARCH_ID } from "@/components/search/search-provider";
+import { TypingHint } from "@/components/search/typing-hint";
 import { IconTile } from "@/components/tools/icon-tile";
 import { IOPair } from "@/components/tools/io-pair";
 import { PlanBadge } from "@/components/tools/plan-badge";
@@ -165,11 +166,11 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           "flex items-center bg-background",
           isDialog
             ? "h-15 shrink-0 gap-3 border-b pr-2 pl-5 md:h-17 md:pr-4"
-            : "h-17 gap-4 rounded-panel pr-3 pl-6 lg:h-19 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-0 has-[input:focus-visible]:outline-amber",
-          dragging && "outline-4 outline-amber",
+            : "h-16 gap-3.5 rounded-control border border-input pr-2 pl-5 transition-colors duration-120 hover:border-brand-line has-[input:focus]:border-brand-line",
+          dragging && "border-brand-line bg-brand-tint",
         )}
       >
-        <Search aria-hidden className="size-6 shrink-0 text-brand-text" strokeWidth={1.75} />
+        <Search aria-hidden className="size-6 shrink-0 text-foreground" strokeWidth={1.75} />
         <input
           ref={inputRef}
           id={isDialog ? undefined : HERO_SEARCH_ID}
@@ -198,9 +199,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           )}
         />
         {!isDialog && !query && !dragging && (
-          <span aria-hidden className="pointer-events-none absolute left-16 text-lead text-tertiary">
-            What do you need to do?
-          </span>
+          <TypingHint className="absolute inset-y-0 right-34 left-14.5 text-lead peer-focus:[&_.typing-caret]:hidden" />
         )}
         {isDialog ? (
           <Button type="button" variant="ghost" size="sm" onClick={onDone}>
@@ -208,8 +207,7 @@ export function ToolSearch({ variant, onDone, className }: { variant: "hero" | "
           </Button>
         ) : (
           <>
-            <KeyCap className="px-2">Ctrl K</KeyCap>
-            <Button type="submit" variant="amber" className="lg:h-13 lg:px-7">
+            <Button type="submit" variant="amber" className="h-12 px-6 font-semibold">
               Search
             </Button>
           </>

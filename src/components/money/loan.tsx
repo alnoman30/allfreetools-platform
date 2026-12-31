@@ -32,7 +32,7 @@ function termsAround(months: number) {
 const balanceAt = (rows: readonly Payment[], month: number, amount: number) => (month === 0 ? amount : (rows[month - 1]?.balance ?? 0));
 
 /** The monthly payment for a loan, or the loan for a monthly payment. */
-export function LoanCalculator({ aside }: { aside: React.ReactNode }) {
+export function LoanCalculator() {
   const { form, set, reset, untouched, link } = useForm<Form>(blank, allowed);
   const next = useNextMonth();
   const borrowing = form.find === "amount";
@@ -132,7 +132,6 @@ export function LoanCalculator({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="loan" hash={loan && link} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid min-w-0 gap-5 lg:col-span-2 xl:gap-6">
@@ -194,7 +193,6 @@ export function LoanCalculator({ aside }: { aside: React.ReactNode }) {
             </Panel>
           </div>
         )}
-        <div className="lg:hidden">{aside}</div>
       </div>
     </div>
   );

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <div className="shell pt-10 pb-(--layout-section) lg:pt-16">
+    <div className="shell pt-8 pb-(--layout-section) lg:pt-12">
       <Suspense fallback={<ToolsExplorerFallback />}>
         <ToolsExplorer />
       </Suspense>

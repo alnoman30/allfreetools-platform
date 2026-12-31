@@ -1,3 +1,4 @@
+import { fileHandling } from "@/config/site";
 import { getCategory, getRelatedTools } from "@/lib/tools";
 
 import { financeContent } from "./finance-content";
@@ -20,17 +21,17 @@ const content: Record<string, ToolContent> = {
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
   document: [
-    { title: "Choose your file", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
+    { title: "Choose your file", body: "Drop it on the panel or browse for it. The questions below say how it is handled." },
     { title: "Check the pages and options", body: "Leave the defaults, or change what you need." },
     { title: "Start and download", body: "The new file appears in the same place, ready to save." },
   ],
   image: [
-    { title: "Choose your image", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
+    { title: "Choose your image", body: "Drop it on the panel or browse for it. The questions below say how it is handled." },
     { title: "Set quality or size", body: "The preview updates as you change the settings." },
     { title: "Start and download", body: "The new image appears in the same place, ready to save." },
   ],
   media: [
-    { title: "Choose your file", body: "Drop it on the panel or browse for it. The note on this page says how it is handled." },
+    { title: "Choose your file", body: "Drop it on the panel or browse for it. The questions below say how it is handled." },
     { title: "Pick format and quality", body: "Leave the defaults, or change what you need." },
     { title: "Start and download", body: "Progress shows on the page while the work is done." },
   ],
@@ -56,6 +57,15 @@ const inSentence = (label: string) => (/^[A-Z][a-z]/.test(label) && !/^(Celsius|
 
 const list = (words: readonly string[], last = "and") => (words.length < 2 ? words.join("") : `${words.slice(0, -1).join(", ")} ${last} ${words.at(-1)}`);
 
+const { deletedAfter, kept } = fileHandling;
+const onServers = [
+  "On our servers, over an encrypted connection.",
+  deletedAfter ? `Your file is deleted after ${deletedAfter}.` : "Before this tool opens, we will say here when your file is deleted.",
+  kept && `We keep: ${kept}.`,
+]
+  .filter(Boolean)
+  .join(" ");
+
 /**
  * Questions that can be answered from the registry alone. They only say what is true
  * for the tool as it is now, so a planned tool says that it does not work yet.
@@ -78,7 +88,7 @@ function defaultFaqs(tool: Tool): NonNullable<ToolContent["faqs"]> {
   faqs.push(
     tool.runtime === "browser"
       ? { question: "Is anything uploaded?", answer: "No. This tool is made to run in your browser, so what you enter stays on your device." }
-      : { question: "Where does the work happen?", answer: "On our servers. The label on this page shows how your file is sent, when it is deleted and what is kept." },
+      : { question: "Where does the work happen?", answer: onServers },
     tool.plan === "free"
       ? { question: "Does it cost anything?", answer: "No. It is part of the free plan." }
       : { question: "Does it cost anything?", answer: "It is part of the Pro plan. The pricing page shows what else is in it." },
@@ -105,4 +115,14 @@ export function getToolContent(tool: Tool) {
     faqs: own.faqs ?? defaultFaqs(tool),
     about: own.about ?? defaultAbout(tool),
   };
+}
+
+/** Three short facts under the tool. Only for tools that work, and only what is true for all of them. */
+export function getToolPoints(tool: Tool): readonly string[] {
+  if (tool.status !== "live") return [];
+  return [
+    tool.plan === "free" ? "Free, and no account needed" : "Open to everyone for now, no account needed",
+    "Works in your browser, nothing to install",
+    tool.accepts.length && tool.multiple ? "Takes many files at once" : "Works on phones, tablets and computers",
+  ];
 }

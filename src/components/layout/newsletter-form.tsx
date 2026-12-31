@@ -51,12 +51,12 @@ export function NewsletterForm({ className }: { className?: string }) {
       <h2 id={`${id}-title`} className="text-h4 font-semibold">
         New tools, by email
       </h2>
-      <p className="mt-1 text-sm text-on-brand-muted">We write when a new tool is ready. Nothing else.</p>
+      <p className="mt-1 text-sm text-muted-foreground">We write when a new tool is ready. Nothing else.</p>
 
       {state === "sent" ? (
         // The form is gone, so the message takes over the focus and is read out.
         <p ref={(node) => node?.focus()} tabIndex={-1} className="mt-4 flex gap-3 outline-none">
-          <Mail aria-hidden className="mt-px size-5.5 shrink-0 text-amber" />
+          <Mail aria-hidden className="mt-px size-5.5 shrink-0 text-brand-text" />
           <span className="min-w-0 break-words">Almost done. We sent an email to {email.trim()}. Press the link in it to confirm.</span>
         </p>
       ) : (
@@ -80,14 +80,14 @@ export function NewsletterForm({ className }: { className?: string }) {
               if (state !== "sending") setState("idle");
             }}
             className={cn(
-              "h-12 w-full rounded-control border bg-brand-hover px-4 text-primary-foreground transition-colors duration-120 placeholder:text-on-brand-muted hover:border-on-brand-muted",
-              state === "invalid" ? "border-[#ffb4a8]" : "border-on-brand-muted/50",
+              "h-11 w-full min-w-0 rounded-control border bg-background px-3.5 transition-colors duration-120 placeholder:text-tertiary hover:border-brand-line",
+              state === "invalid" ? "border-error" : "border-input",
             )}
           />
-          <Button type="submit" variant="amber" aria-disabled={state === "sending" || undefined} className="mt-2 h-12 w-full">
+          <Button type="submit" variant="amber" aria-disabled={state === "sending" || undefined} className="mt-2 w-full">
             {state === "sending" ? "Sending…" : "Subscribe"}
           </Button>
-          <p id={`${id}-note`} role="alert" className={cn("text-sm", message && "mt-3", state === "closed" ? "text-primary-foreground" : "text-[#ffc9c0]")}>
+          <p id={`${id}-note`} role="alert" className={cn("text-sm", message && "mt-3", state === "closed" ? "text-muted-foreground" : "text-error")}>
             {message}
           </p>
         </form>

@@ -1,20 +1,19 @@
 import { existsSync } from "node:fs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Minus, Plus } from "lucide-react";
+import { ChevronDown, CircleCheck } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { FileLabel } from "@/components/tools/file-label";
-import { IOPair } from "@/components/tools/io-pair";
+import { HowTo } from "@/components/tools/how-to";
 import { IconTile } from "@/components/tools/icon-tile";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { RecordVisit } from "@/components/tools/record-visit";
 import { ToolGrid } from "@/components/tools/tool-grid";
 import { Explain } from "@/components/units/explain";
 import { Workspace } from "@/components/workspace/workspace";
-import { getToolContent } from "@/data/tool-content";
+import { getToolContent, getToolPoints } from "@/data/tool-content";
 import { tools } from "@/data/tools";
-import { categoryHref, getCategory, getRelatedTools, getTool, toolHref, toolIcon, toolId } from "@/lib/tools";
+import { categoryHref, getCategory, getRelatedTools, getTool, toneOf, toolHref, toolIcon, toolId } from "@/lib/tools";
 
 interface Props {
   params: Promise<{ category: string; tool: string }>;
@@ -52,70 +51,65 @@ export default async function ToolPage({ params }: Props) {
   const category = tool && getCategory(tool.category);
   if (!tool || !category) notFound();
   const content = getToolContent(tool);
+  const points = getToolPoints(tool);
   const related = getRelatedTools(tool);
 
   return (
-    <>
+    <div style={toneOf(category.slug)} className="tone">
       <RecordVisit id={toolId(tool)} />
-      <div className="bg-subtle">
-        <div className="shell pt-6 pb-(--layout-section) lg:pt-8">
-          <Breadcrumbs
-            items={[
-              { label: "All tools", href: "/tools/" },
-              { label: category.name, href: categoryHref(category.slug) },
-              { label: tool.name, href: toolHref(tool) },
-            ]}
-          />
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
-            <div className="flex max-w-220 items-start gap-4 md:items-center md:gap-6">
-              <IconTile src={toolIcon(tool)} size="lg" />
-              <div>
-                <h1 className="section-title">{tool.name}</h1>
-                <p className="mt-1.5 text-muted-foreground md:mt-2 md:text-lead">{content.lead}</p>
-              </div>
-            </div>
-            <p className="flex items-center gap-3 pb-0.5">
-              <IOPair input={tool.input} output={tool.output} />
-              <PlanBadge tool={tool} />
-            </p>
-          </div>
-          <div className="mt-8 lg:mt-10">
-            <Workspace tool={tool} aside={<FileLabel tool={tool} />} />
-          </div>
+      {/* Dialogs open outside of this element, so they read the color from here. */}
+      <style>{`:root{--page-tone:${category.color}}`}</style>
+      <div className="shell pt-4 pb-10 lg:pt-5 lg:pb-14">
+        <Breadcrumbs
+          items={[
+            { label: "All tools", href: "/tools/" },
+            { label: category.name, href: categoryHref(category.slug) },
+            { label: tool.name, href: toolHref(tool) },
+          ]}
+        />
+        <div className="mx-auto mt-7 max-w-200 text-center lg:mt-6">
+          <h1 className="section-title flex items-center justify-center gap-3.5">
+            <IconTile src={toolIcon(tool)} className="size-9 lg:size-11" />
+            <span>{tool.name}</span>
+            {(tool.status !== "live" || tool.plan === "pro") && <PlanBadge tool={tool} className="tracking-normal" />}
+          </h1>
+          <p className="mt-2.5 text-balance text-muted-foreground md:text-lead">{content.lead}</p>
         </div>
+        <div className="mt-7 lg:mt-8">
+          <Workspace tool={tool} />
+        </div>
+        {points.length > 0 && (
+          <ul className="mt-7 flex flex-wrap gap-x-10 gap-y-3 max-md:flex-col md:justify-center lg:mt-8">
+            {points.map((point) => (
+              <li key={point} className="flex items-center gap-3">
+                <CircleCheck aria-hidden className="size-6 shrink-0 fill-[#12a150] stroke-white" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {content.explain && <Explain explain={content.explain} />}
 
-      <Block title="How to use it">
-        <ol>
-          {content.steps.map((step, index) => (
-            <li key={step.title} className="flex gap-5 border-b py-5 first:pt-0 last:border-b-0 last:pb-0">
-              <span className="w-6 shrink-0 text-h3 font-semibold text-brand-text">{index + 1}</span>
-              <div>
-                <h3 className="text-h4 font-semibold">{step.title}</h3>
-                <p className="mt-1 text-muted-foreground">{step.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Block>
+      <HowTo tool={tool} steps={content.steps} />
 
       <Block title="Questions">
-        {content.faqs.map((faq, index) => (
-          <details key={faq.question} open={index === 0} className="group border-b lg:first:-mt-5">
-            <summary className="flex list-none items-center justify-between gap-4 rounded-chip py-5 text-h4 font-semibold hover:text-brand-text [&::-webkit-details-marker]:hidden">
-              {faq.question}
-              <Plus aria-hidden className="size-5 shrink-0 text-brand-text group-open:hidden" strokeWidth={1.75} />
-              <Minus aria-hidden className="hidden size-5 shrink-0 text-brand-text group-open:block" strokeWidth={1.75} />
-            </summary>
-            <p className="-mt-2 max-w-170 pb-5 text-muted-foreground">{faq.answer}</p>
-          </details>
-        ))}
+        <div className="border-t">
+          {content.faqs.map((faq, index) => (
+            <details key={faq.question} open={index === 0} className="group border-b">
+              <summary className="flex list-none items-center justify-between gap-4 rounded-chip py-5 text-h4 leading-6 font-bold hover:text-brand-text [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <ChevronDown aria-hidden className="size-5 shrink-0 transition-[rotate] duration-200 group-open:rotate-180" />
+              </summary>
+              <p className="-mt-1.5 pr-9 pb-5 text-pretty text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </Block>
 
       <Block title="About this tool">
-        <div className="max-w-180 space-y-4 text-muted-foreground">
+        <div className="space-y-4 text-pretty text-muted-foreground md:text-lead">
           {content.about.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -123,25 +117,25 @@ export default async function ToolPage({ params }: Props) {
       </Block>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="bg-subtle py-14 lg:py-18">
+        <section aria-labelledby="related-title" className="section-y border-t">
           <div className="shell">
-            <h2 id="related-title" className="mb-6 text-h2 font-semibold lg:mb-8">
+            <h2 id="related-title" className="section-title mb-7 text-center lg:mb-10">
               Related tools
             </h2>
-            <ToolGrid tools={related} columns={4} />
+            <ToolGrid tools={related} />
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="border-t py-14 lg:py-18">
-      <div className="shell flex flex-col gap-6 lg:flex-row lg:gap-16">
-        <h2 className="text-h2 font-semibold lg:w-65 lg:shrink-0 xl:w-95">{title}</h2>
-        <div className="min-w-0 flex-1">{children}</div>
+    <section className="shell pb-(--layout-section)">
+      <div className="mx-auto max-w-200">
+        <h2 className="section-title mb-6 text-center lg:mb-8">{title}</h2>
+        {children}
       </div>
     </section>
   );

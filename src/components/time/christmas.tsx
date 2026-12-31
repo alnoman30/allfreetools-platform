@@ -36,7 +36,7 @@ function next({ month, day }: { month: number; day: number }, today: Day): Day {
 }
 
 /** A live countdown to Christmas Eve, Christmas Day or January 7, with everything that comes before. */
-export function Christmas({ aside }: { aside: React.ReactNode }) {
+export function Christmas() {
   const hash = useHash();
   const shared = (Object.keys(goals) as Goal[]).find((key) => goals[key].hash === hash);
   const [own, setGoal] = useState<Goal>();
@@ -53,13 +53,11 @@ export function Christmas({ aside }: { aside: React.ReactNode }) {
       </div>
       <div className="lg:row-span-2">
         <Until goal={goal} today={today} target={target} />
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
       <div className="grid gap-5 xl:gap-6">
         <KeyDates today={today} />
         <Months today={today} />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

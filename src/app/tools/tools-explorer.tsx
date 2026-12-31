@@ -33,10 +33,10 @@ export function ToolsExplorer() {
     return () => clearTimeout(timer);
   }, [next, written, params, seen]);
 
-  return <ToolExplorer heading="h1" filters={filters} onFiltersChange={setFilters} />;
+  return <ToolExplorer filters={filters} onFiltersChange={setFilters} />;
 }
 
 /** What the server sends: the full list without filters. */
 export function ToolsExplorerFallback() {
-  return <ToolExplorer heading="h1" filters={emptyFilters} onFiltersChange={() => {}} />;
+  return <ToolExplorer filters={emptyFilters} onFiltersChange={() => {}} />;
 }

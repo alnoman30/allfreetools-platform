@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 
+import { SectionHeading } from "@/components/sections/section-heading";
 import { IconTile } from "@/components/tools/icon-tile";
 import { ToolLink } from "@/components/tools/tool-link";
 import { Button } from "@/components/ui/button";
@@ -11,18 +12,14 @@ import { cn } from "@/lib/utils";
 
 export function FreeOrPro() {
   return (
-    <section aria-labelledby="plans-title" className="section-y overflow-x-clip bg-subtle">
+    <section aria-labelledby="plans-title" className="section-y overflow-x-clip border-t">
       <div className="shell">
-        <div className="lg:flex lg:items-end lg:justify-between lg:gap-16">
-          <h2 id="plans-title" className="section-title">
-            Start with Free. <br />
-            Grow into Pro.
-          </h2>
-          <p className="mt-3 max-w-150 text-muted-foreground lg:max-w-105 lg:pb-1">
-            Free covers quick, everyday jobs. Pro fits onto it when files get bigger, or when you have a stack of them to get through.
-          </p>
-        </div>
-        <PlanPair className="mt-8 lg:mt-12" proHref="/pricing/" joins />
+        <SectionHeading
+          id="plans-title"
+          title="Start with Free. Grow into Pro."
+          description="Free covers quick, everyday jobs. Pro fits onto it when files get bigger, or when you have a stack of them to get through."
+        />
+        <PlanPair proHref="/pricing/" joins />
       </div>
     </section>
   );
@@ -44,7 +41,7 @@ export function PlanPair({ className, proHref, heading = "h3", joins }: { classN
         price="$0"
         shown={6}
         action={
-          <Button asChild className="h-12 w-full sm:w-auto">
+          <Button asChild variant="amber" className="h-12 w-full sm:w-auto">
             <Link href="/tools/?plan=free">
               Browse the free tools
               <ArrowRight />

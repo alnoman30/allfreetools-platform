@@ -64,7 +64,7 @@ export function RecentlyUsed() {
                 <li key={toolHref(tool)}>
                   <ToolLink
                     tool={tool}
-                    className="lift-soft group flex h-19 items-center gap-4 rounded-panel border bg-background px-4"
+                    className="lift group flex h-19 items-center gap-4 rounded-panel border bg-background px-4"
                   >
                     <IconTile src={toolIcon(tool)} size="sm" />
                     <span className="min-w-0 flex-1">

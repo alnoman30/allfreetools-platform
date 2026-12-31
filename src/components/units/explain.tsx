@@ -8,17 +8,17 @@ const glue = (text: string) => text.replace(/(\d) (?=(?:°|mm|cm|in|kg|lb|oz|ft)
 export function Explain({ explain }: { explain: Explainer }) {
   const { title, lead, formulas, second = "The other way round", examples, method, units } = explain;
   return (
-    <section aria-labelledby="explain-title" className="border-t py-14 lg:py-18">
+    <section aria-labelledby="explain-title" className="border-t py-(--layout-section)">
       <div className="shell">
-        <h2 id="explain-title" className="text-h2 font-semibold">
+        <h2 id="explain-title" className="section-title text-center">
           {title}
         </h2>
-        <p className="mt-2 max-w-190 text-pretty text-muted-foreground md:text-lead">{glue(lead)}</p>
+        <p className="mx-auto mt-3 max-w-190 text-center text-pretty text-muted-foreground md:text-lead">{glue(lead)}</p>
 
-        <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] xl:gap-6">
+        <div className="mt-8 grid gap-5 lg:mt-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] xl:gap-6">
           <div className="flex flex-col rounded-panel bg-brand-tint">
             {formulas.map((formula, index) => (
-              <div key={formula.from} className={cn("flex flex-1 flex-col justify-center px-5 py-6 md:px-8", index > 0 && "border-t border-brand-line/20")}>
+              <div key={formula.by} className={cn("flex flex-1 flex-col justify-center px-5 py-6 md:px-8", index > 0 && "border-t border-brand-line/20")}>
                 {index > 0 && <h3 className="mb-3 text-sm font-medium text-muted-foreground">{second}</h3>}
                 <p className={cn("flex flex-wrap items-center gap-x-3 gap-y-2.5 font-semibold tabular-nums", index ? "text-h4" : "text-h3 md:text-[1.75rem] md:leading-9")}>
                   <span className={cn("rounded-control bg-card", index ? "px-3 py-1.5" : "px-4 py-2.5")}>{formula.from}</span>
@@ -81,7 +81,7 @@ export function Explain({ explain }: { explain: Explainer }) {
                 <p className="mt-3 text-pretty text-muted-foreground">{unit.body}</p>
                 <dl className="mt-3 mb-4 tabular-nums">
                   {unit.facts.map(([name, value]) => (
-                    <div key={name} className="flex min-h-11 items-center justify-between gap-4 border-b py-2">
+                    <div key={value} className="flex min-h-11 items-center justify-between gap-4 border-b py-2">
                       <dt>{name}</dt>
                       <dd className="text-right font-semibold">{value}</dd>
                     </div>

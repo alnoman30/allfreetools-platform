@@ -35,7 +35,7 @@ const YEAR: Limit = { min: 1950, max: 2100, whole: true, hint: "Type a year from
 const FIRST_ROWS = 10;
 
 /** Every payment of a loan, split into interest and principal. */
-export function AmortizationCalculator({ aside }: { aside: React.ReactNode }) {
+export function AmortizationCalculator() {
   const { form, set, reset, untouched, link } = useForm<Form>(blank, allowed);
   const next = useNextMonth();
   /** The years whose months are shown. */
@@ -197,7 +197,6 @@ export function AmortizationCalculator({ aside }: { aside: React.ReactNode }) {
             </div>
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid min-w-0 gap-5 lg:col-span-2 xl:gap-6">
@@ -277,7 +276,6 @@ export function AmortizationCalculator({ aside }: { aside: React.ReactNode }) {
             </Panel>
           </>
         )}
-        <div className="lg:hidden">{aside}</div>
       </div>
     </div>
   );

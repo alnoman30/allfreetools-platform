@@ -28,7 +28,7 @@ const shapes = [
 const nameOf = (item: PictureItem) => resultName(item, "-cropped");
 const whole: Rect = { x: 0, y: 0, width: 1, height: 1 };
 
-export function Cropper({ aside }: { aside: React.ReactNode }) {
+export function Cropper() {
   /** In parts of the turned picture, 0 to 1, so it does not depend on the screen. */
   const [box, setBox] = useState<Rect>(whole);
   const [turns, setTurns] = useState<number[]>([]);
@@ -60,7 +60,7 @@ export function Cropper({ aside }: { aside: React.ReactNode }) {
   if (current && source && size?.id !== current.id) setSize({ id: current.id, width: source.width, height: source.height });
 
   if (!current) {
-    return <Start intake={intake} aside={aside} title="Drop a picture here" button="Choose a picture" hint="JPG, PNG, WebP, HEIC and AVIF." />;
+    return <Start intake={intake} button="Choose a picture" hint="JPG, PNG, WebP, HEIC and AVIF." />;
   }
 
   const pixels = full ? toPixels(box, full) : undefined;
@@ -337,7 +337,7 @@ function CropStage({
               }
               onChange({ ...box, width: clamp(box.width + step[0] * by, 0.02, 1 - box.x), height: clamp(box.height + step[1] * by, 0.02, 1 - box.y) });
             }}
-            className="absolute cursor-move shadow-[0_0_0_9999px_rgb(0_43_42/0.62)] outline-2 outline-background"
+            className="absolute cursor-move shadow-[0_0_0_9999px_rgb(16_24_40/0.62)] outline-2 outline-background"
             style={inset}
           >
             <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-120", active ? "opacity-100" : "opacity-40")}>

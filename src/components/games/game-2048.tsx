@@ -27,11 +27,11 @@ const UNDOS = 20;
 
 /** Every number has its own color, from quiet to loud. The last one is the prize. */
 const looks: Record<number, [background: string, text: string]> = {
-  2: ["#ffffff", "#0a2e2d"],
-  4: ["#fff1cc", "#0a2e2d"],
-  8: ["#ffd985", "#0a2e2d"],
-  16: ["#ffc247", "#0a2e2d"],
-  32: ["#ff9f45", "#0a2e2d"],
+  2: ["#ffffff", "#16181d"],
+  4: ["#fff1cc", "#16181d"],
+  8: ["#ffd985", "#16181d"],
+  16: ["#ffc247", "#16181d"],
+  32: ["#ff9f45", "#16181d"],
   64: ["#cf4029", "#ffffff"],
   128: ["#cc2f67", "#ffffff"],
   256: ["#9a3fb0", "#ffffff"],
@@ -39,7 +39,7 @@ const looks: Record<number, [background: string, text: string]> = {
   1024: ["#2f68dd", "#ffffff"],
   2048: ["#005a57", "#ffd676"],
 };
-const lookOf = (value: number) => looks[value] ?? (["#0a2e2d", "#ffd676"] as const);
+const lookOf = (value: number) => looks[value] ?? (["#16181d", "#ffd676"] as const);
 const party = ["#ffc247", "#ff9f45", "#e5533a", "#cc2f67", "#9a3fb0", "#2f68dd", "#007a74"];
 /** The share of a tile that its number is high, by the number of digits. */
 const letters = [0, 0.46, 0.44, 0.36, 0.28, 0.23, 0.19, 0.17];
@@ -75,7 +75,7 @@ function firstGame(size: Size) {
 const never = () => () => undefined;
 
 /** Slide the tiles, join equal ones, and make 2048. */
-export function Game2048({ aside }: { aside: React.ReactNode }) {
+export function Game2048() {
   const [saved, save] = useSaved("allfreetools.2048");
   const kept = useMemo(() => read(saved), [saved]);
   const [bests, keepBest] = useBests("allfreetools.2048.best");
@@ -152,7 +152,7 @@ export function Game2048({ aside }: { aside: React.ReactNode }) {
 
   return (
     <GamePage
-      aside={aside}
+     
       burst={burst}
       sample={() => play("join")}
       options={
@@ -199,11 +199,11 @@ export function Game2048({ aside }: { aside: React.ReactNode }) {
             </>
           }
         >
-          <div ref={board} data-board className="@container relative aspect-square touch-none rounded-panel bg-[#c3dcd8] p-[2.6%] select-none">
+          <div ref={board} data-board className="@container relative aspect-square touch-none rounded-panel bg-[color-mix(in_oklab,var(--bg-brand)_26%,white)] p-[2.6%] select-none">
             <div role="img" aria-label={describe(table?.grid)} className="relative size-full [--gap:2.6cqw]">
               <div aria-hidden className="grid size-full gap-(--gap)" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
                 {Array.from({ length: Number(size) ** 2 }, (_, index) => (
-                  <span key={index} className="rounded-[1.6cqw] bg-white/45" />
+                  <span key={index} className="rounded-[1.6cqw] bg-white/50" />
                 ))}
               </div>
               {table && [...table.grid.gone.map((tile) => ({ tile, gone: true })), ...table.grid.tiles.map((tile) => ({ tile, gone: false }))].sort((a, b) => a.tile.id - b.tile.id).map(({ tile, gone }) => <Piece key={`${table.past.length ? "" : "first"}${tile.id}`} tile={tile} size={Number(size)} gone={gone} stuck={stuck} prize={won && tile.value >= goal} />)}
@@ -270,7 +270,7 @@ function Piece({ tile, size, gone, stuck, prize }: { tile: Tile; size: number; g
       {prize && <Rays />}
       <span
         className={cn(
-          "relative grid size-full place-items-center rounded-[1.6cqw] font-semibold tracking-[-0.03em] tabular-nums shadow-[inset_0_-0.7cqw_0_rgb(0_43_42/0.11),inset_0_0.35cqw_0_rgb(255_255_255/0.5),0_0.4cqw_0.9cqw_rgb(0_43_42/0.12)]",
+          "relative grid size-full place-items-center rounded-[1.6cqw] font-semibold tracking-[-0.03em] tabular-nums shadow-[inset_0_-0.7cqw_0_rgb(16_24_40/0.11),inset_0_0.35cqw_0_rgb(255_255_255/0.5),0_0.4cqw_0.9cqw_rgb(16_24_40/0.12)]",
           gone ? "vanish" : stuck ? "sag" : prize ? "hop" : tile.from === "merge" ? "pop-join" : tile.from === "new" ? "pop-in [animation-delay:90ms]" : tile.from === "start" && "pop-in",
         )}
         style={
@@ -322,10 +322,10 @@ function Tips() {
       <ol className="mt-4 grid gap-x-6 gap-y-6 sm:grid-cols-3">
         {tips.map((tip, index) => (
           <li key={tip.title} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-x-4 sm:block">
-            <div aria-hidden className="@container rounded-control bg-[#c3dcd8] p-1.5">
+            <div aria-hidden className="@container rounded-control bg-[color-mix(in_oklab,var(--bg-brand)_26%,white)] p-1.5">
               <div className="grid grid-cols-4 gap-1">
                 {tip.cells.map((value, at) => (
-                  <span key={at} className="grid aspect-square place-items-center rounded-[0.1875rem] bg-white/45 text-[max(0.625rem,8.5cqw)] font-semibold tabular-nums" style={value ? { background: lookOf(value)[0], color: lookOf(value)[1] } : undefined}>
+                  <span key={at} className="grid aspect-square place-items-center rounded-[0.1875rem] bg-white/50 text-[max(0.625rem,8.5cqw)] font-semibold tabular-nums" style={value ? { background: lookOf(value)[0], color: lookOf(value)[1] } : undefined}>
                     {value || ""}
                   </span>
                 ))}

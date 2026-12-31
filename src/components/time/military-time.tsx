@@ -37,7 +37,7 @@ function swapLine(line: string) {
 }
 
 /** Military and standard time, both ways. The box that was typed in leads, the other one follows. */
-export function MilitaryTime({ aside }: { aside: React.ReactNode }) {
+export function MilitaryTime() {
   const shared = fromHash(useHash());
   const [own, setOwn] = useState<State>();
   const [swapped, setSwapped] = useState(false);
@@ -139,7 +139,6 @@ export function MilitaryTime({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="time" hash={minutes === undefined ? undefined : `#${writeMilitary(minutes)}`} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <div className="grid gap-5 xl:gap-6">
@@ -158,7 +157,6 @@ export function MilitaryTime({ aside }: { aside: React.ReactNode }) {
           sumUp={(lines) => `${lines.length.toLocaleString("en-US")} ${lines.length === 1 ? "time" : "times"} converted.`}
         />
       </div>
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

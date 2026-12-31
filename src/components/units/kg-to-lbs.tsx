@@ -46,7 +46,7 @@ const lists: readonly WeightList[] = [
 ];
 
 /** Kilograms and pounds, both ways. The box that was typed in leads, the other one follows. */
-export function KgToLbs({ aside }: { aside: React.ReactNode }) {
+export function KgToLbs() {
   const shared = weightFromHash(useHash());
   const [own, setOwn] = useState<Entry>();
   const [decimals, setDecimals] = useState<Decimals>("auto");
@@ -119,11 +119,9 @@ export function KgToLbs({ aside }: { aside: React.ReactNode }) {
             <CopyLink thing="weight" hash={hash} />
           </Setting>
         </div>
-        <div className="mt-5 max-lg:hidden">{aside}</div>
       </div>
 
       <WeightTable unit="kg" lists={lists} chosen={kg} onPick={pick} />
-      <div className="lg:hidden">{aside}</div>
     </div>
   );
 }

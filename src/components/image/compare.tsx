@@ -128,7 +128,7 @@ export function Compare({ before, after, beforeLabel, afterLabel, width, height,
         {!both && after && <Label side="left">{afterLabel}</Label>}
         {both && scale > 0 && (
           <>
-            <div aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-background shadow-[0_0_0_1px_rgb(0_43_42/0.25)]" style={{ left: handle }} />
+            <div aria-hidden className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-background shadow-[0_0_0_1px_rgb(16_24_40/0.25)]" style={{ left: handle }} />
             <div
               role="slider"
               tabIndex={0}
@@ -143,7 +143,7 @@ export function Compare({ before, after, beforeLabel, afterLabel, width, height,
                 event.preventDefault();
                 setSplit(Math.min(1, Math.max(0, split + step)));
               }}
-              className="absolute top-1/2 grid size-11 -translate-1/2 cursor-ew-resize touch-none place-items-center rounded-full bg-background text-brand-text shadow-[0_2px_8px_rgb(0_43_42/0.3)]"
+              className="absolute top-1/2 grid size-11 -translate-1/2 cursor-ew-resize touch-none place-items-center rounded-full bg-background text-brand-text shadow-[0_2px_8px_rgb(16_24_40/0.3)]"
               style={{ left: handle }}
             >
               <MoveHorizontal aria-hidden className="size-5" strokeWidth={2} />
@@ -170,7 +170,7 @@ export function Compare({ before, after, beforeLabel, afterLabel, width, height,
             { value: "1", label: "100%" },
             { value: "2", label: "200%" },
           ]}
-          className="absolute right-3 bottom-3 w-44 shadow-[0_1px_6px_rgb(0_43_42/0.2)]"
+          className="absolute right-3 bottom-3 w-44 shadow-[0_1px_6px_rgb(16_24_40/0.2)]"
         />
       )}
     </div>
@@ -180,7 +180,7 @@ export function Compare({ before, after, beforeLabel, afterLabel, width, height,
 function ProgressCard({ text, share }: Progress) {
   return (
     <div className="absolute inset-0 grid place-items-center bg-background/45 p-6">
-      <div className="w-full max-w-76 rounded-panel bg-card px-5 pt-4 pb-5 shadow-[0_4px_24px_rgb(0_43_42/0.22)]">
+      <div className="w-full max-w-76 rounded-panel bg-card px-5 pt-4 pb-5 shadow-[0_4px_24px_rgb(16_24_40/0.22)]">
         <p role="status" className="flex items-baseline justify-between gap-3 font-medium">
           {text}
           {share !== undefined && <span className="text-sm text-muted-foreground tabular-nums">{Math.floor(share * 100)}%</span>}
