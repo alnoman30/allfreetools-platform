@@ -54,6 +54,7 @@ const apps: Record<string, React.ComponentType> = {
   "home-auto-diy/gravel-calculator": dynamic(() => import("@/components/home/gravel").then((m) => m.GravelCalculator)),
   "home-auto-diy/roofing-calculator": dynamic(() => import("@/components/home/roofing").then((m) => m.RoofingCalculator)),
   "home-auto-diy/board-foot-calculator": dynamic(() => import("@/components/home/board-foot").then((m) => m.BoardFoot)),
+  "network-web/keyboard-tester": dynamic(() => import("@/components/keyboard/keyboard-tester").then((m) => m.KeyboardTester)),
   "image/image-upscaler": dynamic(() => import("@/components/image/tools/upscaler").then((m) => m.Upscaler)),
   "image/background-remover": dynamic(() => import("@/components/image/tools/background-remover").then((m) => m.BackgroundRemover)),
   "image/watermark-image": dynamic(() => import("@/components/image/tools/watermarker").then((m) => m.Watermarker)),

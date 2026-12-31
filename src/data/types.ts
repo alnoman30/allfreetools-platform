@@ -85,4 +85,6 @@ export interface ToolContent {
   steps?: readonly { title: string; body: string }[];
   faqs?: readonly { question: string; answer: string }[];
   about?: readonly string[];
+  /** Takes the place of the last of the three facts under the tool. */
+  point?: string;
 }

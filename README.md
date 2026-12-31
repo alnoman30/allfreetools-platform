@@ -1,8 +1,8 @@
 # AllFreeTools
 
-৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ৯৭টা tool page।
+৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ১১০টা tool page।
 
-**৪৮টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator আর ৪টা Home & DIY।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৬২টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৪৯টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৬১টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -45,6 +45,7 @@ npm run dev
 | পাঁচটা game | `src/components/games/`, `src/lib/games/` |
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Square Footage, Gravel, Roofing, Board Foot | `src/components/home/`, হিসাব `src/lib/home/`, পাথরের ছবি `public/assets/gravel/` |
+| Keyboard Tester | `src/components/keyboard/`, key-এর জায়গা আর নিয়ম `src/lib/keyboard/` |
 | Yes or No Wheel, Random Number Wheel | `src/components/generators/`, চাকাটা `wheel.tsx`, হিসাব `src/lib/generators/wheel.ts` |
 | Icebreaker, Would You Rather, Random Object | `src/components/generators/`, প্রশ্ন আর জিনিসের তালিকা `src/data/icebreakers.ts`, `would-you-rather.ts`, `things.ts` |
 | Fantasy Name, Nickname | `src/components/generators/`, নাম বানানোর নিয়ম `src/lib/generators/fantasy.ts`, `nicknames.ts` |
@@ -121,11 +122,13 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **Generator-এ নতুন প্রশ্ন বা জিনিস যোগ করা:** `src/data/icebreakers.ts`, `src/data/would-you-rather.ts` বা `src/data/things.ts`-এ একটা লাইন যোগ করলেই হয়। জিনিসের ছবি আসে `lucide-react` থেকে। Page-এর লেখায় মোট সংখ্যা (১৫০, ১২০, ২২৩) বলা আছে, সেটা `src/data/generator-content.ts`-এ বদলাবেন।
 
 **পাথর, কাঠ আর shingle-এর মাপ:** এক cubic yard পাথরের ওজন `src/lib/home/gravel.ts`-এ, কাঠের ওজন আর রং `src/lib/home/lumber.ts`-এ, এক square-এ কত felt আর পেরেক লাগে সেটা `src/lib/home/roof.ts`-এ।
+
+**Keyboard Tester:** কোন keyboard-এ কোন key কোথায় থাকবে সেটা `src/lib/keyboard/layouts.ts`-এ, key-এর নাম `names.ts`-এ। কত দ্রুত দুবার এলে সেটা "type twice", আর কতক্ষণ চাপা থাকলে "stay down", সেই সীমা `test.ts`-এর শুরুতে (`TWICE_WITHIN`, `STUCK_AFTER`)। Key চাপার শব্দ `sounds.ts` অঙ্ক কষে বানায়, কোনো ফাইল নয়। কে কী চাপল সেটা কোথাও রাখা হয় না, শুধু বেছে নেওয়া keyboard-এর নামটা visitor-এর browser-এ থাকে।
 
 **কাজ করে এমন নতুন tool:** component বানিয়ে `src/components/workspace/workspace.tsx`-এর `apps`-এ যোগ করুন, আর `tools.ts`-এ `status: "live"` দিন।
 

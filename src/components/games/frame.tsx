@@ -33,7 +33,7 @@ export function GamePage({
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5 xl:gap-6">
       {/* The game is as wide as the page. --side is the height it may take, so all of it can be seen at once. */}
-      <div ref={card} data-full={full.on || undefined} className={cn(layout.card, "@container group/game relative overflow-hidden [--side:clamp(18rem,calc(100svh-13rem),37rem)] data-full:flex data-full:flex-col data-full:justify-center data-full:overflow-y-auto data-full:rounded-none data-full:border-0 data-full:[--side:calc(100svh-10.5rem)]")}>
+      <div ref={card} data-stage data-full={full.on || undefined} className={cn(layout.card, "@container group/game relative overflow-hidden [--side:clamp(18rem,calc(100svh-13rem),37rem)] data-full:flex data-full:flex-col data-full:justify-center data-full:overflow-y-auto data-full:rounded-none data-full:border-0 data-full:[--side:calc(100svh-10.5rem)]")}>
         <div className="mb-4 flex flex-wrap items-center gap-3">
           {options}
           <div className="-mr-2 ml-auto flex">

@@ -613,6 +613,37 @@
   }
 }
 
+/*
+ * The keyboard tester. Light runs away under the keys from the one that was pressed,
+ * and when all of them work, they jump one after the other.
+ */
+@utility key-light {
+  opacity: 0;
+  background: radial-gradient(circle, transparent 38%, var(--bg-accent) 56%, transparent 70%);
+  animation: key-light 620ms cubic-bezier(0.2, 0.7, 0.4, 1);
+}
+
+@keyframes key-light {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.12);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@utility key-hop {
+  animation: key-hop 420ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes key-hop {
+  40% {
+    transform: translateY(calc(var(--u) * -0.28));
+  }
+}
+
 /* A name that is written letter by letter. */
 @utility letter-in {
   animation: letter-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;

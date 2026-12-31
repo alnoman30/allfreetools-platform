@@ -137,7 +137,7 @@ export const tools: readonly Tool[] = [
     ["reaction-time-test", "Reaction Time Test", "See how fast you react, in milliseconds.", "n:Clicks", "n:Milliseconds", "", "reflex test, speed", { workspace: "play" }],
   ]),
   ...define("network-web", { workspace: "play", runtime: "browser" }, [
-    ["keyboard-tester", "Keyboard Tester", "Press every key and see which ones work.", "n:Key presses", "n:Working keys", "", "keyboard test, key test, ghosting, broken key"],
+    ["keyboard-tester", "Keyboard Tester", "Press every key and see which ones work.", "n:Key presses", "n:Working keys", "", "keyboard test, keyboard checker, key test, ghosting, anti-ghosting, n-key rollover, broken key, dead key, stuck key, double typing, chatter, key code, laptop keyboard, mac keyboard", { status: "live" }],
   ]),
   ...define("math", { workspace: "form", runtime: "browser" }, [
     ["percentage-calculator", "Percentage Calculator", "Work out percentages, rises and drops.", "n:Numbers", "n:Percent", "", "percent, increase, decrease, percent change"],

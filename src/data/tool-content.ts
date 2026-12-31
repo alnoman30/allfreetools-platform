@@ -6,6 +6,7 @@ import { gameContent } from "./game-content";
 import { generatorContent } from "./generator-content";
 import { homeContent } from "./home-content";
 import { imageContent } from "./image-content";
+import { networkContent } from "./network-content";
 import { timeContent } from "./time-content";
 import type { Tool, ToolContent, Workspace } from "./types";
 import { unitContent } from "./unit-content";
@@ -19,6 +20,7 @@ const content: Record<string, ToolContent> = {
   ...gameContent,
   ...financeContent,
   ...homeContent,
+  ...networkContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {
@@ -125,6 +127,6 @@ export function getToolPoints(tool: Tool): readonly string[] {
   return [
     tool.plan === "free" ? "Free, and no account needed" : "Open to everyone for now, no account needed",
     "Works in your browser, nothing to install",
-    tool.accepts.length && tool.multiple ? "Takes many files at once" : "Works on phones, tablets and computers",
+    content[`${tool.category}/${tool.slug}`]?.point ?? (tool.accepts.length && tool.multiple ? "Takes many files at once" : "Works on phones, tablets and computers"),
   ];
 }
