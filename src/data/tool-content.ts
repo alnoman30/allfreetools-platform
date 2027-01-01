@@ -9,6 +9,7 @@ import { healthContent } from "./health-content";
 import { homeContent } from "./home-content";
 import { imageContent } from "./image-content";
 import { networkContent } from "./network-content";
+import { socialContent } from "./social-content";
 import { textContent } from "./text-content";
 import { timeContent } from "./time-content";
 import type { Tool, ToolContent, Workspace } from "./types";
@@ -27,6 +28,7 @@ const content: Record<string, ToolContent> = {
   ...textContent,
   ...healthContent,
   ...educationContent,
+  ...socialContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

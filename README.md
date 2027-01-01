@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ১১০টা tool page।
 
-**৬৮টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৪২টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৭০টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education, ২টা Social Media আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৪০টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -48,6 +48,7 @@ npm run dev
 | Keyboard Tester | `src/components/keyboard/`, key-এর জায়গা আর নিয়ম `src/lib/keyboard/` |
 | Character Counter, Syllable Counter, Cursive, Bold, Morse, Binary, NATO, Invisible Character | `src/components/text/`, হিসাব `src/lib/text/`, ভূতের ছবি `public/assets/text/` |
 | TDEE, Macro, Water, One Rep Max, Sleep, Period, Ovulation, Reaction Time | `src/components/health/`, সূত্র আর সংখ্যা `src/lib/health/` |
+| Discord Timestamp Generator, Instagram Fonts | `src/components/social/`, হিসাব `src/lib/social/`, time zone `src/lib/time/zones.ts`, page-এর লেখা `src/data/social-content.ts` |
 | GPA Calculator, Multiplication Chart, Typing Test | `src/components/education/`, হিসাব `src/lib/education/`, type করার শব্দ আর বাক্য `src/data/typing.ts`, page-এর লেখা `src/data/education-content.ts` |
 | Yes or No Wheel, Random Number Wheel | `src/components/generators/`, চাকাটা `wheel.tsx`, হিসাব `src/lib/generators/wheel.ts` |
 | Icebreaker, Would You Rather, Random Object | `src/components/generators/`, প্রশ্ন আর জিনিসের তালিকা `src/data/icebreakers.ts`, `would-you-rather.ts`, `things.ts` |
@@ -148,6 +149,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 **Health & Fitness:** ক্যালরির সূত্র আর পানির হিসাব `src/lib/health/body.ts`-এ, one rep max `strength.ts`-এ, ঘুমের ঘণ্টা (CDC) `sleep.ts`-এ, মাসিকের দিন `cycle.ts`-এ, reaction-এর গড় `reaction.ts`-এ। ১২০০ (মেয়ে) আর ১৫০০ (ছেলে) ক্যালরির নিচে কোনো লক্ষ্য দেখানো হয় না, এই সীমা `lowest`-এ, এটা কমাবেন না। Period আর Ovulation-এর তারিখ কোথাও রাখা হয় না, link-এও যায় না। Water-এ শুধু আজ কত গ্লাস হলো সেটা visitor-এর browser-এ থাকে।
 
 **Education:** Grade-এর নম্বর আর Honors/AP-র বাড়তি নম্বর `src/lib/education/gpa.ts`-এ (College Board-এর scale)। Grade শুধু visitor-এর browser-এ থাকে (`allfreetools.gpa`)। Multiplication Chart-এর PDF কোনো library ছাড়া `table-pdf.ts` নিজে লেখে। Typing-এর গড় ৫২ (Aalto University, ১,৬৮,০০০ জন) `typing.ts`-এর `AVERAGE`-এ। Type করার সময় header আর আশেপাশের লেখা মিলিয়ে যায়: `html`-এ `data-quiet` বসে, আর যে অংশে `data-hush` আছে সেগুলো লুকায় (`globals.css`)।
+
+**Social Media:** Discord-এর ৯টা style আর code বানানো `src/lib/social/discord.ts`-এ। সব time zone আর ঘড়ি বদলানোর নিয়ম browser-এর নিজের তালিকা থেকে আসে, আলাদা library নেই। Visitor-এর শহরের তালিকা শুধু তার browser-এ থাকে (`allfreetools.places`)। Instagram-এর অক্ষরগুলো `src/lib/social/fonts.ts`-এ; নতুন look যোগ করতে `fonts` list-এ এক লাইন দিন। @নাম, #tag আর link সবসময় সাধারণ অক্ষরে থাকে, না হলে কাজ করে না।
 
 **Pro ব্যাজ:** মুকুটটা `public/assets/crown.svg`, রং আর লেখা `src/components/ui/badge.tsx` আর `src/components/tools/plan-badge.tsx`-এ।
 

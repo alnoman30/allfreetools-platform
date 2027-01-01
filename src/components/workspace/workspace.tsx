@@ -62,6 +62,8 @@ const apps: Record<string, React.ComponentType> = {
   "text/binary-translator": dynamic(() => import("@/components/text/binary-code").then((m) => m.BinaryCode)),
   "text/nato-phonetic-alphabet-converter": dynamic(() => import("@/components/text/nato-alphabet").then((m) => m.NatoAlphabet)),
   "text/invisible-character": dynamic(() => import("@/components/text/invisible-character").then((m) => m.InvisibleCharacter)),
+  "social-media/discord-timestamp-generator": dynamic(() => import("@/components/social/discord-timestamp").then((m) => m.DiscordTimestamp)),
+  "social-media/instagram-fonts": dynamic(() => import("@/components/social/instagram-fonts").then((m) => m.InstagramFonts)),
   "education/gpa-calculator": dynamic(() => import("@/components/education/gpa").then((m) => m.GpaCalculator)),
   "education/multiplication-chart": dynamic(() => import("@/components/education/multiplication").then((m) => m.MultiplicationChart)),
   "education/typing-test": dynamic(() => import("@/components/education/typing-test").then((m) => m.TypingTest)),

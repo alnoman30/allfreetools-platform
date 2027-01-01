@@ -193,8 +193,8 @@ export const tools: readonly Tool[] = [
     ["caesar-cipher", "Caesar Cipher", "Shift the letters of a message to encode or decode it.", "t:Message", "t:Secret text", "", "encode, decode, shift cipher, rot13, encrypt"],
   ]),
   ...define("social-media", { workspace: "form", runtime: "browser" }, [
-    ["discord-timestamp-generator", "Discord Timestamp Generator", "Make a time that every reader sees in their own time zone.", "n:Date, time", "t:Code", "", "discord timestamp, discord time"],
-    ["instagram-fonts", "Instagram Fonts", "Turn your bio or caption into styled letters you can paste.", "t:Text", "t:Styled text", "", "ig fonts, fancy text, bio font, font generator", { workspace: "text" }],
+    ["discord-timestamp-generator", "Discord Timestamp Generator", "Make a time that every reader sees in their own time zone.", "n:Date, time", "t:Code", "", "discord timestamp, discord time, unix timestamp, epoch, time zone, countdown, hammertime, t:R, event time", { status: "live" }],
+    ["instagram-fonts", "Instagram Fonts", "Turn your bio or caption into styled letters you can paste.", "t:Text", "t:Styled text", "", "ig fonts, fancy text, bio font, font generator, insta bio, caption, cool letters, aesthetic text, small caps, bubble letters", { workspace: "text", status: "live" }],
   ]),
   ...define("marketing", { workspace: "form", runtime: "browser" }, [
     ["cpm-calculator", "CPM Calculator", "Work out cost per thousand views, budget or impressions.", "n:Cost, views", "n:CPM", "", "cost per mille, impressions, ads, advertising"],
