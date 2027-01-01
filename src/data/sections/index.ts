@@ -1,0 +1,29 @@
+import type { PageSections } from "../types";
+import { educationSections } from "./education";
+import { financeSections } from "./finance";
+import { gameSections } from "./games";
+import { generatorSections } from "./generators";
+import { healthSections } from "./health";
+import { homeSections } from "./home";
+import { imageSections } from "./image";
+import { networkSections } from "./network";
+import { socialSections } from "./social";
+import { textSections } from "./text";
+import { timeSections } from "./time";
+import { unitSections } from "./units";
+
+/** What every finished tool says on its page, by "category/tool". */
+export const sections: Record<string, PageSections> = {
+  ...educationSections,
+  ...financeSections,
+  ...gameSections,
+  ...generatorSections,
+  ...healthSections,
+  ...homeSections,
+  ...imageSections,
+  ...networkSections,
+  ...socialSections,
+  ...textSections,
+  ...timeSections,
+  ...unitSections,
+};

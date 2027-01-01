@@ -6,7 +6,7 @@ export const educationContent: Record<string, ToolContent> = {
     title: "GPA Calculator for College and High School",
     lead: "Turn your grades and credits into a GPA, weighted or not, and find out what you need next.",
     explain: {
-      title: "How to work out a GPA",
+      title: "The GPA formula, with an example",
       lead: "Turn each grade into points and multiply them by the credits of the course. Then share the sum among all credits.",
       formulas: [
         { from: "Points", by: "× credits", to: "Grade points" },

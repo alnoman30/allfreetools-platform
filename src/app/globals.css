@@ -19,6 +19,7 @@
 
   /* Text */
   --text-primary: #16181d;
+  --charcoal: #2a2d34;
   --text-secondary: #454b57;
   --text-tertiary: #626977;
   --text-brand: #0f4bd1;
@@ -129,6 +130,7 @@
   /* shadcn/ui names */
   --color-background: var(--bg-page);
   --color-foreground: var(--text-primary);
+  --color-charcoal: var(--charcoal);
   --color-card: var(--bg-page);
   --color-card-foreground: var(--text-primary);
   --color-popover: var(--bg-page);

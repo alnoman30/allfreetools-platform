@@ -76,10 +76,11 @@ src/
     ui/                   shadcn/ui ধাঁচের button, dialog, switch...
     sections/             Homepage-এর একেকটা অংশ
     search/               Search bar, নিজে নিজে লেখা হওয়া উদাহরণ (`typing-hint.tsx`), panel আর Ctrl K dialog
-    tools/                Tool card, filter তালিকা, How to অংশ (`how-to.tsx`)
+    tools/                Tool card, filter তালিকা, tool page-এর নিচের section-গুলো (`page-sections.tsx`)
     workspace/            Tool page-এর কাজের জায়গা (file, text, form, play)
     image/                Image tool-এর interface
   data/                   Tool, category, plan আর লেখা
+    sections/             প্রতিটা চালু tool-এর page-এর section-গুলোর লেখা
   lib/                    Search, filter, recent tools
   lib/api/                Go API-এর জন্য type আর client
   lib/image/, lib/qr/     Image engine-এর সাথে যোগাযোগ
@@ -122,11 +123,17 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Input-এর focus border:** Click করলে শুধু category-র রঙের ১px border দেখায়। একা input, textarea বা select-এ এটা নিজে থেকেই হয় (`globals.css`)। Input-এর সাথে একই box-এ একক বা button থাকলে box-এ `field` class দিন।
 
-**"How to convert" section:** Unit converter-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
+**সূত্রের section ("The KG to LBS formula"):** Unit converter আর calculator-এর নিচে সূত্র, উদাহরণ, ধাপে ধাপে হিসাব আর দুই এককের পরিচয় দেখায়। লেখা `src/data/unit-explainers.ts`-এ, design `src/components/units/explain.tsx`-এ। নতুন converter-এ চাইলে `unit-explainers.ts`-এ একটা অংশ লিখে `unit-content.ts`-এ `explain` দিন। উদাহরণের সংখ্যা হাতে লেখা, তাই বসানোর আগে মিলিয়ে নিন।
 
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Writing & Text-এর জন্য `src/data/text-content.ts`, Health & Fitness-এর জন্য `src/data/health-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
+**Tool page-এর section-গুলো:** প্রতিটা চালু tool-এর নিচে একই ক্রমে থাকে: পরিচয় আর ছোট ছবি, ধাপের card, (থাকলে) সূত্র, Features, রোজকার কাজে ব্যবহার, প্রশ্ন, শেষের লেখা আর button, আরও tool আর blog-এর guide। লেখা `src/data/sections/`-এ, category ধরে একেকটা file, সব একসাথে হয় `index.ts`-এ। কোন ঘরে কী লিখতে হবে সেটা `src/data/types.ts`-এর `PageSections`-এ। Design `src/components/tools/page-sections.tsx`-এ।
+
+- লেখার ভেতরে অন্য tool-এর link দিতে `[Merge PDF](pdf/merge-pdf)` লিখুন। ভুল ঠিকানা দিলে build থেমে যায়।
+- `uses`-এর icon-এর নামগুলো `src/components/tools/use-icons.ts`-এ। ধাপের card-এর icon নিজে থেকেই আসে, ধাপের শিরোনামের শব্দ দেখে (`step-icon.ts`)।
+- কোনো tool `live` করলে তার লেখা না থাকলে production build থেমে গিয়ে নামটা বলে দেয়। `planned` tool-এ শুধু ধাপ, প্রশ্ন আর আরও tool দেখায়।
+
+**ধাপ, প্রশ্ন আর "About this tool"-এর লেখা:** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Writing & Text-এর জন্য `src/data/text-content.ts`, Health & Fitness-এর জন্য `src/data/health-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **Generator-এ নতুন প্রশ্ন বা জিনিস যোগ করা:** `src/data/icebreakers.ts`, `src/data/would-you-rather.ts` বা `src/data/things.ts`-এ একটা লাইন যোগ করলেই হয়। জিনিসের ছবি আসে `lucide-react` থেকে। Page-এর লেখায় মোট সংখ্যা (১৫০, ১২০, ২২৩) বলা আছে, সেটা `src/data/generator-content.ts`-এ বদলাবেন।
 

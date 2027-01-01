@@ -19,7 +19,7 @@ const decimal = {
 
 export const timeExplainers = {
   "age-calculator": {
-    title: "How to work out an age",
+    title: "Counting an age by hand",
     lead: "Count the birthdays that have passed. Then count the full months since the last one, and then the days that are left.",
     formulas: [
       { from: "Date today", by: "− date of birth", to: "Age" },
@@ -43,7 +43,7 @@ export const timeExplainers = {
     },
   },
   "hours-calculator": {
-    title: "How to count hours between two times",
+    title: "Counting hours by hand",
     lead: "Write both times on the 24-hour clock and subtract. Then take off the break.",
     formulas: [
       { from: "End − start", by: "− break", to: "Hours" },
@@ -68,7 +68,7 @@ export const timeExplainers = {
     units: [hoursMinutes, decimal],
   },
   "military-time-converter": {
-    title: "How to convert military time",
+    title: "The rule behind military time",
     lead: "From 1:00 AM to 12:59 PM the numbers are the same. From 1300 on, take off 12 hours and add PM.",
     formulas: [
       { from: "1300 to 2359", by: "− 1200", to: "PM time" },
@@ -107,7 +107,7 @@ export const timeExplainers = {
     ],
   },
   "time-calculator": {
-    title: "How to add and subtract time",
+    title: "Adding time by hand",
     lead: "Add hours to hours, minutes to minutes and seconds to seconds. Then move every full 60 up to the next unit.",
     formulas: [
       { from: "Seconds", by: "÷ 60", to: "Minutes" },
@@ -131,7 +131,7 @@ export const timeExplainers = {
     },
   },
   "time-card-calculator": {
-    title: "How to fill in a time card",
+    title: "The math behind a time card",
     lead: "Work out every day on its own, add up the week, and split off what is over 40 hours.",
     formulas: [
       { from: "End − start", by: "− unpaid break", to: "Hours of the day" },

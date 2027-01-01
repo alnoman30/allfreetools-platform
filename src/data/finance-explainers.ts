@@ -3,7 +3,7 @@ import type { Explainer } from "./types";
 /** How each amount is worked out, with real numbers. The pages show this below the tool. */
 export const financeExplainers = {
   "tip-calculator": {
-    title: "How to work out a tip",
+    title: "The tip formula, with examples",
     lead: "Multiply the bill by the percentage and divide by 100. Add the tip to the bill, and divide by the number of people.",
     formulas: [
       { from: "Bill", by: "× percent ÷ 100", to: "Tip" },
@@ -27,7 +27,7 @@ export const financeExplainers = {
     },
   },
   "discount-calculator": {
-    title: "How to work out a discount",
+    title: "The discount formula, with examples",
     lead: "Take the discount from 100. What is left is the share of the price that you pay.",
     formulas: [
       { from: "Price", by: "× (100 − percent) ÷ 100", to: "Sale price" },
@@ -147,7 +147,7 @@ export const financeExplainers = {
     },
   },
   "budget-calculator": {
-    title: "How to make a budget",
+    title: "The idea behind a good budget",
     lead: "Bring everything to the same period first, because paychecks and bills come at different times. Then take what goes out from what comes in.",
     formulas: [
       { from: "Income", by: "− needs − wants − savings", to: "Left over" },

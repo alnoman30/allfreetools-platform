@@ -59,7 +59,7 @@ const boiling = [
 
 export const explainers = {
   "mm-to-inches": {
-    title: "How to convert millimeters to inches",
+    title: "The MM to inches formula",
     lead: "Divide by 25.4. An inch is exactly 25.4 millimeters, so the answer is as exact as your number.",
     formulas: [
       { from: "Millimeters", by: "÷ 25.4", to: "Inches" },
@@ -84,7 +84,7 @@ export const explainers = {
     units: [millimeter, inch],
   },
   "cm-to-inches": {
-    title: "How to convert centimeters to inches",
+    title: "The CM to inches formula",
     lead: "Divide by 2.54. An inch is exactly 2.54 centimeters, so the answer is as exact as your number.",
     formulas: [
       { from: "Centimeters", by: "÷ 2.54", to: "Inches" },
@@ -109,7 +109,7 @@ export const explainers = {
     units: [centimeter, inch],
   },
   "celsius-to-fahrenheit": {
-    title: "How to convert Celsius to Fahrenheit",
+    title: "The Celsius to Fahrenheit formula",
     lead: "Multiply by 1.8, then add 32. Some books write 9/5 instead of 1.8, which is the same number.",
     formulas: [
       { from: "Celsius", by: "× 1.8 + 32", to: "Fahrenheit" },
@@ -134,7 +134,7 @@ export const explainers = {
     units: [celsius, fahrenheit],
   },
   "fahrenheit-to-celsius": {
-    title: "How to convert Fahrenheit to Celsius",
+    title: "The Fahrenheit to Celsius formula",
     lead: "Take off 32, then divide by 1.8. Some books multiply by 5/9 instead, which gives the same answer.",
     formulas: [
       { from: "Fahrenheit", by: "− 32, then ÷ 1.8", to: "Celsius" },
@@ -159,7 +159,7 @@ export const explainers = {
     units: [fahrenheit, celsius],
   },
   "kg-to-lbs": {
-    title: "How to convert kilograms to pounds",
+    title: "The KG to LBS formula",
     lead: "Divide by 0.45359237, the exact size of a pound. Multiplying by 2.20462 gives the same answer to five digits.",
     formulas: [
       { from: "Kilograms", by: "÷ 0.45359237", to: "Pounds" },
@@ -184,7 +184,7 @@ export const explainers = {
     units: [kilogram, pound],
   },
   "lbs-to-kg": {
-    title: "How to convert pounds to kilograms",
+    title: "The LBS to KG formula",
     lead: "Multiply by 0.45359237. A pound is exactly that many kilograms, so the answer is as exact as your number.",
     formulas: [
       { from: "Pounds", by: "× 0.45359237", to: "Kilograms" },

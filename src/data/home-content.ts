@@ -8,7 +8,7 @@ export const homeContent: Record<string, ToolContent> = {
     title: "Square Footage Calculator: Rooms, Walls and Yards",
     lead: "Type the sizes and see the area drawn to scale. Add up to eight areas, and leave out what you do not need.",
     explain: {
-      title: "How to work out square feet",
+      title: "The square footage formula",
       lead: "Multiply the length by the width, both in feet. For inches, divide by 12 first: 6 inches are 0.5 feet.",
       formulas: [
         { from: "Length", by: "× width", to: "Square feet" },
@@ -54,7 +54,7 @@ export const homeContent: Record<string, ToolContent> = {
     title: "Gravel Calculator: Cubic Yards, Tons and Bags",
     lead: "Pick the stone, type the size, and see how many cubic yards, tons or bags to order.",
     explain: {
-      title: "How to work out gravel",
+      title: "The gravel formula, by hand",
       lead: "Work in feet. Divide the depth in inches by 12, multiply all three sides, and divide by 27, because a cubic yard has 27 cubic feet.",
       formulas: [
         { from: "Length × width × depth", by: "÷ 27", to: "Cubic yards" },
@@ -100,7 +100,7 @@ export const homeContent: Record<string, ToolContent> = {
     title: "Roofing Calculator: Roof Area, Squares and Bundles",
     lead: "Type the size of the house, set the pitch, and see the shingles and everything else you need.",
     explain: {
-      title: "How to work out a roof from the ground",
+      title: "The roof area formula, from the ground",
       lead: "Measure the house and add the overhang on both sides. Then multiply by a number for the slope, because a sloping roof is larger than the ground below it.",
       formulas: [
         { from: "Length × width", by: "× slope factor", to: "Roof area" },
@@ -146,7 +146,7 @@ export const homeContent: Record<string, ToolContent> = {
     title: "Board Foot Calculator: Lumber Volume, Cost and Weight",
     lead: "List your boards and get the board feet, the price and the weight of the whole pile.",
     explain: {
-      title: "How to work out board feet",
+      title: "The board foot formula",
       lead: "A board foot is a piece of wood 1 foot long, 12 inches wide and 1 inch thick. Thickness and width go in inches, and the length in feet.",
       formulas: [
         { from: "Thickness × width × length", by: "÷ 12", to: "Board feet" },

@@ -10,7 +10,7 @@ export const healthContent: Record<string, ToolContent> = {
     title: "TDEE Calculator: Calories You Use in a Day",
     lead: "Find out how many calories your body uses, at rest and moving, and what to eat to stay, lose or gain.",
     explain: {
-      title: "How to work out your TDEE",
+      title: "The TDEE formula, by hand",
       lead: "First find what your body uses at rest. For men, add 5 at the end. For women, take off 161. Then multiply it by how much you move.",
       formulas: [
         { from: "10 × kg + 6.25 × cm − 5 × age", by: "+ 5 or − 161", to: "Calories at rest" },
@@ -99,7 +99,7 @@ export const healthContent: Record<string, ToolContent> = {
     title: "One Rep Max Calculator with Plates",
     lead: "Type a weight and how often you lifted it. See the most you could lift once, and the plates for it.",
     explain: {
-      title: "How to work out your one rep max",
+      title: "The one rep max formulas, by hand",
       lead: "Take a weight that you can lift a few times. With these two formulas you can do it by hand.",
       formulas: [
         { from: "Weight", by: "× (1 + reps ÷ 30)", to: "One rep max, Epley" },

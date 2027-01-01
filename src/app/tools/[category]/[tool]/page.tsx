@@ -4,14 +4,13 @@ import { notFound } from "next/navigation";
 import { CircleCheck } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { HowTo } from "@/components/tools/how-to";
 import { IconTile } from "@/components/tools/icon-tile";
+import { Closing, Features, Intro, More, Questions, Steps, Uses } from "@/components/tools/page-sections";
 import { PlanBadge } from "@/components/tools/plan-badge";
 import { RecordVisit } from "@/components/tools/record-visit";
-import { ToolGrid } from "@/components/tools/tool-grid";
 import { Explain } from "@/components/units/explain";
 import { Workspace } from "@/components/workspace/workspace";
-import { QuestionList } from "@/components/ui/question-list";
+import { sections } from "@/data/sections";
 import { getToolContent, getToolPoints } from "@/data/tool-content";
 import { tools } from "@/data/tools";
 import { categoryHref, getCategory, getRelatedTools, getTool, toneOf, toolHref, toolIcon, toolId } from "@/lib/tools";
@@ -26,6 +25,11 @@ export function generateStaticParams() {
   // A forgotten icon should stop the build, not show up as a broken picture.
   const missing = tools.map((tool) => `public${toolIcon(tool)}`).filter((file) => !existsSync(file));
   if (missing.length) throw new Error(`These tools have no icon yet: ${missing.join(", ")}`);
+  // So does a finished tool without its own text, or a text for a tool that is gone.
+  const silent = tools.filter((tool) => tool.status === "live" && !sections[toolId(tool)]).map(toolId);
+  if (silent.length && process.env.NODE_ENV === "production") throw new Error(`These tools have no text in src/data/sections yet: ${silent.join(", ")}`);
+  const lost = Object.keys(sections).filter((id) => !getTool(id));
+  if (lost.length) throw new Error(`There is no tool for these texts: ${lost.join(", ")}`);
   return tools.map((tool) => ({ category: tool.category, tool: tool.slug }));
 }
 
@@ -53,7 +57,7 @@ export default async function ToolPage({ params }: Props) {
   if (!tool || !category) notFound();
   const content = getToolContent(tool);
   const points = getToolPoints(tool);
-  const related = getRelatedTools(tool);
+  const own = sections[toolId(tool)];
 
   return (
     <div style={toneOf(category.slug)} className="tone">
@@ -78,7 +82,7 @@ export default async function ToolPage({ params }: Props) {
           </h1>
           <p className="mt-2.5 text-balance text-muted-foreground md:text-lead">{content.lead}</p>
         </div>
-        <div className="mt-7 lg:mt-8">
+        <div id="tool" className="mt-7 scroll-mt-24 lg:mt-8">
           <Workspace tool={tool} />
         </div>
         {points.length > 0 && (
@@ -93,43 +97,14 @@ export default async function ToolPage({ params }: Props) {
         )}
       </div>
 
+      {own && <Intro tool={tool}>{own.intro}</Intro>}
+      <Steps title={own?.how[0] ?? `How to use the ${tool.name}`} answer={own?.how[1]} steps={content.steps} />
       {content.explain && <Explain explain={content.explain} />}
-
-      <HowTo tool={tool} steps={content.steps} />
-
-      <Block title="Questions">
-        <QuestionList questions={content.faqs} firstOpen />
-      </Block>
-
-      <Block title="About this tool">
-        <div className="space-y-4 text-pretty text-muted-foreground md:text-lead">
-          {content.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </Block>
-
-      {related.length > 0 && (
-        <section aria-labelledby="related-title" className="section-y border-t">
-          <div className="shell">
-            <h2 id="related-title" className="section-title mb-7 text-center lg:mb-10">
-              Related tools
-            </h2>
-            <ToolGrid tools={related} />
-          </div>
-        </section>
-      )}
+      {own && <Features features={own.features} why={own.why} here={own.here} />}
+      {own && <Uses {...own.uses} />}
+      <Questions tool={tool} questions={content.faqs} notes={content.about} />
+      {own && <Closing {...own.close} />}
+      <More tool={tool} related={getRelatedTools(tool, 6)} />
     </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="shell pb-(--layout-section)">
-      <div className="mx-auto max-w-200">
-        <h2 className="section-title mb-6 text-center lg:mb-8">{title}</h2>
-        {children}
-      </div>
-    </section>
   );
 }

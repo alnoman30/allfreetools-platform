@@ -88,3 +88,26 @@ export interface ToolContent {
   /** Takes the place of the last of the three facts under the tool. */
   point?: string;
 }
+
+/** A name in bold and what it means. */
+export type Benefit = readonly [name: string, text: string];
+
+/**
+ * What every page of a finished tool has to say, next to its steps and questions. The build
+ * stops when a tool that works has none of it. `[Merge PDF](pdf/merge-pdf)` links to a tool.
+ */
+export interface PageSections {
+  /** The first paragraph: what it is for, and why here. */
+  intro: string;
+  /** The title over the steps, and the answer in one or two sentences. */
+  how: readonly [title: string, answer: string];
+  features: readonly [title: string, lead: string];
+  /** Why people do this at all. */
+  why: { title: string; points: readonly Benefit[] };
+  /** Why with this tool. */
+  here: { title: string; points: readonly Benefit[] };
+  uses: { title: string; lead: string; items: readonly (readonly [icon: UseIcon, title: string, text: string])[] };
+  close: { title: string; text: string; button: string };
+}
+
+export type UseIcon = keyof typeof import("@/components/tools/use-icons").useIcons;
