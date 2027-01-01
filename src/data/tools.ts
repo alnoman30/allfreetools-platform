@@ -158,9 +158,9 @@ export const tools: readonly Tool[] = [
     ["pythagorean-theorem-calculator", "Pythagorean Theorem Calculator", "Find the third side of a right triangle.", "n:Two sides", "n:Third side", "", "a2 b2 c2, hypotenuse, pythagoras"],
   ]),
   ...define("education", { workspace: "form", runtime: "browser" }, [
-    ["gpa-calculator", "GPA Calculator", "Turn grades and credits into a GPA.", "n:Grades", "n:GPA", "", "college, school, grade point average"],
-    ["typing-test", "Typing Test", "See how fast and how exactly you type.", "t:Typing", "n:Words a minute", "", "wpm, typing speed, words per minute, practice", { workspace: "play" }],
-    ["multiplication-chart", "Multiplication Chart", "See the times tables in one chart.", "n:Table size", "n:Chart", "", "times table, multiplication table, 12x12, printable"],
+    ["gpa-calculator", "GPA Calculator", "Turn grades and credits into a GPA.", "n:Grades", "n:GPA", "", "gpa, college, school, high school, grade point average, weighted gpa, unweighted, cumulative gpa, semester, credits, ap, honors, 4.0 scale, raise my gpa", { status: "live" }],
+    ["typing-test", "Typing Test", "See how fast and how exactly you type.", "t:Typing", "n:Words a minute", "", "wpm, typing speed, typing speed test, words per minute, typing practice, keyboard, accuracy, 1 minute typing test", { workspace: "play", status: "live" }],
+    ["multiplication-chart", "Multiplication Chart", "See the times tables in one chart.", "n:Table size", "n:Chart", "", "times table, times tables, multiplication table, 12x12, 1 to 12, 1 to 20, printable, pdf, blank chart, worksheet, practice", { status: "live" }],
   ]),
   ...define("image", { workspace: "image", runtime: "browser", status: "live" }, [
     ["image-compressor", "Image Compressor", "Cut image file size and keep it looking good.", "i:Image", "i:Smaller image", IMG, "compress, reduce, optimize, kb, shrink photo", { featured: 1, multiple: true }],

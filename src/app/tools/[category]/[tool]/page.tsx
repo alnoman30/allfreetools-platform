@@ -61,14 +61,16 @@ export default async function ToolPage({ params }: Props) {
       {/* Dialogs open outside of this element, so they read the color from here. */}
       <style>{`:root{--page-tone:${category.color}}`}</style>
       <div className="shell pt-4 pb-10 lg:pt-5 lg:pb-14">
-        <Breadcrumbs
-          items={[
-            { label: "All tools", href: "/tools/" },
-            { label: category.name, href: categoryHref(category.slug) },
-            { label: tool.name, href: toolHref(tool) },
-          ]}
-        />
-        <div className="mx-auto mt-7 max-w-200 text-center lg:mt-6">
+        <div data-hush>
+          <Breadcrumbs
+            items={[
+              { label: "All tools", href: "/tools/" },
+              { label: category.name, href: categoryHref(category.slug) },
+              { label: tool.name, href: toolHref(tool) },
+            ]}
+          />
+        </div>
+        <div data-hush className="mx-auto mt-7 max-w-200 text-center lg:mt-6">
           <h1 className="section-title flex items-center justify-center gap-3.5">
             <IconTile src={toolIcon(tool)} className="size-9 lg:size-11" />
             <span>{tool.name}</span>
@@ -80,7 +82,7 @@ export default async function ToolPage({ params }: Props) {
           <Workspace tool={tool} />
         </div>
         {points.length > 0 && (
-          <ul className="mt-7 flex flex-wrap gap-x-10 gap-y-3 max-md:flex-col md:justify-center lg:mt-8">
+          <ul data-hush className="mt-7 flex flex-wrap gap-x-10 gap-y-3 max-md:flex-col md:justify-center lg:mt-8">
             {points.map((point) => (
               <li key={point} className="flex items-center gap-3">
                 <CircleCheck aria-hidden className="size-6 shrink-0 fill-[#12a150] stroke-white" />
