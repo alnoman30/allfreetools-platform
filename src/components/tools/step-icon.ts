@@ -31,11 +31,13 @@ import {
   Upload,
   User,
   Wallet,
+  Wrench,
 } from "lucide-react";
 
 /** The first line that fits the title wins, so the special ones stand on top. */
 const icons: readonly (readonly [fits: RegExp, icon: LucideIcon])[] = [
   // Steps that would otherwise get the same icon as the one next to them.
+  [/^fix/i, Wrench],
   [/^compare/i, Scale],
   [/^try other/i, TrendingUp],
   [/with your income/i, Wallet],

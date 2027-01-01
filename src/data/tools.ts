@@ -186,8 +186,8 @@ export const tools: readonly Tool[] = [
     ["board-foot-calculator", "Board Foot Calculator", "Find the board feet, the price and the weight of a pile of lumber.", "n:Board size", "n:Board feet", "", "lumber, wood, bf, bd ft, timber, board footage, hardwood, 4/4, 5/4, 8/4, lumber cost", { status: "live" }],
   ]),
   ...define("development", { workspace: "text", runtime: "browser" }, [
-    ["xml-formatter", "XML Formatter", "Indent messy XML so it is easy to read.", "t:XML", "t:Tidy XML", "xml", "beautify, pretty print, validate"],
-    ["binary-to-decimal", "Binary to Decimal", "Turn a binary number into a decimal one.", "n:Binary", "n:Decimal", "", "base 2, base 10, number systems", { workspace: "form" }],
+    ["xml-formatter", "XML Formatter", "Indent messy XML so it is easy to read.", "t:XML", "t:Tidy XML", "xml", "beautify, pretty print, validate, xml viewer, xml validator, xml beautifier, minify xml, fix xml, indent xml, xpath, soap, rss, svg code", { status: "live" }],
+    ["binary-to-decimal", "Binary to Decimal", "Turn a binary number into a decimal one.", "n:Binary", "n:Decimal", "", "base 2, base 10, number systems, decimal to binary, bin to dec, hex, octal, two's complement, signed binary, bits", { workspace: "form", status: "live" }],
   ]),
   ...define("security", { workspace: "text", runtime: "browser" }, [
     ["caesar-cipher", "Caesar Cipher", "Shift the letters of a message to encode or decode it.", "t:Message", "t:Secret text", "", "encode, decode, shift cipher, rot13, encrypt"],

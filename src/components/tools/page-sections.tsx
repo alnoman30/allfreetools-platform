@@ -186,6 +186,7 @@ export function Closing({ title, text, button }: PageSections["close"]) {
 const moreTitles: Record<string, string> = {
   image: "More free tools for pictures",
   pdf: "More free tools for PDF files",
+  development: "More free tools for code and numbers",
   "unit-converters": "More free converters",
   "date-time": "More free tools for dates and times",
   "business-finance": "More free money calculators",

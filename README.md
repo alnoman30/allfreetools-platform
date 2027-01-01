@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ১১০টা tool page।
 
-**৭০টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education, ২টা Social Media আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৪০টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৭২টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education, ২টা Social Media, ২টা Development আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৩৮টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -133,7 +133,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 - `uses`-এর icon-এর নামগুলো `src/components/tools/use-icons.ts`-এ। ধাপের card-এর icon নিজে থেকেই আসে, ধাপের শিরোনামের শব্দ দেখে (`step-icon.ts`)।
 - কোনো tool `live` করলে তার লেখা না থাকলে production build থেমে গিয়ে নামটা বলে দেয়। `planned` tool-এ শুধু ধাপ, প্রশ্ন আর আরও tool দেখায়।
 
-**ধাপ, প্রশ্ন আর "About this tool"-এর লেখা:** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Writing & Text-এর জন্য `src/data/text-content.ts`, Health & Fitness-এর জন্য `src/data/health-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
+**ধাপ, প্রশ্ন আর "About this tool"-এর লেখা:** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Writing & Text-এর জন্য `src/data/text-content.ts`, Health & Fitness-এর জন্য `src/data/health-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, Development-এর জন্য `src/data/code-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **Generator-এ নতুন প্রশ্ন বা জিনিস যোগ করা:** `src/data/icebreakers.ts`, `src/data/would-you-rather.ts` বা `src/data/things.ts`-এ একটা লাইন যোগ করলেই হয়। জিনিসের ছবি আসে `lucide-react` থেকে। Page-এর লেখায় মোট সংখ্যা (১৫০, ১২০, ২২৩) বলা আছে, সেটা `src/data/generator-content.ts`-এ বদলাবেন।
 
@@ -156,6 +156,8 @@ Search, filter, category page আর নিজের page, সব জায়�
 **Health & Fitness:** ক্যালরির সূত্র আর পানির হিসাব `src/lib/health/body.ts`-এ, one rep max `strength.ts`-এ, ঘুমের ঘণ্টা (CDC) `sleep.ts`-এ, মাসিকের দিন `cycle.ts`-এ, reaction-এর গড় `reaction.ts`-এ। ১২০০ (মেয়ে) আর ১৫০০ (ছেলে) ক্যালরির নিচে কোনো লক্ষ্য দেখানো হয় না, এই সীমা `lowest`-এ, এটা কমাবেন না। Period আর Ovulation-এর তারিখ কোথাও রাখা হয় না, link-এও যায় না। Water-এ শুধু আজ কত গ্লাস হলো সেটা visitor-এর browser-এ থাকে।
 
 **Education:** Grade-এর নম্বর আর Honors/AP-র বাড়তি নম্বর `src/lib/education/gpa.ts`-এ (College Board-এর scale)। Grade শুধু visitor-এর browser-এ থাকে (`allfreetools.gpa`)। Multiplication Chart-এর PDF কোনো library ছাড়া `table-pdf.ts` নিজে লেখে। Typing-এর গড় ৫২ (Aalto University, ১,৬৮,০০০ জন) `typing.ts`-এর `AVERAGE`-এ। Type করার সময় header আর আশেপাশের লেখা মিলিয়ে যায়: `html`-এ `data-quiet` বসে, আর যে অংশে `data-hush` আছে সেগুলো লুকায় (`globals.css`)।
+
+**Development (Binary to Decimal, XML Formatter):** Binary-র সব হিসাব `src/lib/code/bases.ts`-এ, `BigInt` দিয়ে, তাই শত অঙ্কের সংখ্যাও শেষ অঙ্ক পর্যন্ত ঠিক থাকে (`tsconfig.json`-এর `target` এজন্য ES2020)। XML পড়া, ভুল ধরা, ঠিক করা আর সাজানো `src/lib/code/xml.ts`-এ, কোনো library ছাড়া। নতুন কোনো ভুল চিনতে শেখাতে `report` (পড়া চলবে) বা `stop` (পড়া থামবে) দিয়ে একটা অংশ যোগ করুন, ঠিক করার উপায় থাকলে `fix` দিন। ফলাফল দেখানোর অংশ `src/components/code/code-view.tsx`: শুধু চোখের সামনের লাইনগুলো আঁকে, তাই পাঁচ লাখ লাইনেও আটকায় না। JSON বা HTML formatter বানালে এটাই ব্যবহার করুন। কারো লেখা বা file কোথাও পাঠানো বা রাখা হয় না।
 
 **Social Media:** Discord-এর ৯টা style আর code বানানো `src/lib/social/discord.ts`-এ। সব time zone আর ঘড়ি বদলানোর নিয়ম browser-এর নিজের তালিকা থেকে আসে, আলাদা library নেই। Visitor-এর শহরের তালিকা শুধু তার browser-এ থাকে (`allfreetools.places`)। Instagram-এর অক্ষরগুলো `src/lib/social/fonts.ts`-এ; নতুন look যোগ করতে `fonts` list-এ এক লাইন দিন। @নাম, #tag আর link সবসময় সাধারণ অক্ষরে থাকে, না হলে কাজ করে না।
 

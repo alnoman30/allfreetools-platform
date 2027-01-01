@@ -1,4 +1,5 @@
 import type { PageSections } from "../types";
+import { developmentSections } from "./development";
 import { educationSections } from "./education";
 import { financeSections } from "./finance";
 import { gameSections } from "./games";
@@ -14,6 +15,7 @@ import { unitSections } from "./units";
 
 /** What every finished tool says on its page, by "category/tool". */
 export const sections: Record<string, PageSections> = {
+  ...developmentSections,
   ...educationSections,
   ...financeSections,
   ...gameSections,

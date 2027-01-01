@@ -323,7 +323,7 @@ export function CopyLink({ hash, thing }: { hash?: string; /** "weight", "length
 
   return (
     <>
-      <Button variant="outline" className="w-full" onClick={copy} disabled={!hash}>
+      <Button variant="outline" className="w-full px-2" onClick={copy} disabled={!hash}>
         {done ? <Check className="text-success" /> : <Link strokeWidth={1.75} />}
         <span aria-live="polite">{done ? "Link copied" : `Copy a link to this ${thing}`}</span>
       </Button>

@@ -1,6 +1,7 @@
 import { fileHandling } from "@/config/site";
 import { getCategory, getRelatedTools } from "@/lib/tools";
 
+import { codeContent } from "./code-content";
 import { financeContent } from "./finance-content";
 import { gameContent } from "./game-content";
 import { generatorContent } from "./generator-content";
@@ -29,6 +30,7 @@ const content: Record<string, ToolContent> = {
   ...healthContent,
   ...educationContent,
   ...socialContent,
+  ...codeContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

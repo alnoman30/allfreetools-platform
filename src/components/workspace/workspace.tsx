@@ -75,6 +75,8 @@ const apps: Record<string, React.ComponentType> = {
   "health-fitness/period-calculator": dynamic(() => import("@/components/health/period").then((m) => m.PeriodCalculator)),
   "health-fitness/ovulation-calculator": dynamic(() => import("@/components/health/ovulation").then((m) => m.OvulationCalculator)),
   "health-fitness/reaction-time-test": dynamic(() => import("@/components/health/reaction-time").then((m) => m.ReactionTime)),
+  "development/binary-to-decimal": dynamic(() => import("@/components/code/binary-to-decimal").then((m) => m.BinaryToDecimal)),
+  "development/xml-formatter": dynamic(() => import("@/components/code/xml-formatter").then((m) => m.XmlFormatter)),
   "network-web/keyboard-tester": dynamic(() => import("@/components/keyboard/keyboard-tester").then((m) => m.KeyboardTester)),
   "image/image-upscaler": dynamic(() => import("@/components/image/tools/upscaler").then((m) => m.Upscaler)),
   "image/background-remover": dynamic(() => import("@/components/image/tools/background-remover").then((m) => m.BackgroundRemover)),
