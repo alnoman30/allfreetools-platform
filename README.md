@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ১১০টা tool page।
 
-**৪৯টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৬১টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৬৫টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৪৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -46,6 +46,8 @@ npm run dev
 | QR Code Generator | `src/components/image/tools/qr-maker.tsx`, `src/lib/qr/` |
 | Square Footage, Gravel, Roofing, Board Foot | `src/components/home/`, হিসাব `src/lib/home/`, পাথরের ছবি `public/assets/gravel/` |
 | Keyboard Tester | `src/components/keyboard/`, key-এর জায়গা আর নিয়ম `src/lib/keyboard/` |
+| Character Counter, Syllable Counter, Cursive, Bold, Morse, Binary, NATO, Invisible Character | `src/components/text/`, হিসাব `src/lib/text/`, ভূতের ছবি `public/assets/text/` |
+| TDEE, Macro, Water, One Rep Max, Sleep, Period, Ovulation, Reaction Time | `src/components/health/`, সূত্র আর সংখ্যা `src/lib/health/` |
 | Yes or No Wheel, Random Number Wheel | `src/components/generators/`, চাকাটা `wheel.tsx`, হিসাব `src/lib/generators/wheel.ts` |
 | Icebreaker, Would You Rather, Random Object | `src/components/generators/`, প্রশ্ন আর জিনিসের তালিকা `src/data/icebreakers.ts`, `would-you-rather.ts`, `things.ts` |
 | Fantasy Name, Nickname | `src/components/generators/`, নাম বানানোর নিয়ম `src/lib/generators/fantasy.ts`, `nicknames.ts` |
@@ -122,7 +124,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Tool অন্য category-তে সরানো:** `tools.ts`-এ লাইনটা নতুন category-র নিচে নিন। Tool-টা যদি `live` হয়, পুরোনো ঠিকানাটা `next.config.ts`-এর `moved` list-এ যোগ করুন, নাহলে পুরোনো link কাজ করবে না।
 
-**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
+**Tool page-এর লেখা (How to use it, Questions, About this tool):** Image tool-এর জন্য `src/data/image-content.ts`, Generator-এর জন্য `src/data/generator-content.ts`, Unit converter-এর জন্য `src/data/unit-content.ts`, Writing & Text-এর জন্য `src/data/text-content.ts`, Health & Fitness-এর জন্য `src/data/health-content.ts`, Date & Time-এর জন্য `src/data/time-content.ts`, Home & DIY-এর জন্য `src/data/home-content.ts`, Network & Web-এর জন্য `src/data/network-content.ts`, Game-এর জন্য `src/data/game-content.ts`, বাকিদের জন্য `src/data/tool-content.ts`। কোনো tool-এর নিজের লেখা না থাকলে তিনটা section তার তথ্য থেকে নিজেই তৈরি হয়। Google আর browser tab-এ আলাদা শিরোনাম চাইলে একই জায়গায় `title` দিন।
 
 **Generator-এ নতুন প্রশ্ন বা জিনিস যোগ করা:** `src/data/icebreakers.ts`, `src/data/would-you-rather.ts` বা `src/data/things.ts`-এ একটা লাইন যোগ করলেই হয়। জিনিসের ছবি আসে `lucide-react` থেকে। Page-এর লেখায় মোট সংখ্যা (১৫০, ১২০, ২২৩) বলা আছে, সেটা `src/data/generator-content.ts`-এ বদলাবেন।
 
@@ -139,6 +141,10 @@ Search, filter, category page আর নিজের page, সব জায়�
 **Homepage-এর "Popular tools":** এটা হাতে সাজানো, ব্যবহারের হিসাব নয়। `status: "live"` দেওয়া tool গুলো নিজে থেকেই আসে, প্রথম ১২টা। কোনটা আগে থাকবে সেটা `tools.ts`-এর `featured` সংখ্যা দিয়ে ঠিক হয়। যেগুলো `live` নয় সেগুলোর গায়ে "Soon" থাকে, live করলেই চলে যায়।
 
 **Category-র রং:** `src/data/categories.ts`-এর `color`। ওই একটা রং থেকেই category-র file box, button, menu আর tint তৈরি হয় (`globals.css`-এর `tone`)। রঙের উপরে সাদা লেখা বসে, তাই সাদার সাথে contrast অন্তত ৪.৫ রাখুন। নতুন কোনো অংশে category-র রং লাগলে `style={toneOf(slug)}` আর `className="tone"` দিন, তারপর `bg-brand`, `text-brand-text` লিখলেই সেই রং আসবে। রং বদলালে category-র icon-গুলোর রংও বদলাতে হবে।
+
+**Writing & Text:** কোন app-এ কত অক্ষর ধরে সেটা `src/lib/text/count.ts`-এর `limits`-এ, app নিয়ম বদলালে শুধু ওখানে বদলাবেন। Syllable গোনার নিয়ম `src/lib/text/syllables.ts`-এ, আর যেসব শব্দ নিয়ম মানে না সেগুলো `src/data/syllables.ts`-এ। ওই তালিকা CMU Pronouncing Dictionary থেকে বানানো, licence-এর লেখাটা ফাইলের শুরুতে আছে, মুছবেন না। Morse-এর শব্দ `morse-sound.ts` অঙ্ক কষে বানায়। কেউ যা লেখে তা কোথাও পাঠানো বা রাখা হয় না।
+
+**Health & Fitness:** ক্যালরির সূত্র আর পানির হিসাব `src/lib/health/body.ts`-এ, one rep max `strength.ts`-এ, ঘুমের ঘণ্টা (CDC) `sleep.ts`-এ, মাসিকের দিন `cycle.ts`-এ, reaction-এর গড় `reaction.ts`-এ। ১২০০ (মেয়ে) আর ১৫০০ (ছেলে) ক্যালরির নিচে কোনো লক্ষ্য দেখানো হয় না, এই সীমা `lowest`-এ, এটা কমাবেন না। Period আর Ovulation-এর তারিখ কোথাও রাখা হয় না, link-এও যায় না। Water-এ শুধু আজ কত গ্লাস হলো সেটা visitor-এর browser-এ থাকে।
 
 **Pro ব্যাজ:** মুকুটটা `public/assets/crown.svg`, রং আর লেখা `src/components/ui/badge.tsx` আর `src/components/tools/plan-badge.tsx`-এ।
 

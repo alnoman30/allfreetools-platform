@@ -123,3 +123,18 @@ export function timeLeft(now: Date, target: Day) {
   const seconds = Math.max(0, Math.ceil(toSerial(target) * 86_400 - wall / 1000));
   return { days: Math.floor(seconds / 86_400), hours: Math.floor(seconds / 3600) % 24, minutes: Math.floor(seconds / 60) % 60, seconds: seconds % 60 };
 }
+
+/** "January 20 to 26", or "January 28 to February 3". One day stays one day. */
+export function writeRange(first: number, last: number) {
+  const from = fromSerial(first);
+  const to = fromSerial(last);
+  const start = `${MONTHS[from.month - 1]} ${from.day}`;
+  if (first === last) return start;
+  return from.month === to.month && from.year === to.year ? `${start} to ${to.day}` : `${start} to ${MONTHS[to.month - 1]} ${to.day}`;
+}
+
+/** "Jan 20 to 26", for small places. */
+export const writeShortRange = (first: number, last: number) => writeRange(first, last).replace(/[A-Z][a-z]+/g, (month) => month.slice(0, 3));
+
+/** "today", "in 12 days", "3 days ago" */
+export const fromToday = (days: number) => (days === 0 ? "today" : days === 1 ? "tomorrow" : days === -1 ? "yesterday" : days > 0 ? `in ${days} days` : `${-days} days ago`);

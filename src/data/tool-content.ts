@@ -4,9 +4,11 @@ import { getCategory, getRelatedTools } from "@/lib/tools";
 import { financeContent } from "./finance-content";
 import { gameContent } from "./game-content";
 import { generatorContent } from "./generator-content";
+import { healthContent } from "./health-content";
 import { homeContent } from "./home-content";
 import { imageContent } from "./image-content";
 import { networkContent } from "./network-content";
+import { textContent } from "./text-content";
 import { timeContent } from "./time-content";
 import type { Tool, ToolContent, Workspace } from "./types";
 import { unitContent } from "./unit-content";
@@ -21,6 +23,8 @@ const content: Record<string, ToolContent> = {
   ...financeContent,
   ...homeContent,
   ...networkContent,
+  ...textContent,
+  ...healthContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

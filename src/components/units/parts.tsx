@@ -295,7 +295,7 @@ export function WorkingOut({ kg, from, decimals, typed }: { kg?: number; from: W
   );
 }
 
-export function Row({ name, value }: { name: string; value: string }) {
+export function Row({ name, value }: { name: React.ReactNode; value: string }) {
   return (
     <div className="flex min-h-11 items-center justify-between gap-3 border-b py-2 last:border-b-0">
       <dt className="text-sm text-muted-foreground">{name}</dt>
