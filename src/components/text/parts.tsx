@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,9 @@ export const card = "min-w-0 rounded-panel border border-input bg-card p-4 pt-5 
 /**
  * A field for a longer text. It grows with what is typed, because a copy of the text lies
  * behind it and gives it its height. The copy can also color parts of the text.
+ *
+ * Only the field itself scrolls, never the box around it. Writing helpers such as Grammarly
+ * put a layer of their own into the box, and a box that scrolls would show scrollbars for it.
  */
 export function TextBox({
   label,
@@ -54,6 +57,12 @@ export function TextBox({
   ref?: React.Ref<HTMLTextAreaElement>;
 } & Omit<React.ComponentProps<"textarea">, "value" | "onChange" | "placeholder" | "className">) {
   const id = useId();
+  const copy = useRef<HTMLDivElement>(null);
+  // The copy may get its text a moment after the field. Then it has to move to the same place again.
+  useEffect(() => {
+    const field = copy.current?.parentElement?.querySelector("textarea");
+    if (copy.current && field) copy.current.scrollTop = field.scrollTop;
+  });
   const type = cn("px-4 py-3.5 break-words whitespace-pre-wrap", mono ? cn("font-mono", spaced ? "text-[1.375rem] leading-8 font-semibold tracking-[0.1em]" : "text-[0.9375rem] leading-6.5") : large ? "text-lead leading-8" : "text-[1.0625rem] leading-7");
   return (
     <div className={cn("flex min-w-0 flex-col", className)}>
@@ -63,9 +72,10 @@ export function TextBox({
         </label>
         {actions && <div className="-mr-2 ml-auto flex items-center">{actions}</div>}
       </div>
-      <div className={cn("relative max-h-120 flex-1 overflow-y-auto rounded-control border bg-background transition-colors duration-120 hover:border-brand-line has-[textarea:focus]:border-brand-line", problem ? "border-error" : "border-input", boxClass)}>
-        <div aria-hidden className={cn(type, marks ? "text-transparent" : "invisible")}>
-          {marks ?? value}
+      <div className={cn("relative flex max-h-120 flex-1 flex-col overflow-clip rounded-control border bg-background transition-colors duration-120 hover:border-brand-line has-[textarea:focus]:border-brand-line", problem ? "border-error" : "border-input", boxClass)}>
+        {/* Its scrollbar cannot be seen, but takes the same room, so the lines break at the same words. */}
+        <div ref={copy} aria-hidden className={cn(type, "min-h-0 flex-1 [scrollbar-color:transparent_transparent] overflow-x-hidden overflow-y-auto pb-4", marks ? "text-transparent" : "invisible")}>
+          {marks || value}
           {/* A last empty line needs something in it to count. */}
           {"\u200b"}
         </div>
@@ -78,7 +88,10 @@ export function TextBox({
           aria-invalid={problem ? true : undefined}
           aria-describedby={problem || note ? `${id}-note` : undefined}
           onChange={(event) => onChange(event.target.value)}
-          className={cn(type, "absolute inset-0 size-full resize-none overflow-hidden bg-transparent placeholder:text-tertiary focus-visible:outline-none")}
+          onScroll={(event) => {
+            if (copy.current) copy.current.scrollTop = event.currentTarget.scrollTop;
+          }}
+          className={cn(type, "absolute inset-0 size-full resize-none overflow-x-hidden overflow-y-auto bg-transparent placeholder:text-tertiary focus-visible:outline-none")}
           {...props}
         />
       </div>
