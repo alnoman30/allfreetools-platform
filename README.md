@@ -151,7 +151,7 @@ Search, filter, category page আর নিজের page, সব জায়�
 
 **Pro ব্যাজ:** মুকুটটা `public/assets/crown.svg`, রং আর লেখা `src/components/ui/badge.tsx` আর `src/components/tools/plan-badge.tsx`-এ।
 
-**Menu:** উপরের bar-এ কোন category থাকবে সেটা `src/data/menu.ts`-এর `quickLinks`। "All tools" panel-এ সব tool নিজে থেকেই আসে। বড় category ছোট list-এ ভাগ করতে `menuLists`, আর list-এর ক্রম `menuOrder`। Desktop menu `src/components/layout/main-nav.tsx`, phone-এর menu `mobile-menu.tsx`। Footer-এ শুধু চালু (`live`) tool আসে।
+**Menu:** উপরের bar-এ কোন category থাকবে সেটা `src/data/menu.ts`-এর `quickLinks`। "All tools"-এ বামে সব category, ডানে বাছাই করা category-র সর্বোচ্চ ৯টা tool, তাই tool বাড়লেও menu লম্বা হয় না। কোন tool আগে আসবে সেটা `menuFirst`, আর বড় category ছোট list-এ ভাগ করতে `menuLists`। যে tool এখনো চালু হয়নি সেটা menu-তে আসে না, শুধু category page-এ থাকে। Desktop menu `src/components/layout/main-nav.tsx`, phone-এর menu `mobile-menu.tsx`। Footer-এ শুধু চালু (`live`) tool আসে।
 
 **File box:** `src/components/workspace/drop-zone.tsx`। রং নিজে থেকেই category অনুযায়ী বদলায়। পাশের তীর চিহ্নের menu-তে নতুন উপায় যোগ করতে `others` দিন।
 

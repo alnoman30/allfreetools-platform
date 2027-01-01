@@ -10,17 +10,19 @@ export const quickLinks: readonly { category: CategorySlug; label: string }[] = 
   { category: "fun-games", label: "Games" },
 ];
 
-/** First in the Tools menu. The others follow in their own order. This one makes the columns come out even. */
-export const menuOrder: readonly CategorySlug[] = ["image", "pdf", "fun-games", "unit-converters", "date-time", "business-finance"];
-
 /**
- * Large categories can be cut into smaller lists for the Tools menu. A tool that is not
- * named here goes into the last list, so a new tool can never get lost.
+ * A menu shows only a few tools of a category. The ones named here come first, then the
+ * others in their own order. Tools that do not work yet are never shown in a menu.
  */
+export const menuFirst: Partial<Record<CategorySlug, readonly string[]>> = {
+  image: ["background-remover", "image-compressor", "image-resizer", "image-upscaler", "crop-image", "watermark-image", "png-to-jpg", "jpg-to-png", "heic-to-jpg"],
+};
+
+/** Large categories can have short lists with a name of their own, each with its first few tools. */
 export const menuLists: Partial<Record<CategorySlug, readonly { name: string; tools: readonly string[] }[]>> = {
   "unit-converters": [
-    { name: "Length", tools: ["mm-to-inches", "cm-to-inches", "inches-to-cm", "feet-to-inches", "feet-to-meters", "meters-to-feet", "km-to-miles", "miles-to-km"] },
+    { name: "Length", tools: ["cm-to-inches", "inches-to-cm", "mm-to-inches", "feet-to-meters", "meters-to-feet", "feet-to-inches", "km-to-miles", "miles-to-km"] },
     { name: "Weight & Kitchen", tools: ["kg-to-lbs", "lbs-to-kg", "grams-to-ounces", "grams-to-cups", "cups-to-grams", "tbsp-to-cups", "ml-to-oz", "oz-to-ml"] },
-    { name: "Other Units", tools: ["celsius-to-fahrenheit", "fahrenheit-to-celsius", "temperature-converter", "mb-to-gb", "degrees-to-radians", "bar-to-psi", "watts-to-amps"] },
+    { name: "Temperature & More", tools: ["celsius-to-fahrenheit", "fahrenheit-to-celsius", "temperature-converter", "mb-to-gb", "degrees-to-radians", "bar-to-psi", "watts-to-amps"] },
   ],
 };

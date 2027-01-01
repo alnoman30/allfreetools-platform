@@ -12,7 +12,7 @@ import { IconTile } from "@/components/tools/icon-tile";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { companyNav, site } from "@/config/site";
-import { menuCategories, menuTools } from "@/lib/menu";
+import { menuCategories, menuPicks, seeAllLabel } from "@/lib/menu";
 import { categoryHref, categoryIcon, toneOf, toolCount, toolId } from "@/lib/tools";
 import { cn } from "@/lib/utils";
 
@@ -75,15 +75,16 @@ export function MobileMenu() {
                     </button>
                     {shown && (
                       <div id={`menu-${category.slug}`} className="-mx-2 pb-4">
+                        {!menuPicks(category.slug, 1).length && <p className="px-2 py-1.5 text-muted-foreground">The first tools of this group are still being built.</p>}
                         <ul className="grid md:grid-cols-2">
-                          {menuTools(category.slug).map((tool) => (
+                          {menuPicks(category.slug, 8).map((tool) => (
                             <li key={toolId(tool)}>
                               <MenuTool tool={tool} onClick={close} size="sm" className="min-h-12 gap-3.5 text-base leading-5" />
                             </li>
                           ))}
                         </ul>
                         <Link href={categoryHref(category.slug)} onClick={close} className="mt-1 ml-2 inline-flex min-h-11 items-center gap-2 font-semibold text-brand-text">
-                          Open {category.name}
+                          {seeAllLabel(category.slug)}
                           <ArrowRight aria-hidden className="size-4.5" />
                         </Link>
                       </div>
@@ -92,8 +93,7 @@ export function MobileMenu() {
                 );
               })}
             </ul>
-            <p className="mt-4 text-sm text-tertiary">Names in gray are still being built.</p>
-            <div className="mt-3 flex flex-wrap gap-x-6 font-medium">
+            <div className="mt-5 flex flex-wrap gap-x-6 font-medium">
               {companyNav.map((item) => (
                 <Link key={item.href} href={item.href} onClick={close} className="flex min-h-11 items-center hover:text-brand-text">
                   {item.label}

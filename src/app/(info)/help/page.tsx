@@ -31,7 +31,7 @@ const groups: readonly { title: string; questions: readonly Question[] }[] = [
           </>
         ),
       },
-      { question: "Why are some names gray?", answer: "Those tools are still being built. Their pages already show what they will do, and the name turns dark once a tool works." },
+      { question: "What does “Soon” on a tool mean?", answer: "That tool is still being built. Its page already shows what it will do, and the mark goes away once the tool works." },
     ],
   },
   {
