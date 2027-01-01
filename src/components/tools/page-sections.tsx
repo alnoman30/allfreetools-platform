@@ -170,7 +170,9 @@ export function Closing({ title, text, button }: PageSections["close"]) {
           <h2 id="closing-title" className="text-[1.625rem] leading-8 font-bold tracking-[-0.02em] text-balance lg:text-[2rem] lg:leading-10">
             {title}
           </h2>
-          <p className="mt-3 text-pretty text-muted-foreground">{text}</p>
+          <p className="mt-3 text-pretty text-muted-foreground">
+            <RichText>{text}</RichText>
+          </p>
         </div>
         <Button asChild variant="amber" className="h-12 px-6 font-semibold max-sm:w-full">
           <a href="#tool">
@@ -187,6 +189,8 @@ const moreTitles: Record<string, string> = {
   image: "More free tools for pictures",
   pdf: "More free tools for PDF files",
   development: "More free tools for code and numbers",
+  security: "More free tools for privacy and secrets",
+  marketing: "More free tools for your campaigns",
   "unit-converters": "More free converters",
   "date-time": "More free tools for dates and times",
   "business-finance": "More free money calculators",
@@ -208,7 +212,7 @@ export function More({ tool, related }: { tool: Tool; related: readonly Tool[] }
     <section aria-labelledby="more-title" className="section-y border-t">
       <div className="shell">
         <h2 id="more-title" className="section-title">
-          {moreTitles[tool.category] ?? "More free tools"}
+          {(related.some((other) => other.category === tool.category) && moreTitles[tool.category]) || "More free tools"}
         </h2>
         <ul className="gutter mt-7 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
           {related.map((other) => (

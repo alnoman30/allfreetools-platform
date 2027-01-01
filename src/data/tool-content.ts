@@ -9,7 +9,10 @@ import { educationContent } from "./education-content";
 import { healthContent } from "./health-content";
 import { homeContent } from "./home-content";
 import { imageContent } from "./image-content";
+import { marketingContent } from "./marketing-content";
 import { networkContent } from "./network-content";
+import { pdfContent } from "./pdf-content";
+import { securityContent } from "./security-content";
 import { socialContent } from "./social-content";
 import { textContent } from "./text-content";
 import { timeContent } from "./time-content";
@@ -31,6 +34,9 @@ const content: Record<string, ToolContent> = {
   ...educationContent,
   ...socialContent,
   ...codeContent,
+  ...pdfContent,
+  ...securityContent,
+  ...marketingContent,
 };
 
 const defaultSteps: Record<Workspace, NonNullable<ToolContent["steps"]>> = {

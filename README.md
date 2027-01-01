@@ -2,7 +2,7 @@
 
 ৮০০+ online tool-এর platform-এর frontend। এখন আছে homepage, সব tool-এর তালিকা, ২৪টা category page আর ১১০টা tool page।
 
-**৭২টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education, ২টা Social Media, ২টা Development আর Keyboard Tester।** ছবি কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয় (Rust থেকে বানানো WebAssembly)। বাকি ৩৮টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
+**৭৫টা tool আসলেই কাজ করে: ১০টা Image, ৬টা Unit converter, ৭টা Date & Time, ৭টা Business & Finance, ৫টা Game, ৯টা Generator, ৪টা Home & DIY, ৮টা Writing & Text, ৮টা Health & Fitness, ৩টা Education, ২টা Social Media, ২টা Development, Merge PDF, Caesar Cipher, CPM Calculator আর Keyboard Tester।** ছবি বা PDF কোথাও upload হয় না, সব কাজ visitor-এর নিজের browser-এ হয়। বাকি ৩৫টা tool এখনো নমুনা: File বেছে নেওয়া যায়, কিন্তু কাজ হয় না, আর page-এ সেটা স্পষ্ট করে লেখা আছে।
 
 ## চালানো
 
@@ -29,7 +29,7 @@ npm run dev
 2. Vercel-এ repo টা import করুন। কোনো setting বদলাতে হবে না।
 3. Environment variable দিন: `NEXT_PUBLIC_SITE_URL` = আপনার আসল domain, যেমন `https://example.com`। Canonical link আর sitemap এটা ব্যবহার করে।
 
-`npm run dev` আর `npm run build` নিজে থেকেই ONNX Runtime-এর file গুলো `public/ort`-এ copy করে নেয়।
+`npm run dev` আর `npm run build` নিজে থেকেই ONNX Runtime-এর file গুলো `public/ort`-এ আর PDF.js-এর file গুলো `public/pdfjs`-এ copy করে নেয়। এই দুটো folder Git-এ রাখতে হয় না।
 
 অন্য কোথাও host করলে `next.config.ts`-এর `headers` গুলো কাজ করছে কি না দেখে নিন। ওগুলো ছাড়াও সব চলে, শুধু graphics card নেই এমন device-এ Background Remover ধীর হয়।
 
@@ -48,6 +48,9 @@ npm run dev
 | Keyboard Tester | `src/components/keyboard/`, key-এর জায়গা আর নিয়ম `src/lib/keyboard/` |
 | Character Counter, Syllable Counter, Cursive, Bold, Morse, Binary, NATO, Invisible Character | `src/components/text/`, হিসাব `src/lib/text/`, ভূতের ছবি `public/assets/text/` |
 | TDEE, Macro, Water, One Rep Max, Sleep, Period, Ovulation, Reaction Time | `src/components/health/`, সূত্র আর সংখ্যা `src/lib/health/` |
+| Merge PDF | `src/components/pdf/`, কাজ `src/lib/pdf/`, page-এর লেখা `src/data/pdf-content.ts` |
+| Caesar Cipher | `src/components/security/`, হিসাব `src/lib/text/caesar.ts`, ছাপানোর চাকা `src/lib/text/wheel-pdf.ts`, page-এর লেখা `src/data/security-content.ts` |
+| CPM Calculator | `src/components/marketing/`, হিসাব `src/lib/marketing/cpm.ts`, page-এর লেখা `src/data/marketing-content.ts` |
 | Discord Timestamp Generator, Instagram Fonts | `src/components/social/`, হিসাব `src/lib/social/`, time zone `src/lib/time/zones.ts`, page-এর লেখা `src/data/social-content.ts` |
 | GPA Calculator, Multiplication Chart, Typing Test | `src/components/education/`, হিসাব `src/lib/education/`, type করার শব্দ আর বাক্য `src/data/typing.ts`, page-এর লেখা `src/data/education-content.ts` |
 | Yes or No Wheel, Random Number Wheel | `src/components/generators/`, চাকাটা `wheel.tsx`, হিসাব `src/lib/generators/wheel.ts` |
@@ -158,6 +161,12 @@ Search, filter, category page আর নিজের page, সব জায়�
 **Education:** Grade-এর নম্বর আর Honors/AP-র বাড়তি নম্বর `src/lib/education/gpa.ts`-এ (College Board-এর scale)। Grade শুধু visitor-এর browser-এ থাকে (`allfreetools.gpa`)। Multiplication Chart-এর PDF কোনো library ছাড়া `table-pdf.ts` নিজে লেখে। Typing-এর গড় ৫২ (Aalto University, ১,৬৮,০০০ জন) `typing.ts`-এর `AVERAGE`-এ। Type করার সময় header আর আশেপাশের লেখা মিলিয়ে যায়: `html`-এ `data-quiet` বসে, আর যে অংশে `data-hush` আছে সেগুলো লুকায় (`globals.css`)।
 
 **Development (Binary to Decimal, XML Formatter):** Binary-র সব হিসাব `src/lib/code/bases.ts`-এ, `BigInt` দিয়ে, তাই শত অঙ্কের সংখ্যাও শেষ অঙ্ক পর্যন্ত ঠিক থাকে (`tsconfig.json`-এর `target` এজন্য ES2020)। XML পড়া, ভুল ধরা, ঠিক করা আর সাজানো `src/lib/code/xml.ts`-এ, কোনো library ছাড়া। নতুন কোনো ভুল চিনতে শেখাতে `report` (পড়া চলবে) বা `stop` (পড়া থামবে) দিয়ে একটা অংশ যোগ করুন, ঠিক করার উপায় থাকলে `fix` দিন। ফলাফল দেখানোর অংশ `src/components/code/code-view.tsx`: শুধু চোখের সামনের লাইনগুলো আঁকে, তাই পাঁচ লাখ লাইনেও আটকায় না। JSON বা HTML formatter বানালে এটাই ব্যবহার করুন। কারো লেখা বা file কোথাও পাঠানো বা রাখা হয় না।
+
+**Merge PDF:** PDF পড়া, page-এর ছবি আঁকা আর page copy করা হয় [PDF.js](https://mozilla.github.io/pdf.js/) দিয়ে (Mozilla-র, Apache-2.0 licence, `package.json`-এ version নির্দিষ্ট করা)। এটা page-এর সাথে link, form আর bookmark-ও আনে। তার উপর আমাদের কাজ `src/lib/pdf/merge.ts`-এ: page ঘোরানো, প্রতিটা file-এর bookmark, একই নামের form field আলাদা করা আর শেষে file টা আবার খুলে page গোনা। `objects.ts` PDF.js-এর লেখা PDF-এর ভেতরটা পড়ে আর বদলায়, `make.ts` ছবি থেকে আর ফাঁকা page থেকে PDF বানায়। PDF.js-এর worker-এ আমাদের একটাই বদল আছে, সেটা `scripts/copy-runtime.mjs`-এর শেষে। PDF.js-এর version বাড়ালে ওই জায়গাটা দেখে নিন, না মিললে build নিজেই থেমে যায়। Split PDF বা Rotate PDF বানালে `use-pdf-files.ts`, `page-card.tsx` আর `use-sortable.ts` আবার ব্যবহার করা যাবে।
+
+**Caesar Cipher:** Key খুঁজে বের করার জন্য ২৫টা key দিয়েই পড়ে দেখা হয়, আর ইংরেজিতে কোন অক্ষরের পরে কোনটা কত ঘন ঘন আসে তার সাথে মেলানো হয় (`findKey`)। অন্য ভাষার জন্য সব key-র তালিকা আছে। এটা খেলা আর শেখার জন্য, আসল গোপন তথ্যের জন্য না, page-এও সেটা লেখা আছে।
+
+**CPM Calculator:** কোনো বাজারদর বা গড় CPM লেখা নেই, কারণ যাচাই করা সংখ্যা ছাড়া সেটা দেওয়া ঠিক হতো না। Example-গুলো বানানো, page-এ সেটা বলা আছে।
 
 **Social Media:** Discord-এর ৯টা style আর code বানানো `src/lib/social/discord.ts`-এ। সব time zone আর ঘড়ি বদলানোর নিয়ম browser-এর নিজের তালিকা থেকে আসে, আলাদা library নেই। Visitor-এর শহরের তালিকা শুধু তার browser-এ থাকে (`allfreetools.places`)। Instagram-এর অক্ষরগুলো `src/lib/social/fonts.ts`-এ; নতুন look যোগ করতে `fonts` list-এ এক লাইন দিন। @নাম, #tag আর link সবসময় সাধারণ অক্ষরে থাকে, না হলে কাজ করে না।
 

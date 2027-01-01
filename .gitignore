@@ -44,6 +44,7 @@ next-env.d.ts
 
 # copied from node_modules by scripts/copy-runtime.mjs
 /public/ort
+/public/pdfjs
 
 # Rust
 target/

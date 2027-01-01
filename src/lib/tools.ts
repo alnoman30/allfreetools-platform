@@ -74,11 +74,15 @@ export function countLabel(count: number) {
   return count ? plural(count, "tool") : "Coming soon";
 }
 
+/** Where to look when a category has nothing else to offer yet. */
+const neighbors: Record<string, string> = { pdf: "image", security: "text", marketing: "business-finance" };
+
 /** The reverse tool first, then the same category and the same kind of file. */
 export function getRelatedTools(tool: Tool, limit = 4): Tool[] {
   const score = (other: Tool) => {
     let points = 0;
     if (other.category === tool.category) points += 4;
+    if (other.category === neighbors[tool.category]) points += 3;
     if (other.accepts.some((ext) => tool.accepts.includes(ext))) points += 2;
     if (other.input.label === tool.output.label) points += 1;
     // The way back is the most useful neighbor: LBS to KG next to KG to LBS.

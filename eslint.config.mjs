@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     "engine/**",
     // Copied from node_modules.
     "public/ort/**",
+    "public/pdfjs/**",
   ]),
 ]);
 

@@ -7,7 +7,10 @@ import { generatorSections } from "./generators";
 import { healthSections } from "./health";
 import { homeSections } from "./home";
 import { imageSections } from "./image";
+import { marketingSections } from "./marketing";
 import { networkSections } from "./network";
+import { pdfSections } from "./pdf";
+import { securitySections } from "./security";
 import { socialSections } from "./social";
 import { textSections } from "./text";
 import { timeSections } from "./time";
@@ -23,7 +26,10 @@ export const sections: Record<string, PageSections> = {
   ...healthSections,
   ...homeSections,
   ...imageSections,
+  ...marketingSections,
   ...networkSections,
+  ...pdfSections,
+  ...securitySections,
   ...socialSections,
   ...textSections,
   ...timeSections,

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
-const { version } = JSON.parse(readFileSync("node_modules/onnxruntime-web/package.json", "utf8")) as { version: string };
+const versionOf = (name: string) => (JSON.parse(readFileSync(`node_modules/${name}/package.json`, "utf8")) as { version: string }).version;
 
 // Lets a page use several processor cores for one calculation. It also stops pictures,
 // scripts and frames from other sites, so only the tools that need it have it. Links to
@@ -25,8 +25,8 @@ const moved = [
 const nextConfig: NextConfig = {
   // Tool URLs end with a slash: /tools/pdf/pdf-to-word/
   trailingSlash: true,
-  // Where scripts/copy-runtime.mjs put ONNX Runtime.
-  env: { ORT_PATH: `/ort/${version}/` },
+  // Where scripts/copy-runtime.mjs put ONNX Runtime and PDF.js.
+  env: { ORT_PATH: `/ort/${versionOf("onnxruntime-web")}/`, PDFJS_PATH: `/pdfjs/${versionOf("pdfjs-dist")}/` },
   redirects: async () => moved.map(([source, destination]) => ({ source, destination, permanent: true })),
   headers: async () => [
     { source: "/tools/image/background-remover/", headers: isolated },
@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
     { source: "/_next/static/:path*", headers: [isolated[1]] },
     // These names change when the files do.
     { source: "/ort/:path*", headers: [isolated[1], forever] },
-    { source: "/models/:path*", headers: [forever] },
+    { source: "/:folder(models|pdfjs)/:path*", headers: [forever] },
     // Icons keep their name, so a new drawing has to reach people within a day.
     { source: "/:folder(icons|assets)/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }] },
   ],
